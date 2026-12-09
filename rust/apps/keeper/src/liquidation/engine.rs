@@ -2,9 +2,8 @@
 mod jupiter;
 use super::{
     policy::{LiquidationMode, select_liquidation},
-    position_log,
-    search::search_profitable,
-    simulation,
+    position_log, simulation,
+    sizing::{self, INVENTORY_FIT_QUOTES},
     validation::*,
 };
 use crate::runtime::flash_journal::recover_pending;
@@ -50,6 +49,17 @@ struct LiquidationPlan {
     instructions: Vec<Instruction>,
     minimum_profit: u64,
     route_state: Option<jupiter::RouteState>,
+}
+
+/// How an inventory-funded flash quote compares with the wallet and the
+/// operator's payment and collateral bounds.
+enum InventoryBounds {
+    Fits,
+    /// The gross wallet payment exceeds the balance or the payment cap.
+    OverBudget {
+        gross: u64,
+    },
+    BelowMinimumCollateral,
 }
 
 impl LiquidationJob<'_> {
@@ -347,7 +357,7 @@ impl LiquidationJob<'_> {
             );
             if compute_limit_rejection(&value) {
                 eprintln!(
-                    "keeper liquidation probe exceeded transaction compute limit; trying other permitted sizes"
+                    "keeper liquidation preview exceeded transaction compute limit; treating it as refused"
                 );
                 return Ok(None);
             }
@@ -430,7 +440,7 @@ impl LiquidationJob<'_> {
                 )
                 .map(Some);
         }
-        Ok(Some((None, "eligible but unfilled: no adaptively searched permitted route met the configured payment/profit bounds".into())))
+        Ok(Some((None, "eligible but unfilled: neither the close-factor partial nor a permitted full close met the configured payment/profit bounds".into())))
     }
 
     fn ordinary_with_refresh(
@@ -450,10 +460,13 @@ impl LiquidationJob<'_> {
         {
             return Ok(Some((c, s, plan)));
         }
+        // The program allows a full close only when the close-factor partial
+        // cannot improve health (or the position is insolvent). Quote it for any
+        // refused partial; the program, not this keeper, decides.
         position_log::decision(
             c.position,
             c.debt_asset,
-            "ordinary_fallback: refreshing state and health before full liquidation",
+            "ordinary_fallback: close-factor partial unavailable; refreshing state and health before the full-close quote",
             None,
         );
         let (c, s, health) = self.inspect_health(c.position, &c.kind, c.debt_asset, None)?;
@@ -501,6 +514,13 @@ impl LiquidationJob<'_> {
         Ok(plan.map(|plan| (c, s, plan)))
     }
 
+    /// One flash quote per phase. The partial phase quotes the close-factor
+    /// partial: `max_repayment` is the operator cap (by default `u64::MAX`), and
+    /// the program clamps it to half the debt shares at the ramp discount. The
+    /// full phase, which the caller runs on refreshed state after any refused
+    /// partial, quotes the full close; the program allows it only when the
+    /// position is insolvent or that partial cannot improve health. The keeper
+    /// never searches fill sizes or discounts.
     fn ordinary_plan(
         &self,
         c: &Context,
@@ -510,7 +530,14 @@ impl LiquidationJob<'_> {
         jupiter_builds: &mut usize,
         full_only: bool,
     ) -> Result<Option<LiquidationPlan>> {
-        position_log::progress(c.position, "searching ordinary liquidation routes");
+        position_log::progress(
+            c.position,
+            if full_only {
+                "quoting the full flash liquidation"
+            } else {
+                "quoting the close-factor flash partial"
+            },
+        );
         if settlement()? == Settlement::Jupiter {
             return self.jupiter_plan(c, s, health, jupiter_budget, jupiter_builds, full_only);
         }
@@ -524,7 +551,7 @@ impl LiquidationJob<'_> {
         if cap == 0 {
             return Err("KEEPER_FLASH_MAX_REPAY must be positive".into());
         }
-        let partial_cap = if inventory {
+        let budget = if inventory {
             let available = crate::liquidation::plan::token_amount(
                 &s.account(c.named["buyer_refund_account"])?.data,
             )
@@ -550,100 +577,99 @@ impl LiquidationJob<'_> {
                 );
                 return Ok(None);
             }
-            cap.min(health.debt).min(available).min(payment_cap)
+            Some(available.min(payment_cap))
         } else {
-            cap.min(health.debt)
+            None
         };
-        if !full_only {
-            let mut rejected = false;
-            let partial = search_profitable(partial_cap, minimum_profit, |repay| {
-                if rejected {
-                    return Ok(None);
-                }
-                let Some(q) = self.preview::<FlashLiquidationQuote>(
-                    c,
-                    s,
-                    c.preview_flash(self.contract, repay, false)?,
-                )?
-                else {
-                    return Ok(None);
-                };
-                // Score without the final floor, then rebuild and recheck the winner
-                // with that floor enforced on chain.
-                let Some(ixs) = self.flash_plan(c, s, &q, repay, 0)? else {
-                    return Ok(None);
-                };
-                let profit = self.liquidation_profit(c, s, &ixs, q.full)?;
-                // Expected execution rejection ends this search. Further candidates
-                // must use a fresh snapshot; unexpected errors propagate above.
-                rejected = profit.is_none();
-                Ok(profit.map(|profit| (profit, (repay, q))))
-            })?;
-            if rejected {
-                position_log::decision(
-                    c.position,
-                    c.debt_asset,
-                    "partial_simulation_rejected: discarding quote before full-liquidation refresh",
-                    None,
-                );
-                return Ok(None);
-            }
-            if let Some((repay, quote)) = partial {
-                let instructions = self
-                    .flash_plan(c, s, &quote, repay, minimum_profit)?
-                    .ok_or("selected flash route no longer meets configured bounds")?;
-                if !self.profitable(c, s, &instructions, minimum_profit, false)? {
-                    position_log::decision(
-                        c.position,
-                        c.debt_asset,
-                        "partial_revalidation_rejected: discarding quote before full-liquidation refresh",
-                        None,
-                    );
-                    return Ok(None);
-                }
-                position_log::detail(
-                    c.position,
-                    "ordinary_selected",
-                    if inventory {
-                        "inventory partial; payment and collateral verified by simulation"
-                    } else {
-                        "swap settlement partial; profit verified by simulation"
-                    },
-                );
-                return Ok(Some(LiquidationPlan {
-                    action: "flash",
-                    instructions,
-                    minimum_profit,
-                    route_state: None,
-                }));
-            }
-            return Ok(None);
+        if full_only {
+            return self.full_flash_plan(c, s, health, cap, minimum_profit);
         }
-        if cap >= health.debt
-            && let Some(q) = self.preview::<FlashLiquidationQuote>(
+        // The wallet payment always covers at least the repayment, so the
+        // inventory budget bounds the requested repayment from the start.
+        let mut repay = budget.map_or(cap, |budget| cap.min(budget));
+        let mut quote = None;
+        for _ in 0..INVENTORY_FIT_QUOTES {
+            let Some(q) = self.preview::<FlashLiquidationQuote>(
                 c,
                 s,
-                c.preview_flash(self.contract, cap, true)?,
+                c.preview_flash(self.contract, repay, false)?,
             )?
-            && let Some(instructions) = self.flash_plan(c, s, &q, cap, minimum_profit)?
-            && self.profitable(c, s, &instructions, minimum_profit, q.full)?
-        {
+            else {
+                break;
+            };
+            let Some(budget) = budget else {
+                quote = Some(q);
+                break;
+            };
+            match self.inventory_bounds(c, s, &q)? {
+                InventoryBounds::Fits => {
+                    quote = Some(q);
+                    break;
+                }
+                // A smaller partial only lowers the collateral credit.
+                InventoryBounds::BelowMinimumCollateral => break,
+                // A smaller partial is still a valid partial: the close factor
+                // is a maximum. Scale this one to the inventory budget.
+                InventoryBounds::OverBudget { gross } => {
+                    let Some(next) = sizing::inventory_fit(q.repayment, gross, budget) else {
+                        break;
+                    };
+                    position_log::detail(
+                        c.position,
+                        "inventory_resize",
+                        &format!(
+                            "requote below the close factor to fit inventory: repay_raw={} gross_payment_raw={gross} budget_raw={budget} next_max_repay_raw={next}",
+                            q.repayment
+                        ),
+                    );
+                    repay = next;
+                }
+            }
+        }
+        let Some(q) = quote else {
             position_log::detail(
                 c.position,
-                "ordinary_selected",
-                if inventory {
-                    "inventory full; payment and collateral verified by simulation"
-                } else {
-                    "swap settlement full; profit verified by simulation"
-                },
+                "ordinary_partial_unavailable",
+                "close-factor partial refused or outside the configured bounds",
             );
-            return Ok(Some(LiquidationPlan {
-                action: "flash_full",
-                instructions,
-                minimum_profit,
-                route_state: None,
-            }));
+            return Ok(None);
+        };
+        let instructions = self.flash_instructions(c, s, &q, repay, minimum_profit)?;
+        if !self.profitable(c, s, &instructions, minimum_profit, false)? {
+            position_log::decision(
+                c.position,
+                c.debt_asset,
+                "partial_simulation_rejected: discarding the close-factor quote before the full-close refresh",
+                None,
+            );
+            return Ok(None);
         }
+        position_log::detail(
+            c.position,
+            "ordinary_selected",
+            if inventory {
+                "inventory close-factor partial; payment and collateral verified by simulation"
+            } else {
+                "swap settlement close-factor partial; profit verified by simulation"
+            },
+        );
+        Ok(Some(LiquidationPlan {
+            action: "flash",
+            instructions,
+            minimum_profit,
+            route_state: None,
+        }))
+    }
+
+    fn full_flash_plan(
+        &self,
+        c: &Context,
+        s: &Snapshot,
+        health: &LiquidationHealth,
+        cap: u64,
+        minimum_profit: u64,
+    ) -> Result<Option<LiquidationPlan>> {
+        let inventory = self.inventory_mode()?;
         if cap < health.debt {
             position_log::detail(
                 c.position,
@@ -653,17 +679,43 @@ impl LiquidationJob<'_> {
                     health.debt
                 ),
             );
+        } else if let Some(q) =
+            self.preview::<FlashLiquidationQuote>(c, s, c.preview_flash(self.contract, cap, true)?)?
+            && (!inventory || matches!(self.inventory_bounds(c, s, &q)?, InventoryBounds::Fits))
+        {
+            let instructions = self.flash_instructions(c, s, &q, cap, minimum_profit)?;
+            if self.profitable(c, s, &instructions, minimum_profit, q.full)? {
+                position_log::detail(
+                    c.position,
+                    "ordinary_selected",
+                    if inventory {
+                        "inventory full; payment and collateral verified by simulation"
+                    } else {
+                        "swap settlement full; profit verified by simulation"
+                    },
+                );
+                return Ok(Some(LiquidationPlan {
+                    action: "flash_full",
+                    instructions,
+                    minimum_profit,
+                    route_state: None,
+                }));
+            }
         }
         position_log::detail(
             c.position,
             "ordinary_unavailable",
-            "no tested ordinary amount passed the logged quote, funding and simulation checks",
+            "neither the close-factor partial nor a full close passed the logged quote, funding and simulation checks",
         );
         Ok(None)
     }
 
+    /// The emergency partial sells exactly the close-factor share of the
+    /// collateral; the program rejects a larger sale. Only a refused partial
+    /// leads to the full-sale quote, which the program allows only when the
+    /// position is insolvent or that half sale cannot improve health.
     fn emergency_plan(&self, c: &Context, s: &Snapshot) -> Result<Option<LiquidationPlan>> {
-        position_log::progress(c.position, "searching emergency liquidation sizes");
+        position_log::progress(c.position, "quoting the close-factor emergency sale");
         let minimum_profit = required_u64("KEEPER_LIQUIDATION_MIN_PROFIT")?;
         let slippage_bps = std::env::var("KEEPER_EMERGENCY_SLIPPAGE_BPS")
             .unwrap_or_else(|_| "0".into())
@@ -672,37 +724,34 @@ impl LiquidationJob<'_> {
         // Validate even when no quote is available. The default retains the
         // exact quoted limits; an operator must opt in to quote movement.
         emergency_slippage_floor(0, slippage_bps)?;
-        let partial =
-            search_profitable(c.collateral.saturating_sub(1), minimum_profit, |amount| {
-                let Some(q) = self.preview::<EmergencyLiquidationQuote>(
-                    c,
-                    s,
-                    c.preview_emergency(self.contract, amount, false)?,
-                )?
-                else {
-                    return Ok(None);
-                };
-                let instructions = self.emergency_instructions(c, &q, slippage_bps, 0)?;
-                Ok(self
-                    .liquidation_profit(c, s, &instructions, false)?
-                    .map(|profit| (profit, q)))
-            })?;
-        if let Some(quote) = partial {
-            // Score below-floor candidates during adaptive search, then put
-            // the configured profit floor into the chosen transaction itself.
+        let partial_debit = sizing::close_factor_cap(c.collateral);
+        if partial_debit > 0
+            && let Some(quote) = self.preview::<EmergencyLiquidationQuote>(
+                c,
+                s,
+                c.preview_emergency(self.contract, partial_debit, false)?,
+            )?
+        {
+            // The configured profit floor is in the transaction itself.
             let instructions =
                 self.emergency_instructions(c, &quote, slippage_bps, minimum_profit)?;
-            if !self.profitable(c, s, &instructions, minimum_profit, false)? {
-                return Err("selected emergency route failed protected revalidation".into());
+            if self.profitable(c, s, &instructions, minimum_profit, false)? {
+                return Ok(Some(LiquidationPlan {
+                    action: "emergency",
+                    instructions,
+                    minimum_profit,
+                    route_state: None,
+                }));
             }
-            return Ok(Some(LiquidationPlan {
-                action: "emergency",
-                instructions,
-                minimum_profit,
-                route_state: None,
-            }));
+            // An accepted partial means the program refuses the full sale.
+            position_log::detail(
+                c.position,
+                "emergency_unavailable",
+                "close-factor sale missed the configured reward/profit bounds; a full sale is not allowed while it improves health",
+            );
+            return Ok(None);
         }
-        // A failed partial search never authorizes a full close. The program
+        // An unprofitable partial never authorizes a full close. The program
         // must independently accept the full emergency preview.
         if let Some(q) = self.preview::<EmergencyLiquidationQuote>(
             c,
@@ -721,6 +770,7 @@ impl LiquidationJob<'_> {
         }
         Ok(None)
     }
+
     fn emergency_instructions(
         &self,
         c: &Context,
@@ -741,70 +791,79 @@ impl LiquidationJob<'_> {
         Ok(settlement()? == Settlement::Inventory)
     }
 
-    fn flash_plan(
+    /// Checks an inventory quote against the wallet balance and operator bounds.
+    fn inventory_bounds(
+        &self,
+        c: &Context,
+        s: &Snapshot,
+        q: &FlashLiquidationQuote,
+    ) -> Result<InventoryBounds> {
+        let (_, gross) = crate::liquidation::plan::inventory_payment(c, s, q.payment)?;
+        let available = crate::liquidation::plan::token_amount(
+            &s.account(c.named["buyer_refund_account"])?.data,
+        )
+        .ok_or("inventory debt token balance unavailable")?;
+        let cap = required_u64("KEEPER_FLASH_MAX_PAYMENT_DEBIT")?;
+        let min_collateral = required_u64("KEEPER_FLASH_MIN_COLLATERAL_CREDIT")?;
+        position_log::inventory_quote(c, s, q, gross, available);
+        let (reason, bounds) = if gross > available {
+            (
+                Some("insufficient debt-token inventory"),
+                InventoryBounds::OverBudget { gross },
+            )
+        } else if gross > cap {
+            (
+                Some("gross wallet payment exceeds configured maximum"),
+                InventoryBounds::OverBudget { gross },
+            )
+        } else if q.collateral_credit < min_collateral {
+            (
+                Some("net collateral below configured minimum"),
+                InventoryBounds::BelowMinimumCollateral,
+            )
+        } else {
+            (None, InventoryBounds::Fits)
+        };
+        if let Some(reason) = reason {
+            position_log::detail(
+                c.position,
+                "inventory_quote_rejected",
+                &format!(
+                    "{reason}; required_payment_raw={gross} available_raw={available} payment_cap_raw={cap} collateral_raw={} min_collateral_raw={min_collateral}",
+                    q.collateral_credit
+                ),
+            );
+        }
+        Ok(bounds)
+    }
+
+    fn flash_instructions(
         &self,
         c: &Context,
         s: &Snapshot,
         q: &FlashLiquidationQuote,
         repayment: u64,
         min_profit: u64,
-    ) -> Result<Option<Vec<Instruction>>> {
-        if self.inventory_mode()? {
-            let (payment, gross) = crate::liquidation::plan::inventory_payment(c, s, q.payment)?;
-            let available = crate::liquidation::plan::token_amount(
-                &s.account(c.named["buyer_refund_account"])?.data,
-            )
-            .ok_or("inventory debt token balance unavailable")?;
-            let cap = required_u64("KEEPER_FLASH_MAX_PAYMENT_DEBIT")?;
-            let min_collateral = required_u64("KEEPER_FLASH_MIN_COLLATERAL_CREDIT")?;
-            position_log::inventory_quote(c, s, q, gross, available);
-            let reason = if gross > available {
-                Some("insufficient debt-token inventory")
-            } else if gross > cap {
-                Some("gross wallet payment exceeds configured maximum")
-            } else if q.collateral_credit < min_collateral {
-                Some("net collateral below configured minimum")
-            } else {
-                None
-            };
-            if let Some(reason) = reason {
-                position_log::detail(
-                    c.position,
-                    "inventory_quote_rejected",
-                    &format!(
-                        "{reason}; required_payment_raw={gross} available_raw={available} payment_cap_raw={cap} collateral_raw={} min_collateral_raw={min_collateral}",
-                        q.collateral_credit
-                    ),
-                );
-                return Ok(None);
-            }
-            c.flash(
-                self.contract,
-                q,
-                crate::liquidation::plan::FlashPlanOptions {
-                    max_repayment: repayment,
-                    prefix: crate::liquidation::plan::resources()?,
-                    route: vec![payment],
-                    internal: false,
-                    min_buyer_credit: 0,
-                },
-            )
-            .map(Some)
+    ) -> Result<Vec<Instruction>> {
+        let inventory = self.inventory_mode()?;
+        let route = if inventory {
+            vec![crate::liquidation::plan::inventory_payment(c, s, q.payment)?.0]
         } else {
-            c.flash(
-                self.contract,
-                q,
-                crate::liquidation::plan::FlashPlanOptions {
-                    max_repayment: repayment,
-                    prefix: crate::liquidation::plan::resources()?,
-                    route: vec![],
-                    internal: true,
-                    min_buyer_credit: min_profit,
-                },
-            )
-            .map(Some)
-        }
+            vec![]
+        };
+        c.flash(
+            self.contract,
+            q,
+            crate::liquidation::plan::FlashPlanOptions {
+                max_repayment: repayment,
+                prefix: crate::liquidation::plan::resources()?,
+                route,
+                internal: !inventory,
+                min_buyer_credit: if inventory { 0 } else { min_profit },
+            },
+        )
     }
+
     fn profitable(
         &self,
         c: &Context,
@@ -854,7 +913,7 @@ impl LiquidationJob<'_> {
             );
             if compute_limit_rejection(&value) {
                 eprintln!(
-                    "keeper liquidation execution exceeded transaction compute limit; trying other permitted sizes"
+                    "keeper liquidation execution exceeded transaction compute limit; treating it as refused"
                 );
                 return Ok(None);
             }

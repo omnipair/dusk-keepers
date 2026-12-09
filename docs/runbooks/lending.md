@@ -18,6 +18,44 @@ without signing. The captured protocol lock still blocks live startup. This
 devnet artifact update does not grant live release permissions. See the
 [devnet capture record](../devnet-capture.md) for the pinned deployment.
 
+## Liquidation sizing (close factor)
+
+The program sizes every fill; the keeper never searches fill sizes or discounts.
+The rules are the "Keeper guide" in `docs/LIQUIDATION_CLOSE_FACTOR.md` of
+[omnipair/dusk](https://github.com/omnipair/dusk) (PR #120).
+
+| Path | Partial | Full close |
+| --- | --- | --- |
+| Flash | One quote with `max_repayment = KEEPER_FLASH_MAX_REPAY` (default `u64::MAX`) and `full = false`. The program burns at most half the debt shares (`LIQUIDATION_CLOSE_FACTOR_BPS` = 5,000) and clamps a larger request. The fill executes at the ramp discount and must improve health, else `LiquidationDoesNotImproveHealth`. | Quoted after any refused partial. Allowed only when the position is EMA-insolvent or the half partial cannot improve health, else `LiquidationRepayTooLarge`. Needs `KEEPER_FLASH_MAX_REPAY` of at least the debt. |
+| Emergency | Sells exactly `floor(collateral × 5000 / 10000)`. The program rejects a larger sale with `LiquidationRepayTooLarge`. | Quoted after a refused partial. Allowed only when the position is insolvent or the half sale cannot improve health. |
+
+Each pass, per position and debt side:
+
+1. Read `preview_liquidation_health`. Stop if the position is not eligible.
+2. Quote the close-factor flash partial.
+3. If the program refuses it for any reason, or its execution simulation misses
+   the configured bounds, re-read state and health, then quote the full close.
+4. In `both` mode, if no flash route passes, re-read again. When equity is at or
+   below 70% of maintenance, quote the emergency partial, then the full sale if
+   the partial is refused.
+5. Submit the selected plan once. The next pass (every `DISCOVERY_INTERVAL_MS`,
+   default 5 s) re-reads health after journal reconciliation and repeats: one
+   partial can leave the position liquidatable but healthier.
+
+There is no recovery target (the former maintenance + 2 points), no discount
+search and no fill-size proof. The close factor is a maximum, so an inventory
+wallet that cannot fund the half partial requotes a smaller one (see below).
+Internal and Jupiter settlement quote only the close-factor partial: if it misses
+`KEEPER_LIQUIDATION_MIN_PROFIT`, the position is reported unfilled and no
+smaller fill is tried. Lower `KEEPER_FLASH_MAX_REPAY` to cap fills on thin routes.
+
+**Deployment dependency.** This sizing targets the close-factor program from
+omnipair/dusk PR #120. The pinned program (`mainnet-2026-11-19`, Dusk
+`aa196e34`) predates it: it rejects a partial that overshoots its first
+recovery instead of clamping it, so the `u64::MAX` partial is usually refused
+and most positions stay unfilled. Deploy this revision only with the protocol
+pin bump to the close-factor program.
+
 ## Economic bounds
 
 Ordinary execution requires `KEEPER_FLASH_MAX_REPAY`. Jupiter settlement
@@ -34,9 +72,11 @@ For an inventory purchase, set `KEEPER_FLASH_SETTLEMENT=inventory`,
 It pays the debt token from that worker's wallet and keeps the quoted collateral,
 without a swap, market-price comparison, or profit floor. It supports every
 discovered supported market; the obsolete `KEEPER_FLASH_MARKET` setting is ignored.
-The transfer is grossed up for effective token transfer fees, and candidates that
-exceed actual wallet funds or the configured debit bound are skipped so smaller
-amounts can be tested. Simulated debt reduction, wallet debit/credit, session
+The transfer is grossed up for effective token transfer fees. The first partial
+quote requests at most the wallet balance and the debit bound. If its gross
+payment still exceeds either, the keeper requotes the partial scaled to that
+budget, at most four quotes per pass. A quote below the collateral minimum is not
+requoted, since a smaller fill only lowers the credit. Simulated debt reduction, wallet debit/credit, session
 closure, and all on-chain eligibility rules still must pass.
 
 To buy at the program's quoted terms up to available inventory, explicitly set
@@ -67,21 +107,21 @@ reward floor below `KEEPER_LIQUIDATION_MIN_PROFIT`. For example, `10` allows 0.1
 `10000` allows 100%: the quote-derived reward and swap-output floors become zero,
 while the configured minimum profit remains enforced on chain.
 An inventory purchase bound does not replace the emergency reward/profit bound.
-Full liquidation always requires an accepted full preview, regardless of whether
-partial searches found a route. Both mechanisms retain their pinned protocol
+Full liquidation always requires an accepted full preview; a refused or
+unprofitable partial is never permission. Both mechanisms retain their pinned protocol
 eligibility and loss-allocation rules.
 
 ## Simulation fallback
 
-An expected partial execution rejection (including final plan revalidation)
-ends partial size searching for that attempt. The keeper discards the quote,
+A refused close-factor partial, or an expected rejection of its execution
+simulation, ends the partial phase for that attempt. The keeper discards the quote,
 re-reads the position, market, wallet, oracle and fee accounts, and previews
 health again before trying a full ordinary liquidation. The full preview must
 independently permit closing the position; a partial rejection is not permission.
 
 If no full ordinary route passes and `KEEPER_LENDING_MODE=both`, the keeper
-refreshes again and checks emergency eligibility before searching emergency
-sizes. The pinned emergency threshold is equity at or below 70% of maintenance.
+refreshes again and checks emergency eligibility before quoting the
+close-factor emergency sale. The pinned emergency threshold is equity at or below 70% of maintenance.
 The on-chain emergency preview and execution simulation must still approve the
 size, health improvement, payment and reward bounds. Logs identify each refresh
 and explain when emergency is unavailable. This sequence is bounded to one

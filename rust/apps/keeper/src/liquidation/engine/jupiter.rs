@@ -1,4 +1,4 @@
-//! Bounded external route search; shares the ordinary Dusk eligibility preview,
+//! Jupiter-routed flash settlement. Shares the close-factor Dusk preview,
 //! post-state checks and durable submission machinery with other settlements.
 use super::*;
 use crate::{
@@ -67,141 +67,134 @@ impl LiquidationJob<'_> {
             && std::env::var("KEEPER_JUPITER_LOCAL_FORK").as_deref() == Ok("1");
         check_network(&genesis, local_fork)?;
         let client = Client::new(&config);
-        // HTTP-backed search has its own small budget, not the 256-probe local
-        // adaptive search. Reserve a candidate for independently permitted full
-        // liquidation; no failure of a partial preview authorizes a full close.
+        // One Dusk quote per phase, as for the other settlements: the
+        // close-factor partial at the operator cap (the program clamps it to
+        // half the debt shares), then, after a refresh, the full close. Route
+        // builds beyond the first only retry with fewer accounts. Reserve one
+        // build for the full close when the cap covers the debt; the program
+        // alone decides whether that close is allowed.
         let full_allowed = cap >= health.debt;
-        let partial_count = config.attempts.saturating_sub(usize::from(full_allowed));
         let mut builds = if full_only {
             *position_budget
         } else {
             position_budget.saturating_sub(usize::from(full_allowed))
         };
-        let mut candidates: Vec<_> = super::super::search::slices(cap.min(health.debt))
-            .into_iter()
-            .take(if full_only { 0 } else { partial_count })
-            .map(|a| (a, false))
-            .collect();
-        if full_only && full_allowed {
-            candidates.push((cap, true));
-        }
-        for (repay, full) in candidates {
+        let candidate = if full_only {
+            full_allowed.then_some((cap, true))
+        } else {
+            Some((cap, false))
+        };
+        let Some((repay, full)) = candidate.filter(|_| builds > 0) else {
+            return Ok(None);
+        };
+        let Some(q) = self.preview::<FlashLiquidationQuote>(
+            c,
+            s,
+            c.preview_flash(self.contract, repay, full)?,
+        )?
+        else {
+            return Ok(None);
+        };
+        let (payment, gross) = inventory_payment(c, s, q.payment)?;
+        let required_output = gross
+            .checked_add(minimum_profit)
+            .ok_or("Jupiter payment/profit overflow")?;
+        let request = request(c, q.collateral_credit);
+        let mut max_accounts = config.max_accounts;
+        loop {
             if builds == 0 {
                 break;
             }
-            let Some(q) = self.preview::<FlashLiquidationQuote>(
-                c,
-                s,
-                c.preview_flash(self.contract, repay, full)?,
-            )?
-            else {
-                continue;
+            builds -= 1;
+            *position_budget -= 1;
+            let Some(route) = client.build(&config, &request, max_accounts, pass_budget)? else {
+                break;
             };
-            let (payment, gross) = inventory_payment(c, s, q.payment)?;
-            let required_output = gross
-                .checked_add(minimum_profit)
-                .ok_or("Jupiter payment/profit overflow")?;
-            let request = request(c, q.collateral_credit);
-            let mut max_accounts = config.max_accounts;
-            loop {
-                if builds == 0 {
-                    break;
-                }
-                builds -= 1;
-                *position_budget -= 1;
-                let Some(route) = client.build(&config, &request, max_accounts, pass_budget)?
-                else {
-                    break;
-                };
-                let mint = s.account(c.named["debt_mint"])?;
-                let fee = decode_mint_fees(&mint.owner, &mint.data)?;
-                // Conservatively deduct the output transfer fee even if a route
-                // already reports net output. Never count withheld tokens as profit.
-                let net_minimum = fee.map_or(route.minimum_output, |f| {
-                    f.credit(c.epoch, route.minimum_output, false, true)
-                });
-                if net_minimum < required_output {
-                    break;
-                }
-                let extra = route.read_keys();
-                let count = s
-                    .accounts
-                    .keys()
-                    .map(|k| key(k))
-                    .collect::<Result<BTreeSet<_>>>()?
-                    .union(&extra.iter().copied().collect())
-                    .count();
-                if count > 100 {
-                    if reduce_accounts(&mut max_accounts) {
-                        continue;
-                    }
-                    break;
-                }
-                // One coherent RPC batch, including route pools, programs and
-                // actual lookup-table accounts. Never splice quote API account data.
-                let (fresh, snapshot) =
-                    self.fresh_with_extra(c.position, &c.kind, c.debt_asset, &extra)?;
-                let base = Snapshot {
-                    slot: snapshot.slot,
-                    accounts: snapshot
-                        .accounts
-                        .iter()
-                        .filter(|(k, _)| s.accounts.contains_key(*k))
-                        .map(|(k, a)| (k.clone(), a.clone()))
-                        .collect(),
-                };
-                if state_hash(s, c.epoch)? != state_hash(&base, fresh.epoch)? {
-                    return Err("state or fee epoch changed during Jupiter routing; requote".into());
-                }
-                validate_snapshot(&route, &request, &snapshot)?;
-                let expires_at = route.expires_at;
-                let instructions = compose(
-                    &fresh,
-                    self.contract,
-                    &q,
-                    repay,
-                    route,
-                    payment.clone(),
-                    config.priority_lamports,
-                )?;
-                let message = self.message(&fresh, &snapshot, &instructions, [0; 32])?;
-                if serialize_transaction(&[[0; 64]], &message).len() > 1232 {
-                    if reduce_accounts(&mut max_accounts) {
-                        continue;
-                    }
-                    break;
-                }
-                let state = RouteState {
-                    snapshot,
-                    expires_at,
-                };
-                check_deadline(Some(&state))?;
-                if self.profitable(
-                    &fresh,
-                    &state.snapshot,
-                    &instructions,
-                    minimum_profit,
-                    q.full,
-                )? {
-                    check_deadline(Some(&state))?;
-                    return Ok(Some(LiquidationPlan {
-                        action: if q.full {
-                            "flash_jupiter_full"
-                        } else {
-                            "flash_jupiter"
-                        },
-                        instructions,
-                        minimum_profit,
-                        route_state: Some(state),
-                    }));
-                }
-                // Refresh before full liquidation after an expected partial
-                // execution rejection; never recycle the failed route or quote.
-                if !full {
-                    return Ok(None);
+            let mint = s.account(c.named["debt_mint"])?;
+            let fee = decode_mint_fees(&mint.owner, &mint.data)?;
+            // Conservatively deduct the output transfer fee even if a route
+            // already reports net output. Never count withheld tokens as profit.
+            let net_minimum = fee.map_or(route.minimum_output, |f| {
+                f.credit(c.epoch, route.minimum_output, false, true)
+            });
+            if net_minimum < required_output {
+                break;
+            }
+            let extra = route.read_keys();
+            let count = s
+                .accounts
+                .keys()
+                .map(|k| key(k))
+                .collect::<Result<BTreeSet<_>>>()?
+                .union(&extra.iter().copied().collect())
+                .count();
+            if count > 100 {
+                if reduce_accounts(&mut max_accounts) {
+                    continue;
                 }
                 break;
             }
+            // One coherent RPC batch, including route pools, programs and
+            // actual lookup-table accounts. Never splice quote API account data.
+            let (fresh, snapshot) =
+                self.fresh_with_extra(c.position, &c.kind, c.debt_asset, &extra)?;
+            let base = Snapshot {
+                slot: snapshot.slot,
+                accounts: snapshot
+                    .accounts
+                    .iter()
+                    .filter(|(k, _)| s.accounts.contains_key(*k))
+                    .map(|(k, a)| (k.clone(), a.clone()))
+                    .collect(),
+            };
+            if state_hash(s, c.epoch)? != state_hash(&base, fresh.epoch)? {
+                return Err("state or fee epoch changed during Jupiter routing; requote".into());
+            }
+            validate_snapshot(&route, &request, &snapshot)?;
+            let expires_at = route.expires_at;
+            let instructions = compose(
+                &fresh,
+                self.contract,
+                &q,
+                repay,
+                route,
+                payment.clone(),
+                config.priority_lamports,
+            )?;
+            let message = self.message(&fresh, &snapshot, &instructions, [0; 32])?;
+            if serialize_transaction(&[[0; 64]], &message).len() > 1232 {
+                if reduce_accounts(&mut max_accounts) {
+                    continue;
+                }
+                break;
+            }
+            let state = RouteState {
+                snapshot,
+                expires_at,
+            };
+            check_deadline(Some(&state))?;
+            if self.profitable(
+                &fresh,
+                &state.snapshot,
+                &instructions,
+                minimum_profit,
+                q.full,
+            )? {
+                check_deadline(Some(&state))?;
+                return Ok(Some(LiquidationPlan {
+                    action: if q.full {
+                        "flash_jupiter_full"
+                    } else {
+                        "flash_jupiter"
+                    },
+                    instructions,
+                    minimum_profit,
+                    route_state: Some(state),
+                }));
+            }
+            // An expected execution rejection ends this phase. The caller
+            // refreshes before any full close; never recycle the route or quote.
+            break;
         }
         Ok(None)
     }

@@ -69,8 +69,7 @@ def reason(raw):
         ('ordinary_fallback:', 'Refreshing the position before trying full liquidation.'),
         ('emergency_eligibility:', 'Refreshing the position to check emergency liquidation eligibility.'),
         ('emergency_unavailable:', 'The position is not eligible for emergency liquidation.'),
-        ('partial_simulation_rejected:', 'Partial liquidation failed its simulation. Refreshing before the next attempt.'),
-        ('partial_revalidation_rejected:', 'The partial liquidation is no longer valid. Refreshing the position.'),
+        ('partial_simulation_rejected:', 'The half-debt partial failed its simulation. Refreshing before trying full liquidation.'),
         ('deployment changed', 'The deployed program has changed. Update the keeper’s deployment capture before restarting.'),
         ('deployment account identity changed', 'The deployed program no longer matches this keeper’s configuration.'),
         ('last completed scan is stale', 'The last scan is taking longer than expected.'),
@@ -161,8 +160,9 @@ class HumanLogs:
             return []
         if text.startswith('liquidation_progress '):
             stage = text.split('stage=', 1)[-1]
-            message = {'searching ordinary liquidation routes': 'Checking repayment from wallet inventory.',
-                       'searching emergency liquidation sizes': 'Checking emergency liquidation amounts.'}.get(stage, readable(stage))
+            message = {'quoting the close-factor flash partial': 'Quoting a partial liquidation of up to half the debt.',
+                       'quoting the full flash liquidation': 'Quoting a full liquidation.',
+                       'quoting the close-factor emergency sale': 'Quoting an emergency sale of half the collateral.'}.get(stage, readable(stage))
             return self.once((data.get('position'), 'progress', stage),
                              'Position ' + short(data.get('position', '?')) + ': ' + message)
         if text.startswith('liquidation_detail '):
