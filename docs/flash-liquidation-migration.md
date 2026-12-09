@@ -42,14 +42,16 @@ every pass; final-notice markets get priority. Health previews never produce sig
 
 Every decision starts with fresh RPC position, market, both mint accounts, Clock,
 vault, hLP state and active oracle reports. Indexer data never authorizes execution. Previews use the
-program's symmetric-EMA eligibility and partial/full permissions. The keeper starts
-with bounded geometric sizes, measures complete-route execution profit, refines the
-best interval, and exhaustively scans the final 64-atom window so integer-rounding
-peaks are not hidden by the coarse probes. Failure of this bounded search is **not
-proof** that a full close is allowed. Only an accepted full preview permits the full
-plan. A probe exceeding the chain compute budget is logged and skipped;
-invariant/ABI errors remain loud. Eligible positions with no acceptable adaptively
-searched route are explicitly reported as unfilled.
+program's symmetric-EMA eligibility and close-factor partial/full permissions. The
+keeper quotes one close-factor flash partial (`max_repayment =
+KEEPER_FLASH_MAX_REPAY`, clamped on chain to half the debt shares) and, after any
+refused partial, one full close; the emergency path sells exactly half the
+collateral, then quotes the full sale. It never searches sizes or discounts; see
+[liquidation sizing](runbooks/lending.md#liquidation-sizing-close-factor). A refused
+partial is **not proof** that a full close is allowed. Only an accepted full preview
+permits the full plan. A quote exceeding the chain compute budget is logged and
+treated as refused; invariant/ABI errors remain loud. Eligible positions with no
+acceptable route are explicitly reported as unfilled.
 
 ## Settlement modes and bounds
 
@@ -94,7 +96,7 @@ Bounds apply in each market's token units; choose them deliberately when asset d
 | `KEEPER_MODE=shadow` | Simulate only; candidate locks cannot enter live mode. |
 | `KEEPER_SHADOW_PUBLIC_KEY` | Public buyer identity; shadow does not load a private key. |
 | `KEEPER_FLASH_SETTLEMENT=jupiter` | Default ordinary route; explicit `dusk` for internal settlement/devnet, or `inventory`. See [Jupiter routing](runbooks/jupiter-routing.md). |
-| `KEEPER_FLASH_MAX_REPAY` | Positive maximum net debt repayment for ordinary fill probes. |
+| `KEEPER_FLASH_MAX_REPAY` | Positive operator cap on one flash repayment, sent as `max_repayment`. `18446744073709551615` lets the program clamp the partial to the close factor; a full close needs a cap of at least the debt. |
 | `KEEPER_LIQUIDATION_MIN_PROFIT` | Minimum simulated debt-token gain for internal/emergency execution. Account for SOL fees operationally; there is no built-in SOL exchange-rate feed. |
 | `KEEPER_EMERGENCY_SLIPPAGE_BPS` | Emergency reward/output quote tolerance, `0..10000` basis points (up to 100%); default `0`. The configured profit floor remains enforced on chain. |
 | `KEEPER_FLASH_MARKET` | Obsolete and ignored; inventory purchases cover all supported markets. |

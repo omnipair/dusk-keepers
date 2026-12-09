@@ -15,10 +15,9 @@ import { resolveLiquidationAccounts } from "../packages/dusk-adapter/src/liquida
 const layout = JSON.parse(
   readFileSync("protocol/keeper-account-layout.v1.json", "utf8"),
 );
-for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mode = "both", rejectOrdinary = false, rejectEmergencyDust = false, emergencySlippage = "0", driftEmergencyQuote = false, oracle = false, devnetAllMarkets = false, maxSends = "4", debtShares = null, clockMismatch = false, inventoryBalance = null, paymentCap = "18446744073709551615", requiredLog = null, fallback = null, fallbackAfter = 1, rejectFull = false, refreshedHealth = null, refreshRpcError = false, unexpectedExecution = false } of [
+for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mode = "both", rejectOrdinary = false, rejectEmergencyPartial = false, emergencySlippage = "0", driftEmergencyQuote = false, oracle = false, devnetAllMarkets = false, maxSends = "4", debtShares = null, clockMismatch = false, inventoryBalance = null, paymentCap = "18446744073709551615", requiredLog = null, fallback = null, fallbackAfter = 1, rejectFull = false, refreshedHealth = null, refreshRpcError = false, unexpectedExecution = false } of [
   ...[
     { name: "partial execution rejection refreshes before full inventory liquidation", expected: "flash_full" },
-    { name: "selected partial revalidation refreshes before full inventory liquidation", expected: "flash_full", fallbackAfter: 2 },
     { name: "rejected full liquidation refreshes before eligible emergency fallback", expected: "emergency", rejectFull: true },
     { name: "ordinary-only full rejection never enters emergency", expected: "unfilled", rejectFull: true, mode: "ordinary", file: "01-flash-BorrowPosition.json", profile: "lending" },
     { name: "fresh health below emergency threshold skips emergency probes", expected: "unfilled", rejectFull: true, refreshedHealth: "ordinary_only" },
@@ -163,8 +162,8 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     settlement: "inventory",
     maxRepay: "18446744073709551615",
     minProfit: "0",
-    rejectEmergencyDust: true,
-    name: "zero-output dust probe still reaches a valid full emergency liquidation",
+    rejectEmergencyPartial: true,
+    name: "zero-output close-factor emergency sale still reaches a valid full emergency liquidation",
   },
   {
     file: "02-emergency-BorrowPosition.json", profile: "lending", expected: "unfilled",
@@ -191,16 +190,17 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     settlement: "inventory", maxRepay: "18446744073709551615", minProfit: "96",
     driftEmergencyQuote: true, emergencySlippage: "10000", name: "100 percent emergency tolerance still enforces minimum profit",
   },
-  // The geometric probes top out at seven atoms for this fixture. Adaptive
-  // refinement must find the non-geometric 996-atom fill yielding eight.
+  // One flash quote per pass at the maximum repayment: the program clamps
+  // the partial to the close factor. No size is searched in either case.
   {
-    file: "01-flash-BorrowPosition.json",
-    profile: "lending",
-    expected: "flash",
-    settlement: "dusk",
-    maxRepay: "1000",
-    minProfit: "8",
-    name: "adaptive non-geometric partial",
+    file: "01-flash-BorrowPosition.json", profile: "lending", expected: "flash",
+    settlement: "dusk", maxRepay: "18446744073709551615", minProfit: "1",
+    name: "internal settlement quotes one close-factor partial at the maximum repayment",
+  },
+  {
+    file: "01-flash-BorrowPosition.json", profile: "lending", expected: "unfilled",
+    settlement: "dusk", maxRepay: "18446744073709551615", minProfit: "1000000",
+    name: "a close-factor partial below the profit floor is skipped, not resized",
   },
 ] as const) {
   test(`native ${profile} completes ${name} via RPC`, async () => {
@@ -249,11 +249,50 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     let clockMismatches = 0;
     const previewNames = ["preview_flash_liquidation", "preview_emergency_liquidation"];
     const previews: string[] = [];
-    let rejectedDustProbes = 0;
+    let rejectedEmergencyPartials = 0;
+    // Partial requests as the keeper sent them, before the stand-in below.
+    const partialFlashRequests: bigint[] = [];
+    const partialEmergencyRequests: { requested: bigint; collateral: bigint }[] = [];
     let fullEmergencyPreviews = 0;
     const fullEmergencyBounds: { reward: bigint; output: bigint }[] = [];
     const healthPreviews: { debt: bigint; collateralValue: bigint; maintenance: number }[] = [];
     const discriminator = (name: string) => createHash("sha256").update(`global:${name}`).digest().subarray(0, 8);
+    const collateralPath = f.kind === "LeveragePosition" ? "collateral_amount" : f.debtAsset === 0 ? "quote_collateral" : "base_collateral";
+    const collateralField = layout.accounts.find((a: any) => a.name === f.kind).fields.find((v: any) => v.path === collateralPath);
+    const positionCollateral = () => Buffer.from(svm.getAccount(new PublicKey(f.position))!.data).readBigUInt64LE(collateralField.offset);
+    // The pinned program predates the close factor: it rejects a flash partial
+    // that overshoots its first recovery instead of clamping it to half the
+    // debt shares. Until the pins move to a close-factor program, stand in for
+    // that clamp by capping partial requests at the repayment this fixture
+    // captured as accepted. Remove this once the pinned program clamps.
+    const closeFactorStandIn = BigInt(f.maxRepayment ?? "0");
+    const setInstructionData = (tx: VersionedTransaction, index: number, data: Buffer) => {
+      const message: any = tx.message;
+      if (message.version === 0) message.compiledInstructions[index].data = data;
+      else message.instructions[index].data = bs58.encode(data);
+    };
+    const recordPartialRequests = (tx: VersionedTransaction) => {
+      tx.message.compiledInstructions.forEach((ix, index) => {
+        const data = Buffer.from(ix.data);
+        const tag = data.subarray(0, 8);
+        if (tag.equals(discriminator("preview_emergency_liquidation")) && !data[17]) {
+          partialEmergencyRequests.push({ requested: data.readBigUInt64LE(9), collateral: positionCollateral() });
+          return;
+        }
+        // Preview: debt side then max_repayment at 9, full at 17. Begin: a
+        // 32-byte position and debt side, then max_repayment at 41, full at 73.
+        const preview = tag.equals(discriminator("preview_flash_liquidation"));
+        if (!preview && !tag.equals(discriminator("begin_flash_liquidation"))) return;
+        const [offset, fullAt] = preview ? [9, 17] : [41, 73];
+        if (data[fullAt]) return;
+        const requested = data.readBigUInt64LE(offset);
+        if (preview) partialFlashRequests.push(requested);
+        if (closeFactorStandIn > 0n && requested > closeFactorStandIn) {
+          data.writeBigUInt64LE(closeFactorStandIn, offset);
+          setInstructionData(tx, index, data);
+        }
+      });
+    };
     const rpcAccount = (a: any) => {
       if (!a) return null;
       const field = (name: string) =>
@@ -347,6 +386,7 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
             const tx = VersionedTransaction.deserialize(
               Buffer.from(p[0], "base64"),
             );
+            recordPartialRequests(tx);
             const invoked = previewNames.filter((name) => tx.message.compiledInstructions.some((ix) => Buffer.from(ix.data).subarray(0, 8).equals(discriminator(name))));
             previews.push(...invoked);
             for (const ix of tx.message.compiledInstructions) {
@@ -378,9 +418,7 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
                 const positionKey = new PublicKey(f.position);
                 const position = svm.getAccount(positionKey)!;
                 const data = Buffer.from(position.data);
-                const collateralPath = f.kind === "LeveragePosition" ? "collateral_amount" : f.debtAsset === 0 ? "quote_collateral" : "base_collateral";
-                const field = layout.accounts.find((a: any) => a.name === f.kind).fields.find((v: any) => v.path === collateralPath);
-                data.writeBigUInt64LE(data.readBigUInt64LE(field.offset) / 4n, field.offset);
+                data.writeBigUInt64LE(data.readBigUInt64LE(collateralField.offset) / 4n, collateralField.offset);
                 svm.setAccount(positionKey, { ...position, data });
                 const clock = svm.getClock(); clock.slot += 1n; clock.unixTimestamp += 1n; svm.setClock(clock);
                 answer = rejection("LiquidationDoesNotImproveHealth", 6138);
@@ -406,8 +444,8 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
               }
               const data = Buffer.from(emergency.data);
               if (data[17]) fullEmergencyPreviews++;
-              if (rejectEmergencyDust && data.readBigUInt64LE(9) === 1n && !data[17]) {
-                rejectedDustProbes++;
+              if (rejectEmergencyPartial && !data[17]) {
+                rejectedEmergencyPartials++;
                 answer = { context, value: {
                   err: { InstructionError: [2, { Custom: 6032 }] },
                   logs: ["Program log: AnchorError thrown in programs/dusk/src/transitions/amm/mod.rs:1806. Error Code: InsufficientOutputAmount. Error Number: 6032. Error Message: Insufficient output amount."],
@@ -555,6 +593,25 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
         : expected === "debt_free" ? /state=DEBT_FREE health_factor=n\/a/
         : expected === "unfilled" ? /eligible but unfilled/
         : expected === "error" ? (refreshRpcError ? /injected snapshot refresh failure/ : /injected unexpected ordinary failure/) : new RegExp(`shadow ${expected}`);
+      // The keeper never searches sizes: an emergency partial sells exactly
+      // the close-factor share of the collateral, internal settlement quotes
+      // one flash partial per pass at the maximum repayment, and only an
+      // over-budget inventory wallet requotes a smaller partial, a bounded
+      // number of times.
+      const checkCloseFactorSizing = (passes: number) => {
+        for (const { requested, collateral } of partialEmergencyRequests)
+          assert.equal(requested, collateral / 2n, "an emergency partial sells exactly the close-factor share");
+        assert.ok(partialEmergencyRequests.length <= passes, "one emergency partial quote per pass");
+        if (settlement === "inventory") {
+          assert.ok(partialFlashRequests.length <= 4 * passes, `${partialFlashRequests}`);
+          if (inventoryBalance === "1000" || paymentCap === "1000") {
+            assert.equal(partialFlashRequests[0], 1000n, "the first quote is bounded by the wallet budget");
+            assert.ok(partialFlashRequests[1] < 1000n, "an over-budget partial is requoted smaller");
+          }
+        } else {
+          assert.deepEqual(partialFlashRequests, Array(passes).fill(BigInt(maxRepay)));
+        }
+      };
       const first = await once();
       assert.equal(first.code, 0, first.output);
       assert.match(first.output, expectedOutput);
@@ -598,6 +655,7 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
         }
         if (refreshedHealth === "ordinary_only") assert.match(first.output, /emergency_unavailable/);
         assert.ok(!first.output.includes("selected flash route failed protected revalidation"));
+        checkCloseFactorSizing(1);
         return;
       }
       const advanced = svm.getClock();
@@ -616,9 +674,9 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
       } else assert.ok(simulations >= 4);
       if (expected === "flash" && settlement === "inventory") assert.equal(simulatedSwaps, 0, "inventory settlement must retain collateral without a swap");
       if (clockMismatch) assert.equal(clockMismatches, 1);
-      if (rejectEmergencyDust) {
-        assert.equal(rejectedDustProbes, 2, "each pass must reach the dust-size rejection");
-        assert.equal(fullEmergencyPreviews, 2, "dust rejection must not abort the independent full-close preview");
+      if (rejectEmergencyPartial) {
+        assert.equal(rejectedEmergencyPartials, 2, "each pass quotes one close-factor emergency sale");
+        assert.equal(fullEmergencyPreviews, 2, "a refused partial must not abort the independent full-close preview");
         assert.match(first.output, /shadow emergency_full/);
         assert.ok(!first.output.includes("unexpected preview rejection"));
         assert.match(first.output, /emergency_preview_rejected.*InsufficientOutputAmount/);
@@ -635,6 +693,7 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
       }
       if (oracle) assert.ok(oracleReads >= 2, "each fresh evaluation must fetch the active feed into its snapshot");
       if (mode === "emergency") assert.ok(!previews.includes("preview_flash_liquidation"));
+      checkCloseFactorSizing(2);
       if (expected === "flash" || mode === "ordinary" || rejectOrdinary) assert.ok(!previews.includes("preview_emergency_liquidation"));
       if (expected === "emergency") {
         assert.ok(previews.includes("preview_emergency_liquidation"));

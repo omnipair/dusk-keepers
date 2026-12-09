@@ -62,7 +62,12 @@ pub fn classify_simulation_failure(detail: &str) -> (ReasonCode, Option<Expected
             Some(ExpectedRace::ObligationNoLongerLiquidatable),
         );
     }
-    if detail.contains("LiquidationRepayTooLarge") {
+    // Close-factor refusals: a partial that cannot improve health, a full
+    // close refused while the half partial still helps, or an emergency sale
+    // above half the collateral. None of them is a keeper fault.
+    if detail.contains("LiquidationRepayTooLarge")
+        || detail.contains("LiquidationDoesNotImproveHealth")
+    {
         return (ReasonCode::BoundsNotMet, None);
     }
     if detail.contains("InvalidAssetMint") || detail.contains("InvalidMint") {
@@ -78,4 +83,28 @@ pub fn classify_simulation_failure(detail: &str) -> (ReasonCode, Option<Expected
         return (ReasonCode::InsufficientSignerBalance, None);
     }
     (ReasonCode::SimulationRejected, None)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn close_factor_refusals_are_quiet_bounds() {
+        for name in [
+            "LiquidationRepayTooLarge",
+            "LiquidationDoesNotImproveHealth",
+        ] {
+            assert_eq!(
+                classify_simulation_failure(&format!(
+                    "Program log: AnchorError occurred. Error Code: {name}."
+                )),
+                (ReasonCode::BoundsNotMet, None)
+            );
+        }
+        assert_eq!(
+            classify_simulation_failure("Error Code: BrokenInvariant."),
+            (ReasonCode::UnsupportedProtocol, None)
+        );
+    }
 }

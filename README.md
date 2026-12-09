@@ -50,7 +50,7 @@ rust/apps/keeper/src/
     revenue/      Protocol revenue auctions
     lifecycle/    Announced operator bundle execution
     sentinel/     Read-only discovery and transfer-fee monitoring
-  liquidation/    Shared lending/leverage engine, plans, search and simulation
+  liquidation/    Shared lending/leverage engine, plans, sizing and simulation
   runtime/        RPC, accounts, signing, transaction encoding and journal
   config.rs       Service profile and mode validation
   health.rs       Observation state and health/readiness endpoints
@@ -159,7 +159,7 @@ already-fetched journal evidence and adds no RPC requests or signing decisions.
 Colors are automatic in a terminal. Set `KEEPER_LOG_COLOR=always` when forwarding
 output through a terminal launcher, or `KEEPER_LOG_COLOR=never` for plain text;
 `NO_COLOR` always disables colors. `KEEPER_LOG_POSITIONS=1` also colors position
-health and prints progress while liquidation routes are being searched.
+health and prints progress while liquidations are quoted.
 Detailed logs also identify every preview amount, program rejection, inventory
 funding shortfall, and simulated wallet debit/collateral credit. For purchases
 that pay directly from the keeper's inventory without a swap or profit filter,

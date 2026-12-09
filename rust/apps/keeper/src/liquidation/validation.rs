@@ -90,8 +90,10 @@ pub(crate) fn state_hash(s: &Snapshot, epoch: u64) -> Result<String> {
     ))
 }
 
-// Financial bounds are expected during size probing. ABI, account, invariant,
-// and arithmetic failures must remain visible instead of looking unprofitable.
+// Program refusals of a close-factor partial or a full close are expected:
+// the keeper quotes the full close after any refused partial. ABI, account,
+// invariant and arithmetic failures must remain visible instead of looking
+// unprofitable.
 pub(super) fn rejection_detail(value: &serde_json::Value) -> String {
     let errors = value["value"]["logs"]
         .as_array()
@@ -120,8 +122,8 @@ pub(super) fn expected_bound_rejection(value: &serde_json::Value) -> bool {
         "LiquidationRepayTooLarge",
         "LiquidationDoesNotImproveHealth",
         "InsufficientAmount",
-        // Tiny collateral probes can round the AMM output to zero. Reject
-        // that candidate without aborting refinement or the full-close preview.
+        // A small emergency partial can round the AMM output to zero. Reject
+        // it without aborting the full-close preview.
         "InsufficientOutputAmount",
         "InsufficientDebt",
         "SlippageExceeded",
@@ -139,7 +141,7 @@ pub(super) fn expected_bound_rejection(value: &serde_json::Value) -> bool {
 
 pub(crate) fn compute_limit_rejection(value: &serde_json::Value) -> bool {
     // RPCs may expose the structured error without the compact enum spelling
-    // in logs. A compute-bound large fill must not stop smaller probes.
+    // in logs. A compute-bound partial must not block the full-close quote.
     if value["value"]["err"]
         .to_string()
         .contains("ComputationalBudgetExceeded")
@@ -158,8 +160,9 @@ pub(crate) fn compute_limit_rejection(value: &serde_json::Value) -> bool {
 }
 
 // The pinned program uses this error for `require_gt!(shares, 0)` as well
-// as invalid index arithmetic. Recognize only the explicit zero/zero bound;
-// all other arithmetic failures remain visible and abort the attempt.
+// as invalid index arithmetic. A partial that burns no share (a one-share
+// position, or an inventory-sized repayment below one share) hits the explicit
+// zero/zero bound; all other arithmetic failures remain visible and abort.
 pub(super) fn zero_share_probe(value: &serde_json::Value) -> bool {
     let Some(logs) = value["value"]["logs"].as_array() else {
         return false;
@@ -222,7 +225,7 @@ mod tests {
         assert_ne!(initial, state_hash(&b, 4).unwrap());
     }
     #[test]
-    fn compute_limits_allow_smaller_probes_for_all_rpc_error_forms() {
+    fn compute_limits_are_recognized_in_all_rpc_error_forms() {
         for value in [
             serde_json::json!({"value":{"err":{"InstructionError":[4,"ComputationalBudgetExceeded"]},"logs":[]}}),
             serde_json::json!({"value":{"err":"TransactionErrorInstructionError { index: 4, error: ComputationalBudgetExceeded }","logs":[]}}),
