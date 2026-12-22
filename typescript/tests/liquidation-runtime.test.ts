@@ -15,7 +15,7 @@ import { resolveLiquidationAccounts } from "../packages/dusk-adapter/src/liquida
 const layout = JSON.parse(
   readFileSync("protocol/keeper-account-layout.v1.json", "utf8"),
 );
-for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mode = "both", rejectOrdinary = false, rejectEmergencyPartial = false, emergencySlippage = "0", driftEmergencyQuote = false, oracle = false, devnetAllMarkets = false, maxSends = "4", debtShares = null, clockMismatch = false, inventoryBalance = null, paymentCap = "18446744073709551615", requiredLog = null, fallback = null, fallbackAfter = 1, rejectFull = false, refreshedHealth = null, refreshRpcError = false, unexpectedExecution = false } of [
+for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mode = "both", rejectOrdinary = false, emergencySlippage = "0", driftEmergencyQuote = false, oracle = false, devnetAllMarkets = false, maxSends = "4", debtShares = null, clockMismatch = false, inventoryBalance = null, paymentCap = "18446744073709551615", requiredLog = null, fallback = null, fallbackAfter = 1, rejectFull = false, refreshedHealth = null, refreshRpcError = false, unexpectedExecution = false } of [
   ...[
     { name: "partial execution rejection refreshes before full inventory liquidation", expected: "flash_full" },
     { name: "rejected full liquidation refreshes before eligible emergency fallback", expected: "emergency", rejectFull: true },
@@ -156,16 +156,6 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     name: "leverage emergency",
   },
   {
-    file: "03-emergency-LeveragePosition.json",
-    profile: "leverage",
-    expected: "emergency",
-    settlement: "inventory",
-    maxRepay: "18446744073709551615",
-    minProfit: "0",
-    rejectEmergencyPartial: true,
-    name: "zero-output close-factor emergency sale still reaches a valid full emergency liquidation",
-  },
-  {
     file: "02-emergency-BorrowPosition.json", profile: "lending", expected: "unfilled",
     settlement: "inventory", maxRepay: "18446744073709551615", minProfit: "0",
     driftEmergencyQuote: true, name: "default zero slippage rejects a worse emergency quote",
@@ -194,8 +184,8 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
   // the partial to the close factor. No size is searched in either case.
   {
     file: "01-flash-BorrowPosition.json", profile: "lending", expected: "flash",
-    settlement: "dusk", maxRepay: "18446744073709551615", minProfit: "1",
-    name: "internal settlement quotes one close-factor partial at the maximum repayment",
+    settlement: "dusk", maxRepay: "1000", minProfit: "1",
+    name: "internal settlement quotes one partial at the operator cap",
   },
   {
     file: "01-flash-BorrowPosition.json", profile: "lending", expected: "unfilled",
@@ -249,7 +239,6 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     let clockMismatches = 0;
     const previewNames = ["preview_flash_liquidation", "preview_emergency_liquidation"];
     const previews: string[] = [];
-    let rejectedEmergencyPartials = 0;
     // Partial requests as the keeper sent them, before the stand-in below.
     const partialFlashRequests: bigint[] = [];
     const partialEmergencyRequests: { requested: bigint; collateral: bigint }[] = [];
@@ -430,14 +419,6 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
               }
               const data = Buffer.from(emergency.data);
               if (data[17]) fullEmergencyPreviews++;
-              if (rejectEmergencyPartial && !data[17]) {
-                rejectedEmergencyPartials++;
-                answer = { context, value: {
-                  err: { InstructionError: [2, { Custom: 6032 }] },
-                  logs: ["Program log: AnchorError thrown in programs/dusk/src/transitions/amm/mod.rs:1806. Error Code: InsufficientOutputAmount. Error Number: 6032. Error Message: Insufficient output amount."],
-                } };
-                break;
-              }
             }
             if (rejectOrdinary && invoked.includes("preview_flash_liquidation")) {
               answer = { context, value: { err: "injected unexpected ordinary failure", logs: [] } };
@@ -583,15 +564,13 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
         : expected === "debt_free" ? /state=DEBT_FREE health_factor=n\/a/
         : expected === "unfilled" ? /eligible but unfilled/
         : expected === "error" ? (refreshRpcError ? /injected snapshot refresh failure/ : /injected unexpected ordinary failure/) : new RegExp(`shadow ${expected}`);
-      // The keeper never searches sizes: an emergency partial sells exactly
-      // the close-factor share of the collateral, internal settlement quotes
-      // one flash partial per pass at the maximum repayment, and only an
-      // over-budget inventory wallet requotes a smaller partial, a bounded
-      // number of times.
+      // The keeper never searches sizes: the emergency write-off is quoted
+      // whole, internal settlement quotes one flash partial per pass at the
+      // operator cap, and only an over-budget inventory wallet requotes a
+      // smaller partial, a bounded number of times.
       const checkCloseFactorSizing = (passes: number) => {
-        for (const { requested, collateral } of partialEmergencyRequests)
-          assert.equal(requested, collateral / 2n, "an emergency partial sells exactly the close-factor share");
-        assert.ok(partialEmergencyRequests.length <= passes, "one emergency partial quote per pass");
+        assert.deepEqual(partialEmergencyRequests, [], "the emergency write-off has no partials");
+        assert.ok(fullEmergencyPreviews <= passes, "one emergency write-off quote per pass");
         if (settlement === "inventory") {
           assert.ok(partialFlashRequests.length <= 4 * passes, `${partialFlashRequests}`);
           if (inventoryBalance === "1000" || paymentCap === "1000") {
@@ -664,13 +643,6 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
       } else assert.ok(simulations >= 4);
       if (expected === "flash" && settlement === "inventory") assert.equal(simulatedSwaps, 0, "inventory settlement must retain collateral without a swap");
       if (clockMismatch) assert.equal(clockMismatches, 1);
-      if (rejectEmergencyPartial) {
-        assert.equal(rejectedEmergencyPartials, 2, "each pass quotes one close-factor emergency sale");
-        assert.equal(fullEmergencyPreviews, 2, "a refused partial must not abort the independent full-close preview");
-        assert.match(first.output, /shadow emergency_full/);
-        assert.ok(!first.output.includes("unexpected preview rejection"));
-        assert.match(first.output, /emergency_preview_rejected.*InsufficientOutputAmount/);
-      }
       if (driftEmergencyQuote) {
         assert.ok(fullEmergencyBounds.length >= 2);
         for (const bounds of fullEmergencyBounds) {

@@ -33,10 +33,11 @@ for (const file of readdirSync("fixtures/hlp-litesvm").filter((entry) =>
         0n,
         "flash session must close",
       );
-      assert.equal(
-        amount(svm.getAccount(new PublicKey(plan.named.repayment_vault))!.data),
-        0n,
-        "isolated payment vault must finish empty",
+      // Settle refunds the whole payment vault and closes it.
+      const vault = svm.getAccount(new PublicKey(plan.named.repayment_vault));
+      assert.ok(
+        !vault || vault.lamports === 0n || amount(vault.data) === 0n,
+        "isolated payment vault must finish closed or empty",
       );
       assert.ok(amount(svm.getAccount(debt)!.data) < debtBefore);
       assert.ok(amount(svm.getAccount(collateral)!.data) > collateralBefore);

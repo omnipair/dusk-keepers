@@ -122,8 +122,8 @@ pub(super) fn expected_bound_rejection(value: &serde_json::Value) -> bool {
         "LiquidationRepayTooLarge",
         "LiquidationDoesNotImproveHealth",
         "InsufficientAmount",
-        // A small emergency partial can round the AMM output to zero. Reject
-        // it without aborting the full-close preview.
+        // A small sale can round the AMM output to zero. Treat it as a
+        // refusal, not a keeper fault.
         "InsufficientOutputAmount",
         "InsufficientDebt",
         "SlippageExceeded",

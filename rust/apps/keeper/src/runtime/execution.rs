@@ -62,9 +62,9 @@ pub fn classify_simulation_failure(detail: &str) -> (ReasonCode, Option<Expected
             Some(ExpectedRace::ObligationNoLongerLiquidatable),
         );
     }
-    // Close-factor refusals: a partial that cannot improve health, a full
-    // close refused while the half partial still helps, or an emergency sale
-    // above half the collateral. None of them is a keeper fault.
+    // Close-factor refusals: a partial that cannot improve health, or a full
+    // close refused while the half partial still helps. Neither is a keeper
+    // fault.
     if detail.contains("LiquidationRepayTooLarge")
         || detail.contains("LiquidationDoesNotImproveHealth")
     {

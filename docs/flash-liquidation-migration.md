@@ -45,8 +45,8 @@ vault, hLP state and active oracle reports. Indexer data never authorizes execut
 program's symmetric-EMA eligibility and close-factor partial/full permissions. The
 keeper quotes one close-factor flash partial (`max_repayment =
 KEEPER_FLASH_MAX_REPAY`, clamped on chain to half the debt shares) and, after any
-refused partial, one full close; the emergency path sells exactly half the
-collateral, then quotes the full sale. It never searches sizes or discounts; see
+refused partial, one full close; the emergency path is one write-off quote that
+closes an EMA-insolvent position whole. It never searches sizes or discounts; see
 [liquidation sizing](runbooks/lending.md#liquidation-sizing-close-factor). A refused
 partial is **not proof** that a full close is allowed. Only an accepted full preview
 permits the full plan. A quote exceeding the chain compute budget is logged and

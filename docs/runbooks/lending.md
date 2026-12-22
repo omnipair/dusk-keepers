@@ -9,7 +9,7 @@ update existing service configuration before deploying this revision.
 
 | `KEEPER_LENDING_MODE` | Behavior |
 | --- | --- |
-| `both` (default) | Try ordinary partial/full flash liquidation, then permitted emergency partial/full settlement if no acceptable ordinary route exists. |
+| `both` (default) | Try ordinary partial/full flash liquidation, then the emergency write-off of an EMA-insolvent position if no acceptable ordinary route exists. |
 | `ordinary` | Only ordinary flash liquidation. |
 | `emergency` | Only emergency settlement; ordinary repayment and inventory bounds are not required. |
 
@@ -27,7 +27,7 @@ The rules are the "Keeper guide" in `docs/LIQUIDATION_CLOSE_FACTOR.md` of
 | Path | Partial | Full close |
 | --- | --- | --- |
 | Flash | One quote with `max_repayment = KEEPER_FLASH_MAX_REPAY` (default `u64::MAX`) and `full = false`. The program burns at most half the debt shares (`LIQUIDATION_CLOSE_FACTOR_BPS` = 5,000) and clamps a larger request. The fill executes at the ramp discount and must improve health, else `LiquidationDoesNotImproveHealth`. | Quoted after any refused partial. Allowed only when the position is EMA-insolvent or the half partial cannot improve health, else `LiquidationRepayTooLarge`. Needs `KEEPER_FLASH_MAX_REPAY` of at least the debt. |
-| Emergency | Sells exactly `floor(collateral × 5000 / 10000)`. The program rejects a larger sale with `LiquidationRepayTooLarge`. | Quoted after a refused partial. Allowed only when the position is insolvent or the half sale cannot improve health. |
+| Emergency write-off | None: `full = false` is rejected with `InvalidArgument`. | The only quote. Allowed only, and always, when the position is insolvent at the EMA price; a solvent position is rejected with `PositionNotLiquidatable`. |
 
 Each pass, per position and debt side:
 
@@ -35,9 +35,9 @@ Each pass, per position and debt side:
 2. Quote the close-factor flash partial.
 3. If the program refuses it for any reason, or its execution simulation misses
    the configured bounds, re-read state and health, then quote the full close.
-4. In `both` mode, if no flash route passes, re-read again. When equity is at or
-   below 70% of maintenance, quote the emergency partial, then the full sale if
-   the partial is refused.
+4. In `both` mode, if no flash route passes, re-read again. When the position
+   is insolvent at the EMA price, quote the emergency write-off, which closes it
+   whole.
 5. Submit the selected plan once. The next pass (every `DISCOVERY_INTERVAL_MS`,
    default 5 s) re-reads health after journal reconciliation and repeats: one
    partial can leave the position liquidatable but healthier.
@@ -120,10 +120,10 @@ health again before trying a full ordinary liquidation. The full preview must
 independently permit closing the position; a partial rejection is not permission.
 
 If no full ordinary route passes and `KEEPER_LENDING_MODE=both`, the keeper
-refreshes again and checks emergency eligibility before quoting the
-close-factor emergency sale. The pinned emergency threshold is equity at or below 70% of maintenance.
-The on-chain emergency preview and execution simulation must still approve the
-size, health improvement, payment and reward bounds. Logs identify each refresh
+refreshes again and checks emergency eligibility before quoting the emergency
+write-off. The pinned emergency threshold is insolvency at the EMA price (debt at
+or above collateral value). The on-chain emergency preview and execution
+simulation must still approve the write-off, payment and reward bounds. Logs identify each refresh
 and explain when emergency is unavailable. This sequence is bounded to one
 partial phase, one full phase and one emergency phase per position attempt.
 

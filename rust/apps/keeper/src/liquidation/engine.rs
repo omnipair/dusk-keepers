@@ -508,8 +508,8 @@ impl LiquidationJob<'_> {
         if !c.setup(&s)?.is_empty() {
             return Err("wallet accounts changed during emergency refresh; retry next pass".into());
         }
-        // Eligibility is only a prefilter. The on-chain preview must separately
-        // approve the size, health improvement and any full-close permission.
+        // Eligibility (EMA insolvency) is only a prefilter. The on-chain preview
+        // must separately accept the write-off.
         let plan = self.emergency_plan(&c, &s)?;
         Ok(plan.map(|plan| (c, s, plan)))
     }
@@ -710,12 +710,11 @@ impl LiquidationJob<'_> {
         Ok(None)
     }
 
-    /// The emergency partial sells exactly the close-factor share of the
-    /// collateral; the program rejects a larger sale. Only a refused partial
-    /// leads to the full-sale quote, which the program allows only when the
-    /// position is insolvent or that half sale cannot improve health.
+    /// The emergency write-off closes a position insolvent at the EMA price
+    /// whole. It has no partials: the program rejects `full = false` with
+    /// `InvalidArgument` and a solvent position with `PositionNotLiquidatable`.
     fn emergency_plan(&self, c: &Context, s: &Snapshot) -> Result<Option<LiquidationPlan>> {
-        position_log::progress(c.position, "quoting the close-factor emergency sale");
+        position_log::progress(c.position, "quoting the emergency write-off");
         let minimum_profit = required_u64("KEEPER_LIQUIDATION_MIN_PROFIT")?;
         let slippage_bps = std::env::var("KEEPER_EMERGENCY_SLIPPAGE_BPS")
             .unwrap_or_else(|_| "0".into())
@@ -724,40 +723,12 @@ impl LiquidationJob<'_> {
         // Validate even when no quote is available. The default retains the
         // exact quoted limits; an operator must opt in to quote movement.
         emergency_slippage_floor(0, slippage_bps)?;
-        let partial_debit = sizing::close_factor_cap(c.collateral);
-        if partial_debit > 0
-            && let Some(quote) = self.preview::<EmergencyLiquidationQuote>(
-                c,
-                s,
-                c.preview_emergency(self.contract, partial_debit, false)?,
-            )?
-        {
-            // The configured profit floor is in the transaction itself.
-            let instructions =
-                self.emergency_instructions(c, &quote, slippage_bps, minimum_profit)?;
-            if self.profitable(c, s, &instructions, minimum_profit, false)? {
-                return Ok(Some(LiquidationPlan {
-                    action: "emergency",
-                    instructions,
-                    minimum_profit,
-                    route_state: None,
-                }));
-            }
-            // An accepted partial means the program refuses the full sale.
-            position_log::detail(
-                c.position,
-                "emergency_unavailable",
-                "close-factor sale missed the configured reward/profit bounds; a full sale is not allowed while it improves health",
-            );
-            return Ok(None);
-        }
-        // An unprofitable partial never authorizes a full close. The program
-        // must independently accept the full emergency preview.
         if let Some(q) = self.preview::<EmergencyLiquidationQuote>(
             c,
             s,
             c.preview_emergency(self.contract, c.collateral, true)?,
         )? {
+            // The configured profit floor is in the transaction itself.
             let instructions = self.emergency_instructions(c, &q, slippage_bps, minimum_profit)?;
             if self.profitable(c, s, &instructions, minimum_profit, true)? {
                 return Ok(Some(LiquidationPlan {
@@ -955,8 +926,14 @@ impl LiquidationJob<'_> {
             .as_deref()
             .and_then(crate::liquidation::plan::token_amount)
             .unwrap_or(0);
-        if payment_after != payment_before {
-            return Err("isolated payment vault did not return to its prior balance".into());
+        let is_flash = ixs.iter().any(|i| {
+            i.data.get(..8)
+                == Some(sha2::Sha256::digest(b"global:begin_flash_liquidation")[..8].as_ref())
+        });
+        // A flash settle refunds the whole payment vault to the buyer and
+        // closes it; no other path touches the vault.
+        if (is_flash && payment_after != 0) || (!is_flash && payment_after != payment_before) {
+            return Err("isolated payment vault did not finish as settlement requires".into());
         }
         let debt_before = crate::liquidation::plan::token_amount(&s.account(post[1])?.data)
             .ok_or("debt token balance")?;
@@ -970,10 +947,6 @@ impl LiquidationJob<'_> {
             &post_bytes(&value, 2)?.ok_or("missing collateral post-state")?,
         )
         .ok_or("collateral post balance")?;
-        let is_flash = ixs.iter().any(|i| {
-            i.data.get(..8)
-                == Some(sha2::Sha256::digest(b"global:begin_flash_liquidation")[..8].as_ref())
-        });
         let inventory = is_flash && self.inventory_mode()?;
         if inventory {
             let cap = required_u64("KEEPER_FLASH_MAX_PAYMENT_DEBIT")?;

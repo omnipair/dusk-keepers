@@ -162,7 +162,7 @@ class HumanLogs:
             stage = text.split('stage=', 1)[-1]
             message = {'quoting the close-factor flash partial': 'Quoting a partial liquidation of up to half the debt.',
                        'quoting the full flash liquidation': 'Quoting a full liquidation.',
-                       'quoting the close-factor emergency sale': 'Quoting an emergency sale of half the collateral.'}.get(stage, readable(stage))
+                       'quoting the emergency write-off': 'Quoting the emergency write-off of an insolvent position.'}.get(stage, readable(stage))
             return self.once((data.get('position'), 'progress', stage),
                              'Position ' + short(data.get('position', '?')) + ': ' + message)
         if text.startswith('liquidation_detail '):
