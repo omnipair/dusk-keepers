@@ -1,8 +1,8 @@
 # Local mainnet keeper
 
-The layout-19 release is frozen for local live preparation under its separate
-[release-test waiver](../evidence/mainnet-release-waiver.json). The complete
-release matrix and mainnet canary remain incomplete. Deployment verification,
+The `mainnet-2026-12-23` release is frozen under its
+[release decision](../evidence/mainnet-20261223-release-decision.json). No mainnet
+canary is claimed. Deployment verification,
 simulations, fee/reserve checks and the durable journal are still required.
 
 ## Setup

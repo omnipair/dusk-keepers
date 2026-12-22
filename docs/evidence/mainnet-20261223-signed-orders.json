@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "signed-offline-native-order-execution",
+  "genesis": "ADyYAK3etwBUagd6AFdQbeDpPq5jZSPKp689Lzr24Hzj",
+  "protocolRevision": "mainnet-2026-12-23",
+  "completeLiveReleaseMatrix": false,
+  "cases": [
+    {
+      "case": "sl-10000.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "signature": "3Y1jCrrLPwBJAip4jjvnQAoBAfRKCPaanJVZk8i4jtxSumZeYiyW4YPXb4ficrETipiJAhCywwyBeBhamZ516fiT",
+      "slot": 35008,
+      "signer": "AY6VeL4sN6Rmsxr3yVvVr5EKcJii5Xey16NFFFrkKcy",
+      "signatureVerified": true,
+      "forgedSignatureRejected": true,
+      "repeatRejected": true,
+      "executorFeeCredit": "50",
+      "orderClosed": true,
+      "positionClosed": true,
+      "status": "passed"
+    },
+    {
+      "case": "sl-5000.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "signature": "5sex8vqnZWLRPMtgwaknhS3kBrmCCPojh5v1ePW26jMC3RCPcaSfH867RgTA9fvt11srSfBAZVk1EeBQ1b6h9KhN",
+      "slot": 35139,
+      "signer": "DqEBogE81hDdT2JpNvh4T3SC1MeESFV4iqZFKsTJEPg4",
+      "signatureVerified": true,
+      "forgedSignatureRejected": true,
+      "repeatRejected": true,
+      "executorFeeCredit": "26",
+      "orderClosed": true,
+      "positionClosed": false,
+      "status": "passed"
+    },
+    {
+      "case": "tp-10000.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "signature": "4Y5z678oCKa5d96UXkksgiJE8ns8nMFz32aDJACWssQBbb7UoTU75cYi3ALvNJf3huc1y4ZGiUeRAdGoQKzEnyy4",
+      "slot": 35270,
+      "signer": "4yfZeMUPnBYaZkUeoMbUuKK3v5YubizktqgyjmLjaRva",
+      "signatureVerified": true,
+      "forgedSignatureRejected": true,
+      "repeatRejected": true,
+      "executorFeeCredit": "50",
+      "orderClosed": true,
+      "positionClosed": true,
+      "status": "passed"
+    },
+    {
+      "case": "tp-5000.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "signature": "qk7zfCNM53ZvtbNypuuYdRpyP1Fi6c2gpCAwQa13cpGrjexkdBXpdBqg11bdBihcYgg1epBLAVXeyNPTJh3kcPC",
+      "slot": 35401,
+      "signer": "3rM2xScXx1Hi2g7YFByLk9LT3Ay5zPvAKD7ufRzhZ21v",
+      "signatureVerified": true,
+      "forgedSignatureRejected": true,
+      "repeatRejected": true,
+      "executorFeeCredit": "26",
+      "orderClosed": true,
+      "positionClosed": false,
+      "status": "passed"
+    }
+  ]
+}

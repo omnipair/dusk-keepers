@@ -14,7 +14,8 @@ update existing service configuration before deploying this revision.
 | `emergency` | Only emergency settlement; ordinary repayment and inventory bounds are not required. |
 
 Keep `KEEPER_MODE=shadow` with a `KEEPER_SHADOW_PUBLIC_KEY` to discover and simulate
-without signing. The captured protocol lock still blocks live startup. This
+without signing. Live mainnet startup needs the frozen lock and its
+[release decision](../evidence/mainnet-20261223-release-decision.json). This
 devnet artifact update does not grant live release permissions. See the
 [devnet capture record](../devnet-capture.md) for the pinned deployment.
 

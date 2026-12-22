@@ -55,8 +55,9 @@ program crate. Adapter responsibilities are account decoding, PDA derivation,
 instruction construction, fee-aware arithmetic, and error classification.
 
 Rust builds and simulates native transactions. TypeScript provides independent
-codecs and reference checks; its service remains a non-signing scaffold. The
-captured protocol lock blocks live startup in both runtimes.
+codecs and reference checks; its service remains a non-signing scaffold. A
+captured protocol lock blocks live startup in both runtimes; live execution needs a
+frozen lock and its release decision.
 
 ## Source boundaries
 

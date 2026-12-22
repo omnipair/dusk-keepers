@@ -10,8 +10,8 @@ outflow breaker, built as SBPF v3), deployed under new program IDs: Dusk
 delegate `DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim` (slot 484738645), with the
 npm-published SDK `4.0.0`. `protocol/mainnet-deployment.v1.json` records the
 finalized executables (with allocation padding), IDL accounts and authorities.
-The lock is `captured`: live startup stays blocked until the owner freezes it
-under its own release decision.
+The lock is `frozen` under the owner's [release decision](docs/evidence/mainnet-20261223-release-decision.json):
+every automated Surfpool suite passed against these pins on Surfpool 1.6.1.
 
 The previous production release, `mainnet-2026-11-19` (Dusk
 `aa196e3423fd5f46b00630a4f161d91f95ef7b3d`, SDK `3.0.1`, program IDs `DuskWhsw…`
@@ -23,9 +23,9 @@ Rust implements lending, leveraged liquidation and orders, hLP recovery, revenue
 lifecycle and sentinel workers. TypeScript provides independent protocol codecs
 and reference checks. Both preserve oracle suffixes and direct account checks.
 
-The `mainnet-2026-11-19` decision records the owner's existing instruction to skip
-release tests and their request to prepare the new market for local live execution.
-Production signing still requires deployed-artifact verification, simulations
+The full release matrix rows that have no automated suite stay covered by the
+Rust/TypeScript unit and fault tests, as the owner accepted; no mainnet canary is
+claimed. Production signing still requires deployed-artifact verification, simulations
 and durable journal/fee checks.
 See [mainnet release preparation](docs/mainnet-release.md). Historical production
 artifacts and receipts are preserved under `artifacts/releases/mainnet-2026-11-14`
@@ -108,11 +108,11 @@ node scripts/generate-account-layout.mjs --write
 
 ## Safety state
 
-`protocol.lock.json` is `captured` for `mainnet-2026-12-23`, so it
-allows fixtures and shadow runtimes only; live startup refuses it. The last
-frozen release, `mainnet-2026-11-19`, is archived with its scoped
-[release-test waiver](docs/evidence/mainnet-release-waiver.json); that waiver
-does not extend to this candidate.
+`protocol.lock.json` is `frozen` for `mainnet-2026-12-23` under its
+[release decision](docs/evidence/mainnet-20261223-release-decision.json). The previous release,
+`mainnet-2026-11-19`, is archived with its scoped
+[release-test waiver](docs/evidence/mainnet-release-waiver.json), which does not
+extend to this revision.
 Later revisions follow the [protocol upgrade process](docs/runbooks/protocol-upgrade.md).
 
 For local mainnet execution with private key files, use the
