@@ -3,17 +3,15 @@
 Keeper runtimes for Dusk, verified with shared conformance fixtures in Rust and
 TypeScript.
 
-The pinned lock is the `candidate-2026-12-23-4956e99c` capture: Dusk `main`
-`4956e99c7f40d6d69bf63f7387b2d9098f95b962` (the audited release with the outflow
-breaker, built as SBPF v3, the only version mainnet deploys), from Dusk's
-reproducible main release build, with SDK `4.0.0`.
-It is a fresh deployment under new program IDs: Dusk
-`Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr` and leverage delegate
-`DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim`. It is `captured` and not yet
-deployed. There is no mainnet deployment capture
-for it, so live startup and the runtime image stay blocked until the program
-deploys, `scripts/capture-mainnet.mjs` records the deployment and the owner
-freezes the lock under its own release decision.
+The pinned lock is the `mainnet-2026-12-23` capture of the live deployment:
+Dusk `main` `4956e99c7f40d6d69bf63f7387b2d9098f95b962` (the audited release with the
+outflow breaker, built as SBPF v3), deployed under new program IDs: Dusk
+`Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr` (slot 484738105) and leverage
+delegate `DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim` (slot 484738645), with the
+npm-published SDK `4.0.0`. `protocol/mainnet-deployment.v1.json` records the
+finalized executables (with allocation padding), IDL accounts and authorities.
+The lock is `captured`: live startup stays blocked until the owner freezes it
+under its own release decision.
 
 The previous production release, `mainnet-2026-11-19` (Dusk
 `aa196e3423fd5f46b00630a4f161d91f95ef7b3d`, SDK `3.0.1`, program IDs `DuskWhsw…`
@@ -110,7 +108,7 @@ node scripts/generate-account-layout.mjs --write
 
 ## Safety state
 
-`protocol.lock.json` is `captured` for `candidate-2026-12-23-4956e99c`, so it
+`protocol.lock.json` is `captured` for `mainnet-2026-12-23`, so it
 allows fixtures and shadow runtimes only; live startup refuses it. The last
 frozen release, `mainnet-2026-11-19`, is archived with its scoped
 [release-test waiver](docs/evidence/mainnet-release-waiver.json); that waiver

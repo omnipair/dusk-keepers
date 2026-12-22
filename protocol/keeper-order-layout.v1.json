@@ -1,9 +1,9 @@
 {
   "$schema": "./schemas/account-layout.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "candidate-2026-12-23-4956e99c",
+  "protocolRevision": "mainnet-2026-12-23",
   "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
-  "idlSha256": "85c8cda7b2743c14dc887b5182165462046e95a7036d0ae9beb5654b8661ebcd",
+  "idlSha256": "e3acce8ab7ee77738f526489cdbee16b595cd80fe672600bf478d45faab013ca",
   "accounts": [
     {
       "name": "LeverageOrder",

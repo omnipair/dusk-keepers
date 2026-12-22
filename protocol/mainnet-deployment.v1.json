@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "cluster": "mainnet-beta",
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "capturedAt": "2026-12-22T20:58:40.250Z",
+  "protocolRevision": "mainnet-2026-12-23",
+  "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+  "artifactOrigin": "verified-production-release-and-upgradeable-loader-programdata",
+  "sourceVerification": "Finalized executables, zero padding, IDLs and authorities match the exact production bundle. Remote source verification and the frozen live-release gate remain separate.",
+  "binaryEncoding": "Entire ProgramData payload after the 45-byte metadata header, including allocation padding.",
+  "builderImage": "solanafoundation/solana-verifiable-build@sha256:6468b89ae21d87b8eb002f894ac3f3442dbd8bcf5ea93414051e96e00d03b5ab",
+  "sdkIntegrity": "sha512-6EWpiQ91wbZ/XP4a532BM+JlzLBqz3airofUVkfv87cXTINEL8BR/PQRqyS6Qru7wUX2o6Jena5Ysknsf80Pmw==",
+  "replayFirstSlot": 484738646,
+  "programs": [
+    {
+      "name": "dusk",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
+      "programData": "6fwEP1YRt1S14f8zuG7aMzjQmUthhR2H7KVEY7xGT2pM",
+      "observedSlot": 484741025,
+      "lastUpgradeSlot": 484738105,
+      "binaryBytes": 3945744,
+      "binarySha256": "7826403645b1ac33a15696d5e8999368287c486303f6e1102e5867e23461f4f1",
+      "idlAccount": "58TDw9ZLBo3KMJZUh1ersyhXC3ADS8ERJZ8Sa4L632Vu",
+      "idlAccountSha256": "e0a512928e1aaf13ff416f5d87c5f48d452d2beb42324a0ef6c86b6797abbb0c",
+      "idlSha256": "ba472b5ba83030c79e775f2938f435f40e9c00cea2410dbe0ae89611d186dce7",
+      "idlCanonicalSha256": "cf5d1d9b2e3cafa1f30b7e91e31d1828cbe4aaf537cd4accc4ddde2a97401ffd",
+      "upgradeAuthority": "CXuYCbo2g8W2X4bcwmq687u2euqGAzVAQXMdg9YS3Zw3",
+      "idlAuthority": "CXuYCbo2g8W2X4bcwmq687u2euqGAzVAQXMdg9YS3Zw3"
+    },
+    {
+      "name": "leverage_delegate",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
+      "programData": "ALiy5hRkS46cfoDjjBAkQcBiEyZY1kED26ugPzWV2AcZ",
+      "observedSlot": 484741026,
+      "lastUpgradeSlot": 484738645,
+      "binaryBytes": 1211784,
+      "binarySha256": "629de54bad3c015f92c2800921537253bf97b149f9bc0805cf921f9abfdbfccf",
+      "idlAccount": "492wcrGiaDMqj1ES3Ko3PD8emdQjoswH4Cj81JwUYWKw",
+      "idlAccountSha256": "3d5b046a0557916375f14215c4af4f69b4bf83e8ee8181a603c3a0e5975d2499",
+      "idlSha256": "e3acce8ab7ee77738f526489cdbee16b595cd80fe672600bf478d45faab013ca",
+      "idlCanonicalSha256": "9ec5bc1b711d19f33663b69c77c6ec6be5e1ed4ad54834fb303672bc044f9b03",
+      "upgradeAuthority": "CXuYCbo2g8W2X4bcwmq687u2euqGAzVAQXMdg9YS3Zw3",
+      "idlAuthority": "CXuYCbo2g8W2X4bcwmq687u2euqGAzVAQXMdg9YS3Zw3"
+    }
+  ]
+}

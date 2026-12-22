@@ -1,9 +1,9 @@
 {
   "$schema": "./schemas/account-layout.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "candidate-2026-12-23-4956e99c",
+  "protocolRevision": "mainnet-2026-12-23",
   "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
-  "idlSha256": "33e2ed141352b5b9a8e20269922cd2fe6d69955728db472ae59833db5eba3328",
+  "idlSha256": "ba472b5ba83030c79e775f2938f435f40e9c00cea2410dbe0ae89611d186dce7",
   "accounts": [
     {
       "name": "BorrowPosition",

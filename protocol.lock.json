@@ -1,9 +1,9 @@
 {
   "$schema": "./protocol/schemas/protocol-lock.schema.json",
   "schemaVersion": 1,
-  "revision": "candidate-2026-12-23-4956e99c",
+  "revision": "mainnet-2026-12-23",
   "status": "captured",
-  "generatedAt": "2026-12-22T20:50:48.393Z",
+  "generatedAt": "2026-12-22T20:58:40.250Z",
   "source": {
     "repository": "https://github.com/omnipair/dusk",
     "branch": "(detached)",
@@ -27,7 +27,7 @@
       },
       "idl": {
         "path": "artifacts/dusk.json",
-        "sha256": "33e2ed141352b5b9a8e20269922cd2fe6d69955728db472ae59833db5eba3328"
+        "sha256": "ba472b5ba83030c79e775f2938f435f40e9c00cea2410dbe0ae89611d186dce7"
       }
     },
     {
@@ -39,7 +39,7 @@
       },
       "idl": {
         "path": "artifacts/leverage_delegate.json",
-        "sha256": "85c8cda7b2743c14dc887b5182165462046e95a7036d0ae9beb5654b8661ebcd"
+        "sha256": "e3acce8ab7ee77738f526489cdbee16b595cd80fe672600bf478d45faab013ca"
       }
     }
   ],
