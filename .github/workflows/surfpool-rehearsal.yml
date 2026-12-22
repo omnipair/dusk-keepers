@@ -10,12 +10,17 @@ on:
 permissions:
   contents: read
 
-env:
-  SURFPOOL_VERSION: v1.11.0
-
 jobs:
   rehearse:
     runs-on: ubuntu-latest
+    # Surfpool 1.8+ refuses Clock sysvar writes, which the fixtures' synthetic
+    # clocks need; these releases run Agave 4.x for SBPF v3 programs.
+    strategy:
+      fail-fast: false
+      matrix:
+        surfpool: [v1.7.0, v1.6.1, v1.5.0, v1.4.0]
+    env:
+      SURFPOOL_VERSION: ${{ matrix.surfpool }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,6 +64,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: surfpool-rehearsal
+          name: surfpool-rehearsal-${{ matrix.surfpool }}
           path: proofs
           retention-days: 7
