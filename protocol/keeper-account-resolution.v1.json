@@ -1,17 +1,17 @@
 {
   "$schema": "./schemas/account-resolution-manifest.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "mainnet-2026-11-19",
+  "protocolRevision": "candidate-2026-12-22-f8ff8518",
   "programs": [
     {
       "name": "dusk",
       "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
-      "idlSha256": "0f39c142c1112a22bd210a2d064035e10572eab9eb6d81a92356f0387b07e8e6"
+      "idlSha256": "167428f08185bb5b2ca01135798894ff81ef4283023d7f3e5a3f872db4d1c605"
     },
     {
       "name": "leverage_delegate",
       "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
-      "idlSha256": "3e415c364ad78172e113f1f04b5ac8fef8713bf00083fbfb01a9b0ce3de654d0"
+      "idlSha256": "c53351e4f9a9c43eb329b333e0f5283c9245bba6f95c766c7297dedb8925f915"
     }
   ],
   "staticAccounts": [

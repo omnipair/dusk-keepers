@@ -70,6 +70,11 @@ pub fn classify_simulation_failure(detail: &str) -> (ReasonCode, Option<Expected
     {
         return (ReasonCode::BoundsNotMet, None);
     }
+    // The outflow breaker: a payout over the trailing-day cap, or a pause.
+    // Retry when room returns; neither is a keeper fault.
+    if detail.contains("OutflowLimitExceeded") || detail.contains("WithdrawalsPaused") {
+        return (ReasonCode::BoundsNotMet, None);
+    }
     if detail.contains("InvalidAssetMint") || detail.contains("InvalidMint") {
         return (ReasonCode::BoundsNotMet, None);
     }
@@ -90,10 +95,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn close_factor_refusals_are_quiet_bounds() {
+    fn close_factor_and_breaker_refusals_are_quiet_bounds() {
         for name in [
             "LiquidationRepayTooLarge",
             "LiquidationDoesNotImproveHealth",
+            "OutflowLimitExceeded",
+            "WithdrawalsPaused",
         ] {
             assert_eq!(
                 classify_simulation_failure(&format!(

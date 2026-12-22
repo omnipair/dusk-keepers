@@ -260,19 +260,8 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     const collateralPath = f.kind === "LeveragePosition" ? "collateral_amount" : f.debtAsset === 0 ? "quote_collateral" : "base_collateral";
     const collateralField = layout.accounts.find((a: any) => a.name === f.kind).fields.find((v: any) => v.path === collateralPath);
     const positionCollateral = () => Buffer.from(svm.getAccount(new PublicKey(f.position))!.data).readBigUInt64LE(collateralField.offset);
-    // The pinned program predates the close factor: it rejects a flash partial
-    // that overshoots its first recovery instead of clamping it to half the
-    // debt shares. Until the pins move to a close-factor program, stand in for
-    // that clamp by capping partial requests at the repayment this fixture
-    // captured as accepted. Remove this once the pinned program clamps.
-    const closeFactorStandIn = BigInt(f.maxRepayment ?? "0");
-    const setInstructionData = (tx: VersionedTransaction, index: number, data: Buffer) => {
-      const message: any = tx.message;
-      if (message.version === 0) message.compiledInstructions[index].data = data;
-      else message.instructions[index].data = bs58.encode(data);
-    };
     const recordPartialRequests = (tx: VersionedTransaction) => {
-      tx.message.compiledInstructions.forEach((ix, index) => {
+      tx.message.compiledInstructions.forEach((ix) => {
         const data = Buffer.from(ix.data);
         const tag = data.subarray(0, 8);
         if (tag.equals(discriminator("preview_emergency_liquidation")) && !data[17]) {
@@ -285,12 +274,7 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
         if (!preview && !tag.equals(discriminator("begin_flash_liquidation"))) return;
         const [offset, fullAt] = preview ? [9, 17] : [41, 73];
         if (data[fullAt]) return;
-        const requested = data.readBigUInt64LE(offset);
-        if (preview) partialFlashRequests.push(requested);
-        if (closeFactorStandIn > 0n && requested > closeFactorStandIn) {
-          data.writeBigUInt64LE(closeFactorStandIn, offset);
-          setInstructionData(tx, index, data);
-        }
+        if (preview) partialFlashRequests.push(data.readBigUInt64LE(offset));
       });
     };
     const rpcAccount = (a: any) => {

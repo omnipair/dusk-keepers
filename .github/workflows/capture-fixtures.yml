@@ -1,0 +1,76 @@
+name: capture-fixtures
+
+# Temporary: recaptures the LiteSVM bank fixtures from the pinned Dusk source
+# on a Linux runner (LiteSVM has no Windows build). Remove after the capture.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/capture-fixtures.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  DUSK_COMMIT: f8ff85181ee86af43439e276e13a01a8ca1a82b6
+  DUSK_RELEASE_RUN: "51061434298"
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: omnipair/dusk
+          ref: ${{ env.DUSK_COMMIT }}
+          path: dusk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Require the pinned source
+        run: test "$(jq -r .source.gitCommit protocol.lock.json)" = "$DUSK_COMMIT"
+      - name: Install Dusk test dependencies
+        working-directory: dusk
+        run: corepack enable && yarn install --frozen-lockfile
+      - name: Pack the SDK from the committed interface
+        working-directory: dusk/packages/dusk-sdk
+        run: |
+          rm -rf dist
+          npx --no-install tsc
+          mkdir -p ../../../sdk-pack
+          npm pack --pack-destination ../../../sdk-pack
+          sha256sum ../../../sdk-pack/*.tgz
+      - name: Fetch the release-build programs and IDLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$DUSK_RELEASE_RUN" -R omnipair/dusk -n "mainnet-release-litesvm-$DUSK_COMMIT" -D dusk/target
+          ls -l dusk/target/deploy dusk/target/idl
+          for name in dusk leverage_delegate; do
+            cmp "dusk/target/deploy/$name.so" "artifacts/$name.so"
+          done
+      - name: Capture liquidation fixtures
+        run: |
+          rm -rf fixtures/litesvm fixtures/hlp-litesvm
+          node scripts/capture-liquidation-fixtures.mjs dusk
+      - name: Capture hLP fixtures
+        run: node scripts/capture-hlp-fixtures.mjs dusk
+      - name: Capture signed-order fixtures
+        run: |
+          npm ci
+          cargo build --locked
+          rm -f fixtures/orders-signed/*.json
+          KEEPER_CAPTURE_ORDER_FIXTURES=fixtures/orders-signed node --experimental-strip-types --test --test-name-pattern "native (TP|SL) closes" typescript/tests/order-svm.test.ts
+          ls -l fixtures/orders-signed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keeper-fixtures-${{ env.DUSK_COMMIT }}
+          path: |
+            fixtures/litesvm
+            fixtures/hlp-litesvm
+            fixtures/orders-signed
+            sdk-pack
+          if-no-files-found: error
+          retention-days: 3

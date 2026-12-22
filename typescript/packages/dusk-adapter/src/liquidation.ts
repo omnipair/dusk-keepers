@@ -283,11 +283,6 @@ export function decodeLiquidationQuote(
     debt: u64(),
     maintenanceBps: u16(),
   });
-  const fee = () => ({
-    total: u64(),
-    protocol: u64(),
-    junior: u64(),
-  });
   const rates = () => ({ buyerDiscountBps: u16(), emergencyRewardBps: u16() });
   let q: Record<string, any>;
   if (kind === "flash")
@@ -298,7 +293,8 @@ export function decodeLiquidationQuote(
       payment: u64(),
       repayment: u64(),
       ownerSurplus: u64(),
-      fee: fee(),
+      // The 3% liquidation fee; all of it goes to the protocol.
+      fee: u64(),
       debtSharesToBurn: u128(),
       healthBefore: health(),
       healthAfter: health(),
@@ -306,7 +302,7 @@ export function decodeLiquidationQuote(
     };
   else
     q = {
-      referencePriceNad: u64(),
+      referencePriceE18: u128(),
       referenceDepthNad: u128(),
       full: bool(),
       collateralDebit: u64(),
@@ -316,9 +312,7 @@ export function decodeLiquidationQuote(
       sharesToBurn: u128(),
       rewardCredit: u64(),
       rewardDebit: u64(),
-      fee: fee(),
-      juniorFeeDebit: u64(),
-      revenueFeeDebit: u64(),
+      fee: u64(),
       ownerDebit: u64(),
       ownerCredit: u64(),
       loss: {

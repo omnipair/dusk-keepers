@@ -44,7 +44,11 @@ test("read-only deployment comparison checks genesis without enabling captured l
   await new Promise<void>(resolve => rpc.listen(0, "127.0.0.1", resolve));
   t.after(() => new Promise<void>(resolve => rpc.close(() => resolve())));
   const env = { ...cleanEnv, SOLANA_RPC_HTTP_URL: `http://127.0.0.1:${(rpc.address() as any).port}` };
-  await assert.rejects(execute("target/debug/dusk-keeper", ["--check-mainnet-deployment"], { env }), /refuses this RPC genesis/);
+  // The pinned candidate has no mainnet capture until it deploys; compare
+  // against the last captured release, whose capture is archived with it.
+  await assert.rejects(execute("target/debug/dusk-keeper", ["--check-mainnet-deployment"], {
+    env: { ...env, DUSK_PROTOCOL_LOCK: "artifacts/releases/mainnet-2026-11-19/protocol.lock.json" },
+  }), /refuses this RPC genesis/);
   assert.deepEqual(calls, ["getGenesisHash"]);
   const directory = mkdtempSync(join(tmpdir(), "keeper-captured-test-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
@@ -65,6 +69,8 @@ test("mainnet rejects missing policies and spending settings before reaching sig
   // does not change the repository's release decision.
   const lock = JSON.parse(readFileSync("protocol.lock.json", "utf8"));
   lock.status = "frozen";
+  // A frozen lock names every tool; a candidate has no Surfpool run yet.
+  lock.toolchain.surfpool ??= "surfpool (test fixture)";
   const path = join(directory, "protocol.lock.json");
   writeFileSync(path, JSON.stringify(lock));
   const env = { ...cleanEnv, DUSK_PROTOCOL_LOCK: path, KEEPER_MODE: "live" };

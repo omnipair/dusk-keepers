@@ -185,7 +185,7 @@ pub fn inventory_quote(
             "full={} repay={} liquidation_fee={} net_payment={} gross_wallet_payment={} transfer_fee={} wallet_available={} collateral_received={} debt_mint={} collateral_mint={} | no swap; no price or profit filter",
             q.full,
             debt(q.repayment),
-            debt(q.fee.total),
+            debt(q.fee),
             debt(q.payment),
             debt(gross),
             debt(gross.saturating_sub(q.payment)),

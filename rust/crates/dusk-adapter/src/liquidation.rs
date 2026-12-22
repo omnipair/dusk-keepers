@@ -115,12 +115,6 @@ pub struct LiquidationRates {
     pub emergency_reward_bps: u16,
 }
 #[derive(Clone, Debug, BorshDeserialize, BorshSerialize, PartialEq, Eq)]
-pub struct LiquidationFeeAllocation {
-    pub total: u64,
-    pub protocol: u64,
-    pub junior: u64,
-}
-#[derive(Clone, Debug, BorshDeserialize, BorshSerialize, PartialEq, Eq)]
 pub struct LiquidationLossAllocation {
     pub principal_repaid: u64,
     pub interest_paid: u64,
@@ -136,7 +130,8 @@ pub struct FlashLiquidationQuote {
     pub payment: u64,
     pub repayment: u64,
     pub owner_surplus: u64,
-    pub fee: LiquidationFeeAllocation,
+    /// The 3% liquidation fee; all of it goes to the protocol.
+    pub fee: u64,
     pub debt_shares_to_burn: u128,
     pub health_before: LiquidationHealth,
     pub health_after: LiquidationHealth,
@@ -152,10 +147,11 @@ pub struct HlpFlashQuote {
     pub reserve_credit: u64,
     pub discount_bps: u16,
     pub full: bool,
+    pub reference_equity: u64,
 }
 #[derive(Clone, Debug, BorshDeserialize, BorshSerialize, PartialEq, Eq)]
 pub struct EmergencyLiquidationQuote {
-    pub reference_price_nad: u64,
+    pub reference_price_e18: u128,
     pub reference_depth_nad: u128,
     pub full: bool,
     pub collateral_debit: u64,
@@ -165,9 +161,8 @@ pub struct EmergencyLiquidationQuote {
     pub shares_to_burn: u128,
     pub reward_credit: u64,
     pub reward_debit: u64,
-    pub fee: LiquidationFeeAllocation,
-    pub junior_fee_debit: u64,
-    pub revenue_fee_debit: u64,
+    /// The 3% liquidation fee; all of it goes to the protocol.
+    pub fee: u64,
     pub owner_debit: u64,
     pub owner_credit: u64,
     pub loss: LiquidationLossAllocation,

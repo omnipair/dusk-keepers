@@ -1,15 +1,20 @@
 # Dusk Keepers
 
-Keeper runtimes for Dusk, pinned to the observed Solana mainnet deployment and
-verified with shared conformance fixtures in Rust and TypeScript.
+Keeper runtimes for Dusk, verified with shared conformance fixtures in Rust and
+TypeScript.
 
-The `mainnet-2026-11-19` capture matches the finalized production deployment
-from `aa196e3423fd5f46b00630a4f161d91f95ef7b3d` and registry-published SDK
-`3.0.1`. Both source verifications passed. Exact on-chain padded executables,
-IDLs, authorities and upgrade slots are recorded in the deployment receipt.
-The lock is frozen for local live preparation under the revision-specific
-[release-test waiver](docs/evidence/mainnet-release-waiver.json). The full new
-release matrix and mainnet canary remain incomplete. Hosted rollout is separate.
+The pinned lock is the `candidate-2026-12-22-f8ff8518` capture: Dusk
+`f8ff85181ee86af43439e276e13a01a8ca1a82b6` (the outflow breaker merged with the
+audit closeout batch), from Dusk's reproducible release build, with SDK `4.0.0`.
+It is `captured` and not yet deployed. There is no mainnet deployment capture
+for it, so live startup and the runtime image stay blocked until the program
+deploys, `scripts/capture-mainnet.mjs` records the deployment and the owner
+freezes the lock under its own release decision.
+
+The previous production release, `mainnet-2026-11-19` (Dusk
+`aa196e3423fd5f46b00630a4f161d91f95ef7b3d`, SDK `3.0.1`), stays frozen in
+`artifacts/releases/mainnet-2026-11-19` with its deployment receipt and
+[release-test waiver](docs/evidence/mainnet-release-waiver.json).
 
 Rust implements lending, leveraged liquidation and orders, hLP recovery, revenue,
 lifecycle and sentinel workers. TypeScript provides independent protocol codecs
@@ -20,7 +25,8 @@ release tests and their request to prepare the new market for local live executi
 Production signing still requires deployed-artifact verification, simulations
 and durable journal/fee checks.
 See [mainnet release preparation](docs/mainnet-release.md). Historical production
-artifacts and receipts are preserved under `artifacts/releases/mainnet-2026-11-14`.
+artifacts and receipts are preserved under `artifacts/releases/mainnet-2026-11-14`
+and `artifacts/releases/mainnet-2026-11-19`.
 
 ## What is here
 
@@ -99,10 +105,11 @@ node scripts/generate-account-layout.mjs --write
 
 ## Safety state
 
-`protocol.lock.json` is `frozen` for `mainnet-2026-11-19` under the scoped
-[release-test waiver](docs/evidence/mainnet-release-waiver.json). This enables
-live startup after deployment, execution settings and journal checks pass;
-it does not claim the complete release matrix or a production canary passed.
+`protocol.lock.json` is `captured` for `candidate-2026-12-22-f8ff8518`, so it
+allows fixtures and shadow runtimes only; live startup refuses it. The last
+frozen release, `mainnet-2026-11-19`, is archived with its scoped
+[release-test waiver](docs/evidence/mainnet-release-waiver.json); that waiver
+does not extend to this candidate.
 Later revisions follow the [protocol upgrade process](docs/runbooks/protocol-upgrade.md).
 
 For local mainnet execution with private key files, use the

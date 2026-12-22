@@ -2,9 +2,7 @@
 //! needed for presentation; native decoding is checked against Anchor fixtures.
 use super::wire::Instruction;
 use borsh::BorshDeserialize;
-use dusk_adapter::liquidation::{
-    EmergencyLiquidationQuote, LiquidationFeeAllocation, LiquidationLossAllocation,
-};
+use dusk_adapter::liquidation::{EmergencyLiquidationQuote, LiquidationLossAllocation};
 use serde_json::Value;
 use std::{collections::BTreeMap, sync::OnceLock};
 
@@ -161,7 +159,7 @@ pub(super) struct Flash {
     pub collateral_debit: u64,
     pub debt_repaid: u64,
     pub owner_surplus: u64,
-    pub fee: LiquidationFeeAllocation,
+    pub fee: u64,
     pub loss: LiquidationLossAllocation,
     pub remaining_collateral: u64,
     pub remaining_debt: u64,

@@ -79,6 +79,20 @@ impl HlpContext {
         } else {
             market.base_reserve_vault
         };
+        // The program reads the target vault's live hLP receipt supply.
+        let target_hlp_mint = layout
+            .reader("Market")
+            .and_then(|reader| {
+                reader.pubkey(
+                    if target_is_base {
+                        "base_side.hlp_mint"
+                    } else {
+                        "quote_side.hlp_mint"
+                    },
+                    market_data,
+                )
+            })
+            .map_err(|e| e.to_string())?;
         let target_hlp_srlp_vault = if target_is_base {
             market.base_srlp_vault
         } else {
@@ -114,6 +128,7 @@ impl HlpContext {
             ("buyer".into(), buyer),
             ("caller".into(), buyer),
             ("target_mint".into(), target_mint),
+            ("target_hlp_mint".into(), target_hlp_mint),
             ("borrowed_mint".into(), borrowed_mint),
             ("target_reserve".into(), target_reserve),
             ("borrowed_reserve".into(), borrowed_reserve),

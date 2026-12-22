@@ -501,6 +501,8 @@ fn expected_hlp_rejection(value: &serde_json::Value) -> bool {
         "HlpSettlementUnavailable",
         "HlpNotLiquidatable",
         "SlippageExceeded",
+        // The outflow breaker stops hLP rescues while withdrawals are paused.
+        "WithdrawalsPaused",
     ]
     .iter()
     .any(|name| {

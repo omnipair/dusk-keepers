@@ -1,13 +1,13 @@
 {
   "$schema": "./schemas/account-layout.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "mainnet-2026-11-19",
+  "protocolRevision": "candidate-2026-12-22-f8ff8518",
   "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
-  "idlSha256": "3e415c364ad78172e113f1f04b5ac8fef8713bf00083fbfb01a9b0ce3de654d0",
+  "idlSha256": "c53351e4f9a9c43eb329b333e0f5283c9245bba6f95c766c7297dedb8925f915",
   "accounts": [
     {
       "name": "LeverageOrder",
-      "sizeWithDiscriminator": 380,
+      "sizeWithDiscriminator": 396,
       "fields": [
         {
           "path": "owner",
@@ -36,19 +36,19 @@
         },
         {
           "path": "close_bps",
-          "offset": 129,
+          "offset": 137,
           "size": 2
         },
         {
           "path": "min_owner_payout",
-          "offset": 131,
+          "offset": 139,
           "size": 8
         }
       ]
     },
     {
       "name": "LeverageEntryOrder",
-      "minimumSize": 273,
+      "minimumSize": 281,
       "fields": [
         {
           "path": "owner",
@@ -102,7 +102,7 @@
         },
         {
           "path": "expiry_unix_timestamp",
-          "offset": 265,
+          "offset": 273,
           "size": 8
         }
       ]

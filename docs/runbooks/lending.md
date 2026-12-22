@@ -49,12 +49,12 @@ Internal and Jupiter settlement quote only the close-factor partial: if it misse
 `KEEPER_LIQUIDATION_MIN_PROFIT`, the position is reported unfilled and no
 smaller fill is tried. Lower `KEEPER_FLASH_MAX_REPAY` to cap fills on thin routes.
 
-**Deployment dependency.** This sizing targets the close-factor program from
-omnipair/dusk PR #120. The pinned program (`mainnet-2026-11-19`, Dusk
-`aa196e34`) predates it: it rejects a partial that overshoots its first
-recovery instead of clamping it, so the `u64::MAX` partial is usually refused
-and most positions stay unfilled. Deploy this revision only with the protocol
-pin bump to the close-factor program.
+**Deployment dependency.** This sizing needs a close-factor program, such as
+the pinned candidate (Dusk `f8ff8518`). The archived `mainnet-2026-11-19`
+program (Dusk `aa196e34`) predates the close factor: it rejects a partial that
+overshoots its first recovery instead of clamping it, so against it the
+`u64::MAX` partial is usually refused and most positions stay unfilled. Never
+run this keeper against that program.
 
 ## Economic bounds
 

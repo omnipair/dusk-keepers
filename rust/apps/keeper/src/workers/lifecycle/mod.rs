@@ -393,7 +393,9 @@ mod tests {
         bytes[8..40].fill(7);
         bytes[72..80].copy_from_slice(&19u64.to_le_bytes());
         bytes[80..88].copy_from_slice(&23u64.to_le_bytes());
-        bytes.extend_from_slice(&7u32.to_le_bytes());
+        // One update of every generated variant, so a new variant is covered too.
+        let count = u32::try_from(dynamic.variant_payload_sizes.len()).unwrap();
+        bytes.extend_from_slice(&count.to_le_bytes());
         for (variant, size) in dynamic.variant_payload_sizes.iter().enumerate() {
             bytes.push(variant as u8);
             bytes.resize(bytes.len() + size, 0);
