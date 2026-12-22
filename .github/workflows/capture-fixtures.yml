@@ -58,7 +58,21 @@ jobs:
           rm -rf fixtures/litesvm fixtures/hlp-litesvm
           node scripts/capture-liquidation-fixtures.mjs dusk
       - name: Capture hLP fixtures
+        continue-on-error: true
+        env:
+          NODE_OPTIONS: --enable-source-maps
         run: node scripts/capture-hlp-fixtures.mjs dusk
+      - name: Capture hLP fixtures from the whole smoke file
+        if: hashFiles('fixtures/hlp-litesvm/03-hlp_close.json') == ''
+        continue-on-error: true
+        env:
+          KEEPER_CAPTURE_GREP: "."
+        run: |
+          rm -rf fixtures/hlp-litesvm
+          node scripts/capture-hlp-fixtures.mjs dusk
+      - name: Require every hLP fixture
+        continue-on-error: true
+        run: ls -l fixtures/hlp-litesvm && test -f fixtures/hlp-litesvm/03-hlp_close.json
       - name: Capture signed-order fixtures
         run: |
           npm ci

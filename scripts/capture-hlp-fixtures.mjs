@@ -130,7 +130,9 @@ try {
     [
       "--no-config", "--node-option", "loader=ts-node/esm", "--require", "ts-node/register",
       "--extensions", "ts", file, "--grep",
-      "settles vault-wide hLP flash recovery|closes terminal hLP",
+      // The two hLP tests can fail when run alone (they then read outflow
+      // state the rest of the file sets up); KEEPER_CAPTURE_GREP=. runs it all.
+      process.env.KEEPER_CAPTURE_GREP ?? "settles vault-wide hLP flash recovery|closes terminal hLP",
     ],
     {
       cwd: source,
