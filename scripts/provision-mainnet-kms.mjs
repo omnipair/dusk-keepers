@@ -15,9 +15,13 @@ const output = args.includes('--output') ? resolve(value('--output')) : undefine
 assert.ok(region && /^[a-z]{2}-[a-z]+-\d$/.test(region), 'Pass --region with the chosen AWS region');
 assert.ok(profile && !profile.startsWith('--'), 'Pass --profile with the owner-local AWS CLI profile');
 assert.ok(output, 'Pass --output with an owner-local public manifest path');
+// A second keeper fleet needs its own keys: label them, and never resume
+// another fleet's manifest (that would return its existing wallets).
+const fleet = args.includes('--fleet') ? value('--fleet') : undefined;
+assert.ok(fleet === undefined || /^[a-z0-9-]{1,16}$/.test(fleet), '--fleet takes a short lowercase label such as v2');
 const profiles = ['lending', 'leverage', 'hlp-recovery', 'auction-arbitrage', 'lifecycle'];
 if (!args.includes('--execute')) {
-  console.log(JSON.stringify({ region, profile, output, signingProfiles: profiles,
+  console.log(JSON.stringify({ region, profile, output, fleet: fleet ?? null, signingProfiles: profiles,
     actions: ['Create one non-exportable Ed25519 KMS key for each missing profile',
       'Verify each public key and a RAW Ed25519 test signature',
       'Write public wallet addresses and separate least-privilege IAM policies'],
@@ -36,10 +40,11 @@ function aws(service, command, params = []) {
 }
 const identity = aws('sts', 'get-caller-identity');
 const manifest = existsSync(output) ? JSON.parse(readFileSync(output, 'utf8'))
-  : { schemaVersion: 1, region, account: identity.Account, profiles: {} };
+  : { schemaVersion: 1, region, account: identity.Account, ...(fleet ? { fleet } : {}), profiles: {} };
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.region, region, 'Existing manifest belongs to another region');
 assert.equal(manifest.account, identity.Account, 'Existing manifest belongs to another account');
+assert.equal(manifest.fleet, fleet, 'Existing manifest belongs to another keeper fleet');
 mkdirSync(dirname(output), { recursive: true, mode: 0o700 });
 const save = () => writeFileSync(output, JSON.stringify(manifest, null, 2) + '\n', { mode: 0o600 });
 
@@ -47,8 +52,9 @@ for (const name of profiles) {
   let entry = manifest.profiles[name];
   if (!entry) {
     const created = aws('kms', 'create-key', ['--key-spec', 'ECC_NIST_EDWARDS25519',
-      '--key-usage', 'SIGN_VERIFY', '--description', `Dusk mainnet ${name} keeper`,
-      '--tags', `TagKey=Application,TagValue=dusk-mainnet`, `TagKey=KeeperProfile,TagValue=${name}`]);
+      '--key-usage', 'SIGN_VERIFY', '--description', `Dusk mainnet ${fleet ? `${fleet} ` : ''}${name} keeper`,
+      '--tags', `TagKey=Application,TagValue=dusk-mainnet`, `TagKey=KeeperProfile,TagValue=${name}`,
+      ...(fleet ? [`TagKey=KeeperFleet,TagValue=${fleet}`] : [])]);
     entry = manifest.profiles[name] = { keyArn: created.KeyMetadata.Arn };
     // Persist immediately so interruption never silently creates another key.
     save();
