@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "revision": "candidate-2026-12-23-900ee8bb",
   "status": "captured",
-  "generatedAt": "2026-12-22T16:17:27.144Z",
+  "generatedAt": "2026-12-22T16:22:42.521Z",
   "source": {
     "repository": "https://github.com/omnipair/dusk",
     "branch": "(detached)",
@@ -45,7 +45,7 @@
   ],
   "sdk": {
     "path": "artifacts/dusk-sdk.tgz",
-    "sha256": "d772e56e777f24c1b2c822e80101104de67ba455c46a2361ac521d1a7b7e41b2"
+    "sha256": "04ae7f45c0f46b35097b510badfe043d7418d83d2e2d60c882ad2efb87d90e60"
   },
   "compatibility": {
     "accountLayoutFingerprintSha256": "d11a867257c2d1d46d966f66abb538022659a219049a8eba8e9df9060e09c251",
