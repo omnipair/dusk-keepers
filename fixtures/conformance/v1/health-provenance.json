@@ -13,7 +13,7 @@
   "protocol": {
     "revision": "candidate-2026-12-23-4956e99c",
     "lockStatus": "captured",
-    "lockSha256": "971f18f2496f3025a73a4349383ec9daacb8bf2fe6d4c2c5cc31aac6b5561bca",
+    "lockSha256": "2a8b5a81a8d35d9be5c14e347b3388459c875be25774fea510174f66948477b1",
     "sourceWorktreeFingerprintSha256": "96167ee7919d17e086feb49549d59044884f33b6f4e37d185c26eaf6c5bca540"
   },
   "dependencies": {
