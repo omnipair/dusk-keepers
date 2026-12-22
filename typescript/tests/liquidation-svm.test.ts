@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { LiteSVM } from "litesvm";
+import { LiteSVM } from "./helpers/litesvm-web3.cjs";
 import {
   PublicKey,
   VersionedTransaction,

@@ -2,7 +2,7 @@ import { nativePlan as planner } from "./native-planner.ts";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { LiteSVM } from "litesvm";
+import { LiteSVM } from "./litesvm-web3.cjs";
 import {
   PublicKey,
   VersionedTransaction,
