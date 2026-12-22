@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/account-resolution-manifest.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "candidate-2026-12-23-900ee8bb",
+  "protocolRevision": "candidate-2026-12-23-51dc9b26",
   "programs": [
     {
       "name": "dusk",

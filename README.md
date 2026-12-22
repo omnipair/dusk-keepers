@@ -3,9 +3,9 @@
 Keeper runtimes for Dusk, verified with shared conformance fixtures in Rust and
 TypeScript.
 
-The pinned lock is the `candidate-2026-12-23-900ee8bb` capture: Dusk
-`900ee8bb04f619e2c774e9e49ae33767951a9d95` (the outflow breaker merged with the
-audit closeout batch), from Dusk's reproducible release build, with SDK `4.0.0`.
+The pinned lock is the `candidate-2026-12-23-51dc9b26` capture: Dusk `main`
+`51dc9b26580b29257e688a9ef8cc86118bc08e4a` (the audited release with the outflow
+breaker), from Dusk's reproducible main release build, with SDK `4.0.0`.
 It is a fresh deployment under new program IDs: Dusk
 `Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr` and leverage delegate
 `DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim`. It is `captured` and not yet
@@ -109,7 +109,7 @@ node scripts/generate-account-layout.mjs --write
 
 ## Safety state
 
-`protocol.lock.json` is `captured` for `candidate-2026-12-23-900ee8bb`, so it
+`protocol.lock.json` is `captured` for `candidate-2026-12-23-51dc9b26`, so it
 allows fixtures and shadow runtimes only; live startup refuses it. The last
 frozen release, `mainnet-2026-11-19`, is archived with its scoped
 [release-test waiver](docs/evidence/mainnet-release-waiver.json); that waiver

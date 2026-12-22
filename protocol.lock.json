@@ -1,13 +1,13 @@
 {
   "$schema": "./protocol/schemas/protocol-lock.schema.json",
   "schemaVersion": 1,
-  "revision": "candidate-2026-12-23-900ee8bb",
+  "revision": "candidate-2026-12-23-51dc9b26",
   "status": "captured",
-  "generatedAt": "2026-12-22T16:22:42.521Z",
+  "generatedAt": "2026-12-22T17:23:16.858Z",
   "source": {
     "repository": "https://github.com/omnipair/dusk",
     "branch": "(detached)",
-    "gitCommit": "900ee8bb04f619e2c774e9e49ae33767951a9d95",
+    "gitCommit": "51dc9b26580b29257e688a9ef8cc86118bc08e4a",
     "worktreeFingerprintSha256": "96167ee7919d17e086feb49549d59044884f33b6f4e37d185c26eaf6c5bca540"
   },
   "toolchain": {
@@ -23,7 +23,7 @@
       "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "binary": {
         "path": "artifacts/dusk.so",
-        "sha256": "30b6bceae33609ac3b03d770de4cc9ed3c268c53eaf7e894c61c7e6f2fe875b3"
+        "sha256": "e18f118181017c0187a920095122db40b2511e75b9160ad2d2a97d9bc415e3be"
       },
       "idl": {
         "path": "artifacts/dusk.json",

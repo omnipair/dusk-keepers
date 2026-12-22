@@ -11,9 +11,9 @@
     "buildSha": null
   },
   "protocol": {
-    "revision": "candidate-2026-12-23-900ee8bb",
+    "revision": "candidate-2026-12-23-51dc9b26",
     "lockStatus": "captured",
-    "lockSha256": "b7bf8db01493a4d5068e7b077a60726cbba7c00a6ec6515f3197afa98bd88bd7",
+    "lockSha256": "e4f08887dc76d2ef52fcf53b3067e09a1de083bf700e88d997ca2f64f43c2083",
     "sourceWorktreeFingerprintSha256": "96167ee7919d17e086feb49549d59044884f33b6f4e37d185c26eaf6c5bca540"
   },
   "dependencies": {
