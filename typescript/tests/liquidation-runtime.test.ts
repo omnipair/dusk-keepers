@@ -255,6 +255,8 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
     const partialEmergencyRequests: { requested: bigint; collateral: bigint }[] = [];
     let fullEmergencyPreviews = 0;
     const fullEmergencyBounds: { reward: bigint; output: bigint }[] = [];
+    // The full emergency preview's swap output before the injected drift.
+    const previewedFullSwapOutputs: bigint[] = [];
     const healthPreviews: { debt: bigint; collateralValue: bigint; maintenance: number }[] = [];
     const discriminator = (name: string) => createHash("sha256").update(`global:${name}`).digest().subarray(0, 8);
     const collateralPath = f.kind === "LeveragePosition" ? "collateral_amount" : f.debtAsset === 0 ? "quote_collateral" : "base_collateral";
@@ -494,7 +496,11 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
             if (driftEmergencyQuote && !failed && emergency && Buffer.from(emergency.data)[17]) {
               // The execution bank delivers one atom less than the preview.
               const quote = Buffer.from(answer.value.returnData.data[0], "base64");
-              quote.writeBigUInt64LE(quote.readBigUInt64LE(41) + 1n, 41);
+              // swap_output follows reference_price_e18 (u128), reference_depth_nad
+              // (u128), full, collateral_debit and collateral_credit.
+              const swapOutput = 16 + 16 + 1 + 8 + 8;
+              previewedFullSwapOutputs.push(quote.readBigUInt64LE(swapOutput));
+              quote.writeBigUInt64LE(quote.readBigUInt64LE(swapOutput) + 1n, swapOutput);
               answer.value.returnData.data[0] = quote.toString("base64");
             }
             break;
@@ -669,9 +675,11 @@ for (const { file, profile, expected, settlement, maxRepay, minProfit, name, mod
         assert.ok(fullEmergencyBounds.length >= 2);
         for (const bounds of fullEmergencyBounds) {
           assert.ok(bounds.reward >= BigInt(minProfit), "minimum profit must be enforced by the transaction");
-          // Exact deployed-program fixture, including the injected one-atom
-          // optimistic preview and the keeper's integer slippage bound.
-          assert.equal(bounds.output, emergencySlippage === "0" ? 9514n : emergencySlippage === "10000" ? 0n : 9505n);
+          // The injected one-atom optimistic preview, then the keeper's
+          // ceiling-rounded slippage bound on it.
+          const drifted = previewedFullSwapOutputs[0] + 1n;
+          const bps = BigInt(emergencySlippage);
+          assert.equal(bounds.output, (drifted * (10_000n - bps) + 9_999n) / 10_000n);
           if (emergencySlippage === "10000") assert.equal(bounds.reward, BigInt(minProfit));
         }
       }

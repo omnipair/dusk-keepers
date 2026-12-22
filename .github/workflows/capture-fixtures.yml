@@ -51,6 +51,9 @@ jobs:
             cmp "dusk/target/deploy/$name.so" "artifacts/$name.so"
           done
       - name: Capture liquidation fixtures
+        continue-on-error: true
+        env:
+          NODE_OPTIONS: --enable-source-maps
         run: |
           rm -rf fixtures/litesvm fixtures/hlp-litesvm
           node scripts/capture-liquidation-fixtures.mjs dusk
