@@ -22,6 +22,16 @@ semantic diff covering instruction accounts/arguments, discriminators and accoun
 sizes, events, errors, PDA seeds, arithmetic behavior, and authorization. Update
 golden account and instruction vectors, then make each native adapter pass them.
 
+Recapture the bank fixtures from the pinned Dusk checkout (with the release
+build's `target/deploy` and `target/idl`) on macOS ARM64 with Dusk's `.nvmrc`
+Node. Dusk runs its LiteSVM suite only there, and its emergency and hLP tests
+fail on Linux.
+
+1. `node scripts/capture-liquidation-fixtures.mjs <dusk>`
+2. `node scripts/capture-hlp-fixtures.mjs <dusk>` (set `KEEPER_CAPTURE_GREP=.`
+   if the two hLP tests fail on their own)
+3. `KEEPER_CAPTURE_ORDER_FIXTURES=fixtures/orders-signed node --experimental-strip-types --test --test-name-pattern "native (TP|SL) closes" typescript/tests/order-svm.test.ts`
+
 Run both runtimes in shadow against the same Surfpool deployment. Require candidate
 set, priority, calculated bounds, and instruction-intent parity before canarying
 one Rust service. Promote one job profile at a time.
