@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/account-layout.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "candidate-2026-12-23-51dc9b26",
+  "protocolRevision": "candidate-2026-12-23-4956e99c",
   "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
   "idlSha256": "33e2ed141352b5b9a8e20269922cd2fe6d69955728db472ae59833db5eba3328",
   "accounts": [

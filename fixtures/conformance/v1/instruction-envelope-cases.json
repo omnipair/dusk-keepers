@@ -9,7 +9,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-limit_entry_execute",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "limit_entry_execute",
           "jobKind": "limit_entry",
           "market": "58y6Xs6Ujqh68vFWrAXsPUcBv1YMqWJWgZsHT75aL24Y",
@@ -154,7 +154,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "439ac22265e15b505b2ceaddaca56c9502e8111d939e3a1bb8abadf2c013f5be"
+        "paritySha256": "19c64426594b4c7ee1088545665a3a2ead0e32a16416bb78463d30face555f98"
       }
     },
     {
@@ -164,7 +164,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_order_execute",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "hlp_order_execute",
           "jobKind": "hlp_order",
           "market": "3hBMFrEN3Uo42vpS9JM5Zs4Cx92PTPZWiitHTQpEoGZ2",
@@ -321,7 +321,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "658b2f25d58d5b1f4e0f67d8a05932ee25528bf65d3673166f6dd579ee63bcd9"
+        "paritySha256": "8f610d06411eb56f588b9dd5e74bd8e7b651c32edc08388ee11434d8d8f1b21b"
       }
     },
     {
@@ -331,7 +331,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-flash_liquidation_settle",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "flash_liquidation_settle",
           "jobKind": "lending_liquidation_bid",
           "market": "AEtZVM5c55RkzrqkuTBaHJsbZNkkTuN3ygAiJry8HyQf",
@@ -458,7 +458,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "d95594f22cbcec704109aa1af820460674623e9099b86dd34a9954a706490455"
+        "paritySha256": "7582d94b695e304483c63d078079aba9bff062b1a49efe607bd07acb0723dba9"
       }
     },
     {
@@ -468,7 +468,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-flash_liquidation_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "flash_liquidation_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "HzUWCedXS7JYGNxQmLS5xkApxvQLXRQDgQLw1okk4wSF",
@@ -505,7 +505,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "c396da3beabdc1defc6b3418f9d5f2d0f0d84bcabcb693077728ec369763afd0"
+        "paritySha256": "fc8fcca69c0fc46606945fe9eb6aaf7dc83c287872f7916d0a78d1914353339a"
       }
     },
     {
@@ -515,7 +515,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-emergency_liquidation_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "emergency_liquidation_preview",
           "jobKind": "lending_liquidation_settle",
           "market": "4r9ENwj9SAvNQCfXmxswGm4RyQdGmm3zUcHUyiCPCTqd",
@@ -558,7 +558,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "02da1edbc1909accb77da64eb5f734cecc1fa0ff0a02542ed067ad35942f412c"
+        "paritySha256": "e0cc1c1c34fec86a331e79d2a48ff871beedad55789f2f24df37bd6d41960c83"
       }
     },
     {
@@ -568,7 +568,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -605,7 +605,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -615,7 +615,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_liquidation_bid",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_liquidation_bid",
           "jobKind": "lending_liquidation_bid",
           "market": "FyVqcLFgZPoQ827oQwvnvNLnggyWNkgZdMsrPVx5xERy",
@@ -748,7 +748,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "78e2ad51c5da58433908f26b20abb707efa56bbc03f899c4a9fffc0fc6d49d59"
+        "paritySha256": "df3e2b560682d2b6d300d287af7b9fe37cc96b89a06ff86884567735b44e28aa"
       }
     },
     {
@@ -758,7 +758,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_liquidation_floor_settle",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_liquidation_floor_settle",
           "jobKind": "lending_liquidation_settle",
           "market": "28NFhr44HWvSdKUAi5g7PV6VapbJuqSEUJ1Zf2NK5sEe",
@@ -879,7 +879,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "4b51d1e45ad131de1dc240c689086e3b933babce13ec68ac06481c0ec8e531aa"
+        "paritySha256": "3d18f90aca7a4f5380e42dcb6a6e180eb5e32ad5c8221747e74149991711d0c5"
       }
     },
     {
@@ -889,7 +889,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-leverage_liquidation",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "leverage_liquidation",
           "jobKind": "leverage_liquidation",
           "market": "ETPTSwgSN95hbe3tWqw96UqbpkSZ9v2XWvfyL7vRoPTZ",
@@ -926,7 +926,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "a06874e6ac29bae071a24ef25d2d702020e82727a2148f87286e38d3562fb12e"
+        "paritySha256": "f7e35a8f738ccc74503ce30f199637131b71f25384b9715e5caad1a2b6259ee6"
       }
     },
     {
@@ -936,7 +936,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_flash_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "hlp_flash_preview",
           "jobKind": "hlp_recovery",
           "market": "Dmq8tHo5XeGUpMWCqjgq157n2TJu2UsdYNkxmuvaALrH",
@@ -985,7 +985,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "38e62adf9a3269ea04a58d12ecad18bfc2e8a265eed2c06334ef1d784821c8f3"
+        "paritySha256": "6a2b57d5e0281b6f14ef793dda6988e07cb0d96c4afaf21a8c3fb98280027928"
       }
     },
     {
@@ -995,7 +995,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_flash_begin",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "hlp_flash_begin",
           "jobKind": "hlp_recovery",
           "market": "Fy3cw3L3Ky8nmJjmNkvtRSENGLzdC82huiAk98NDYdsg",
@@ -1128,7 +1128,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "616bc99a11552e9a10a102d6aad8863c5a452f17a14ef590edc221ec2c52d35f"
+        "paritySha256": "7b587694140836bdf33e94ec2cd28265d9528d08dbb4b44c22bd24462f5d5229"
       }
     },
     {
@@ -1138,7 +1138,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_flash_settle",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "hlp_flash_settle",
           "jobKind": "hlp_recovery",
           "market": "AK475cMfSrxQtCakSccwYGyRJJN3rhYALhuf9eVhcJuJ",
@@ -1265,7 +1265,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b92cc8f24dbb5b44a9fbda40e852d9d6db85fa9f48b5eae77b96eef2a48f00cb"
+        "paritySha256": "09aebe2d7f4eecdd2f6e7ab6f4ddc5ec2f36831bd202bdba29ec7745228d37ed"
       }
     },
     {
@@ -1275,7 +1275,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_insolvent_close",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "hlp_insolvent_close",
           "jobKind": "hlp_recovery",
           "market": "J6zHYQRbdceBmWLXFeRvJJ1jf4mDGhXFgAKTjqg8yvgr",
@@ -1366,7 +1366,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "107596d83cab7988d9f90e99d2440ef1b9107298c3bfb08576a4bb47e9584209"
+        "paritySha256": "9f3f4d78a96617755c6c5af878b53b8d386483464b3915137b406991abf1ba78"
       }
     },
     {
@@ -1376,7 +1376,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_take_profit",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "delegated_close_take_profit",
           "jobKind": "take_profit",
           "market": "3JSi3jkznPd3X6fCfd62EceVZmTkatZnCsxvmJYTgiwh",
@@ -1777,7 +1777,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "515c38f39c6e0195d562de9678fece2c1c64dabeec2a2e294f6ad4e326983d43"
+        "paritySha256": "e76b7301ed9ee70515f5fcead0cc92de7cfdef22120198a8c19d084e9dc747d5"
       }
     },
     {
@@ -1787,7 +1787,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_stop_loss",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "delegated_close_stop_loss",
           "jobKind": "stop_loss",
           "market": "8PB15EEhUh5AQoMyQKorgGGNiNLYTHkW3NZQchDuRGLh",
@@ -2188,7 +2188,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "e78145ab6d73f128634a93b63c4b5f3be77f10092e50b4c612a1f38aeb235253"
+        "paritySha256": "d217781aaa4feb43107054840f58997385827527a97474c8cd5d7e555252b261"
       }
     },
     {
@@ -2198,7 +2198,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-protocol_revenue_auction_settle",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "protocol_revenue_auction_settle",
           "jobKind": "auction_bid",
           "market": "23uE62bbfpdBoJE1ByN1TiSkMEYsDkt9pDS2huKSmkXF",
@@ -2301,7 +2301,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "c8152a38f9803bde3710aaab1f770dc1544d4b59407fa101f1fb7dd7d95b03dc"
+        "paritySha256": "99dac7b1fb65023e172dcdc4bd402899db79a9e04aa54a90ada9efad9e9460a0"
       }
     },
     {
@@ -2311,7 +2311,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_revenue_archive_initialize",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "operator_revenue_archive_initialize",
           "jobKind": "lifecycle",
           "market": "8XKYnigkKRvtjugg6D1itqjsyHAnJU8wR7dbtN8JenA8",
@@ -2354,7 +2354,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "5b92248170d30292dbc85bc391f822e2af280c3ba257c7221b52d99e3da1fa8e"
+        "paritySha256": "b12f4b2fa9050103340280deadad690cd9b2e1f2f5e573805e5559ad75c69a16"
       }
     },
     {
@@ -2364,7 +2364,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_bundle_execute",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "operator_bundle_execute",
           "jobKind": "lifecycle",
           "market": "7N8j5Pcy4wMSM1BSopY9p9zAkG4aN6Ur7nvjVmpUgjCt",
@@ -2413,7 +2413,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "cfecffba5f91c21ec53dd55497898a27beb9a7aeaaaceb278d84cb6bf9a930c0"
+        "paritySha256": "0dc780cb15a01d193474ede866350422d280fcf4c6727191e37b028284e63c97"
       }
     }
   ],
@@ -2463,7 +2463,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2474,7 +2474,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "take_profit",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2511,7 +2511,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2522,7 +2522,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2559,7 +2559,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2570,7 +2570,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2607,7 +2607,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2618,7 +2618,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2655,7 +2655,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2666,7 +2666,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2703,7 +2703,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2714,7 +2714,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_revenue_archive_initialize",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "operator_revenue_archive_initialize",
           "jobKind": "lifecycle",
           "market": "8XKYnigkKRvtjugg6D1itqjsyHAnJU8wR7dbtN8JenA8",
@@ -2751,7 +2751,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "5b92248170d30292dbc85bc391f822e2af280c3ba257c7221b52d99e3da1fa8e"
+        "paritySha256": "b12f4b2fa9050103340280deadad690cd9b2e1f2f5e573805e5559ad75c69a16"
       }
     },
     {
@@ -2762,7 +2762,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2799,7 +2799,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2810,7 +2810,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2847,7 +2847,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "16b85cf7bb1b90d7439a57513ca1dfbae5a5f2cf54cd4774cc065c5017e37db5"
+        "paritySha256": "45fedb5b7a4d293f427e79ff9121a2c4350f7ec34b58e7fd953dbe293ade4419"
       }
     },
     {
@@ -2858,7 +2858,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_liquidation_bid",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "lending_liquidation_bid",
           "jobKind": "lending_liquidation_bid",
           "market": "FyVqcLFgZPoQ827oQwvnvNLnggyWNkgZdMsrPVx5xERy",
@@ -2991,7 +2991,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "78e2ad51c5da58433908f26b20abb707efa56bbc03f899c4a9fffc0fc6d49d59"
+        "paritySha256": "df3e2b560682d2b6d300d287af7b9fe37cc96b89a06ff86884567735b44e28aa"
       }
     },
     {
@@ -3002,7 +3002,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_take_profit",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "delegated_close_take_profit",
           "jobKind": "take_profit",
           "market": "3JSi3jkznPd3X6fCfd62EceVZmTkatZnCsxvmJYTgiwh",
@@ -3397,7 +3397,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "515c38f39c6e0195d562de9678fece2c1c64dabeec2a2e294f6ad4e326983d43"
+        "paritySha256": "e76b7301ed9ee70515f5fcead0cc92de7cfdef22120198a8c19d084e9dc747d5"
       }
     },
     {
@@ -3408,7 +3408,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_take_profit",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "delegated_close_take_profit",
           "jobKind": "take_profit",
           "market": "3JSi3jkznPd3X6fCfd62EceVZmTkatZnCsxvmJYTgiwh",
@@ -3809,7 +3809,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "515c38f39c6e0195d562de9678fece2c1c64dabeec2a2e294f6ad4e326983d43"
+        "paritySha256": "e76b7301ed9ee70515f5fcead0cc92de7cfdef22120198a8c19d084e9dc747d5"
       }
     },
     {
@@ -3820,7 +3820,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_stop_loss",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "delegated_close_stop_loss",
           "jobKind": "stop_loss",
           "market": "8PB15EEhUh5AQoMyQKorgGGNiNLYTHkW3NZQchDuRGLh",
@@ -4221,7 +4221,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "e78145ab6d73f128634a93b63c4b5f3be77f10092e50b4c612a1f38aeb235253"
+        "paritySha256": "d217781aaa4feb43107054840f58997385827527a97474c8cd5d7e555252b261"
       }
     },
     {
@@ -4232,7 +4232,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_stop_loss",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "delegated_close_stop_loss",
           "jobKind": "stop_loss",
           "market": "8PB15EEhUh5AQoMyQKorgGGNiNLYTHkW3NZQchDuRGLh",
@@ -4633,7 +4633,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "e78145ab6d73f128634a93b63c4b5f3be77f10092e50b4c612a1f38aeb235253"
+        "paritySha256": "d217781aaa4feb43107054840f58997385827527a97474c8cd5d7e555252b261"
       }
     },
     {
@@ -4644,7 +4644,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_bundle_execute",
-          "protocolRevision": "candidate-2026-12-23-51dc9b26",
+          "protocolRevision": "candidate-2026-12-23-4956e99c",
           "action": "operator_bundle_execute",
           "jobKind": "lifecycle",
           "market": "7N8j5Pcy4wMSM1BSopY9p9zAkG4aN6Ur7nvjVmpUgjCt",

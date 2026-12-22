@@ -1,13 +1,13 @@
 {
   "$schema": "./protocol/schemas/protocol-lock.schema.json",
   "schemaVersion": 1,
-  "revision": "candidate-2026-12-23-51dc9b26",
+  "revision": "candidate-2026-12-23-4956e99c",
   "status": "captured",
-  "generatedAt": "2026-12-22T17:27:47.849Z",
+  "generatedAt": "2026-12-22T20:46:15.265Z",
   "source": {
     "repository": "https://github.com/omnipair/dusk",
     "branch": "(detached)",
-    "gitCommit": "51dc9b26580b29257e688a9ef8cc86118bc08e4a",
+    "gitCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
     "worktreeFingerprintSha256": "96167ee7919d17e086feb49549d59044884f33b6f4e37d185c26eaf6c5bca540"
   },
   "toolchain": {
@@ -23,7 +23,7 @@
       "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "binary": {
         "path": "artifacts/dusk.so",
-        "sha256": "e18f118181017c0187a920095122db40b2511e75b9160ad2d2a97d9bc415e3be"
+        "sha256": "7826403645b1ac33a15696d5e8999368287c486303f6e1102e5867e23461f4f1"
       },
       "idl": {
         "path": "artifacts/dusk.json",
@@ -35,7 +35,7 @@
       "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "binary": {
         "path": "artifacts/leverage_delegate.so",
-        "sha256": "89bbe1e467e02dca6443ab68e2bc88725dc840c181a936166cef52d5e0e8ed62"
+        "sha256": "629de54bad3c015f92c2800921537253bf97b149f9bc0805cf921f9abfdbfccf"
       },
       "idl": {
         "path": "artifacts/leverage_delegate.json",

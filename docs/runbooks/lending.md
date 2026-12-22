@@ -50,7 +50,7 @@ Internal and Jupiter settlement quote only the close-factor partial: if it misse
 smaller fill is tried. Lower `KEEPER_FLASH_MAX_REPAY` to cap fills on thin routes.
 
 **Deployment dependency.** This sizing needs a close-factor program, such as
-the pinned candidate (Dusk `51dc9b26`). The archived `mainnet-2026-11-19`
+the pinned candidate (Dusk `4956e99c`). The archived `mainnet-2026-11-19`
 program (Dusk `aa196e34`) predates the close factor: it rejects a partial that
 overshoots its first recovery instead of clamping it, so against it the
 `u64::MAX` partial is usually refused and most positions stay unfilled. Never
