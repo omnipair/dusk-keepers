@@ -9,12 +9,30 @@ import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { PublicKey } from "@solana/web3.js";
 const execute = promisify(execFile);
+const archivedRelease = "artifacts/releases/mainnet-2026-11-19";
 
 // Synthetic devnet bank for testing the explicit exception. This is not a
 // deployment capture: the active release artifacts remain pinned to mainnet.
 function devnetTestContext() {
   const root = mkdtempSync(join(tmpdir(), "dusk-devnet-gate-"));
-  const deployment = JSON.parse(readFileSync("protocol/mainnet-deployment.v1.json", "utf8"));
+  // The structure of the last real capture, retargeted to the pinned lock:
+  // the pinned candidate is not deployed, so it has no capture of its own.
+  const deployment = JSON.parse(readFileSync(`${archivedRelease}/protocol/mainnet-deployment.v1.json`, "utf8"));
+  const pinned = JSON.parse(readFileSync("protocol.lock.json", "utf8"));
+  Object.assign(deployment, {
+    protocolRevision: pinned.revision,
+    sourceCommit: pinned.source.gitCommit,
+    capturedAt: pinned.generatedAt,
+  });
+  for (const program of deployment.programs) {
+    const lockProgram = pinned.programs.find((p: any) => p.name === program.name);
+    Object.assign(program, {
+      programId: lockProgram.programId,
+      binarySha256: lockProgram.binary.sha256,
+      idlSha256: lockProgram.idl.sha256,
+      binaryBytes: readFileSync(lockProgram.binary.path).length,
+    });
+  }
   deployment.cluster = "devnet";
   deployment.genesisHash = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
   deployment.artifactOrigin = "synthetic-local-rpc-gate-test";

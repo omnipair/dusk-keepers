@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-authorized-release-decision",
+  "recordedOn": "2026-12-23",
+  "protocolRevision": "mainnet-2026-12-23",
+  "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+  "ownerDecision": "Run every automated Surfpool suite against the live pins on a GitHub-hosted Linux runner, then freeze the lock.",
+  "ownerWords": [
+    "yeah we can do surfpool",
+    "but the goal is the production"
+  ],
+  "ownerAcceptance": "The never-automated full-matrix rows stay covered by the Rust/TS unit and fault tests.",
+  "ownerAcceptanceSource": "The owner's written acceptance, relayed by the release coordinator on 2026-12-23.",
+  "scope": "Freeze the mainnet-2026-12-23 lock for live execution of the new deployment. This record does not start workers, activate hosted services or claim a mainnet canary.",
+  "completeLiveReleaseMatrix": false,
+  "surfpool": {
+    "version": "surfpool 1.6.1",
+    "runner": "GitHub-hosted ubuntu-latest",
+    "run": "https://github.com/omnipair/dusk-keepers/actions/runs/51178546893",
+    "mode": "surfpool start --offline --no-tui --no-deploy --no-studio --block-production-mode transaction",
+    "versionNote": "Surfpool 1.7.0 and later refuse writes to the Clock sysvar, which the fixtures' recorded clocks need, and 1.4.0 cannot load SBPF v3 programs; 1.5.0 also passed every suite.",
+    "evidence": [
+      {
+        "script": "scripts/rehearse-surfpool.mjs",
+        "receipt": "docs/evidence/mainnet-20261223-surfpool-simulations.json",
+        "kind": "native-plan-rpc-simulation",
+        "passedCases": 16
+      },
+      {
+        "script": "scripts/rehearse-signed-surfpool.mjs",
+        "receipt": "docs/evidence/mainnet-20261223-signed-liquidations.json",
+        "kind": "signed-offline-native-plan-execution",
+        "passedCases": 16
+      },
+      {
+        "script": "scripts/rehearse-signed-orders.mjs",
+        "receipt": "docs/evidence/mainnet-20261223-signed-orders.json",
+        "kind": "signed-offline-native-order-execution",
+        "passedCases": 4
+      },
+      {
+        "script": "scripts/rehearse-signed-lifecycle.mjs",
+        "receipt": "docs/evidence/mainnet-20261223-signed-lifecycle.json",
+        "kind": "signed-offline-native-lifecycle-execution",
+        "passedCases": 6
+      },
+      {
+        "script": "scripts/rehearse-signed-auctions.mjs",
+        "receipt": "docs/evidence/mainnet-20261223-signed-auctions.json",
+        "kind": "signed-offline-native-continuous-auction-execution",
+        "passedCases": 48
+      }
+    ]
+  },
+  "coveredByUnitAndFaultTests": [
+    {
+      "row": "Competing worker and lease contention, restart during confirmation, signer denial, database outage",
+      "tests": "runtime::flash_journal::tests (PostgreSQL, CI rust job with --ignored)"
+    },
+    {
+      "row": "Fee budgets across concurrency and restart",
+      "tests": "runtime::risk::tests"
+    },
+    {
+      "row": "RPC lag and inconsistent banks",
+      "tests": "liquidation::snapshot_tests"
+    },
+    {
+      "row": "Stale, missing and wrong-owner oracle accounts",
+      "tests": "typescript/tests/oracle-accounts.test.ts"
+    },
+    {
+      "row": "Unmet TP/SL trigger never signs; target already closed",
+      "tests": "typescript/tests/protection-skips-runtime.test.ts"
+    },
+    {
+      "row": "Lifecycle stale epoch, notice and invalid lookup table",
+      "tests": "typescript/tests/lifecycle-runtime.test.ts"
+    },
+    {
+      "row": "Wrong genesis, captured live execution, protocol-revision and program mismatch",
+      "tests": "typescript/tests/mainnet-gate.test.ts and the native deployment tests"
+    },
+    {
+      "row": "Liquidation sizing, close-factor and breaker refusals",
+      "tests": "typescript/tests/liquidation-runtime.test.ts and runtime::execution tests"
+    }
+  ],
+  "notCovered": [
+    "WebSocket and Redis faults: the native runtime polls HTTP RPC and depends on neither",
+    "Mainnet canary: the first live profile runs with KEEPER_MAX_SENDS_PER_PASS=1"
+  ],
+  "programs": [
+    {
+      "name": "dusk",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
+      "binarySha256": "7826403645b1ac33a15696d5e8999368287c486303f6e1102e5867e23461f4f1",
+      "idlSha256": "ba472b5ba83030c79e775f2938f435f40e9c00cea2410dbe0ae89611d186dce7"
+    },
+    {
+      "name": "leverage_delegate",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
+      "binarySha256": "629de54bad3c015f92c2800921537253bf97b149f9bc0805cf921f9abfdbfccf",
+      "idlSha256": "e3acce8ab7ee77738f526489cdbee16b595cd80fe672600bf478d45faab013ca"
+    }
+  ],
+  "sdkSha256": "04ae7f45c0f46b35097b510badfe043d7418d83d2e2d60c882ad2efb87d90e60",
+  "deploymentCapturedAt": "2026-12-22T20:58:40.250Z",
+  "retainedChecks": [
+    "frozen protocol lock and complete artifact/fingerprint validation",
+    "mainnet genesis",
+    "deployed binaries, IDLs and upgrade authorities",
+    "fresh account reads and transaction simulation",
+    "SOL fee budgets and reserve",
+    "PostgreSQL lease and transaction journal",
+    "unresolved transaction reconciliation"
+  ]
+}

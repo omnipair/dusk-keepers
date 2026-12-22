@@ -62,7 +62,17 @@ pub fn classify_simulation_failure(detail: &str) -> (ReasonCode, Option<Expected
             Some(ExpectedRace::ObligationNoLongerLiquidatable),
         );
     }
-    if detail.contains("LiquidationRepayTooLarge") {
+    // Close-factor refusals: a partial that cannot improve health, or a full
+    // close refused while the half partial still helps. Neither is a keeper
+    // fault.
+    if detail.contains("LiquidationRepayTooLarge")
+        || detail.contains("LiquidationDoesNotImproveHealth")
+    {
+        return (ReasonCode::BoundsNotMet, None);
+    }
+    // The outflow breaker: a payout over the trailing-day cap, or a pause.
+    // Retry when room returns; neither is a keeper fault.
+    if detail.contains("OutflowLimitExceeded") || detail.contains("WithdrawalsPaused") {
         return (ReasonCode::BoundsNotMet, None);
     }
     if detail.contains("InvalidAssetMint") || detail.contains("InvalidMint") {
@@ -78,4 +88,30 @@ pub fn classify_simulation_failure(detail: &str) -> (ReasonCode, Option<Expected
         return (ReasonCode::InsufficientSignerBalance, None);
     }
     (ReasonCode::SimulationRejected, None)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn close_factor_and_breaker_refusals_are_quiet_bounds() {
+        for name in [
+            "LiquidationRepayTooLarge",
+            "LiquidationDoesNotImproveHealth",
+            "OutflowLimitExceeded",
+            "WithdrawalsPaused",
+        ] {
+            assert_eq!(
+                classify_simulation_failure(&format!(
+                    "Program log: AnchorError occurred. Error Code: {name}."
+                )),
+                (ReasonCode::BoundsNotMet, None)
+            );
+        }
+        assert_eq!(
+            classify_simulation_failure("Error Code: BrokenInvariant."),
+            (ReasonCode::UnsupportedProtocol, None)
+        );
+    }
 }

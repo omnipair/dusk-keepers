@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import bs58 from "bs58";
@@ -30,6 +30,56 @@ const delegate = JSON.parse(
 const program = new PublicKey(dusk.address);
 const delegatedProgram = new PublicKey(delegate.address);
 const bn = (value: number | bigint) => new anchor.BN(value.toString());
+const U128_MAX = (1n << 128n) - 1n;
+// Set KEEPER_CAPTURE_ORDER_FIXTURES to a directory to rewrite the signed-order
+// fixtures from the protection setup: after entry, before the protection close.
+function captureOrderFixture(
+  svm: any,
+  c: any,
+  order: PublicKey,
+  closeBps: number,
+  kind: number,
+  named: Record<string, string>,
+) {
+  const directory = process.env.KEEPER_CAPTURE_ORDER_FIXTURES;
+  if (!directory) return;
+  const keys = [
+    ...new Set([
+      ...Object.keys(c.f.bank),
+      order.toBase58(),
+      ...Object.values(named).map((k) => new PublicKey(k).toBase58()),
+    ]),
+  ];
+  const bankAccounts: Record<string, any> = {};
+  for (const k of keys) {
+    const a = svm.getAccount(new PublicKey(k));
+    if (a && a.lamports > 0n)
+      bankAccounts[k] = {
+        owner: a.owner.toBase58(),
+        data: Array.from(a.data),
+        executable: a.executable,
+        lamports: a.lamports.toString(),
+      };
+    else if (c.f.bank[k]?.data) bankAccounts[k] = c.f.bank[k];
+  }
+  const lock = JSON.parse(readFileSync("protocol.lock.json", "utf8"));
+  writeFileSync(
+    `${directory}/${kind === 1 ? "tp" : "sl"}-${closeBps}.json`,
+    JSON.stringify({
+      sourceCommit: lock.source.gitCommit,
+      kind: "LeverageOrder",
+      buyer: c.f.buyer,
+      executor: c.executor.toBase58(),
+      order: order.toBase58(),
+      position: c.position.toBase58(),
+      closeBps,
+      bank: bankAccounts,
+      snapshot: snapshot(svm, keys),
+      fixtureOrigin:
+        "Native order-svm TP/SL setup: captured after entry, before delegated protection execution. Public test bank; no private keys.",
+    }) + "\n",
+  );
+}
 const key = (name: string) =>
   new PublicKey(createHash("sha256").update(name).digest());
 const pda = (p: PublicKey, ...seeds: (string | Buffer | PublicKey)[]) =>
@@ -246,7 +296,8 @@ function entrySetup(
     min_margin_amount: bn(margin),
     executor_bounty: bn(options.bounty ?? 10),
     multiplier_bps: bn(options.multiplier ?? 20000),
-    limit_price_nad: bn(options.limit ?? 0xffffffffffffffffn),
+    limit_price_e18: bn(options.limit ?? U128_MAX),
+    min_owner_refund_out: bn(0),
     min_collateral_out: bn(1),
     expiry_unix_timestamp: bn(options.expiry ?? 1000000000000),
     referrer: null,
@@ -362,6 +413,7 @@ for (const kind of [1, 2])
           approved_actions: 1,
           open_curve_revision: pos.open_curve_revision,
           bump: delegationBump,
+          grant_generation: pos.grant_generation,
         }),
       );
       put(
@@ -375,7 +427,8 @@ for (const kind of [1, 2])
           open_curve_revision: pos.open_curve_revision,
           order_id: bn(100),
           kind,
-          trigger_price_nad: bn(kind === 1 ? 1 : 0xffffffffffffffffn),
+          trigger_price_e18: bn(kind === 1 ? 1 : U128_MAX),
+          grant_generation: pos.grant_generation,
           min_owner_payout: bn(1),
           close_bps: closeBps,
           bump,
@@ -390,6 +443,7 @@ for (const kind of [1, 2])
         "LeverageOrder",
         c.executor,
       );
+      captureOrderFixture(c.svm, c, order, closeBps, kind, value.named);
       const rewardKey = new PublicKey(value.reward_account);
       const before = Buffer.from(
         c.svm.getAccount(rewardKey)!.data,
@@ -635,7 +689,7 @@ for (const {
       put(svm, order, delegatedProgram, data(delegate, "LeverageOrder", {
         owner: pos.owner, market: pos.market, position: positionKey,
         open_curve_revision: pos.open_curve_revision, order_id: bn(102),
-        kind: 1, trigger_price_nad: bn(1), min_owner_payout: bn(1), close_bps: 10000, bump,
+        kind: 1, trigger_price_e18: bn(1), grant_generation: pos.grant_generation, min_owner_payout: bn(1), close_bps: 10000, bump,
       }));
       keys.push(order.toBase58());
       obsoleteOrder = order.toBase58();

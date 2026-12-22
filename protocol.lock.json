@@ -1,57 +1,57 @@
 {
   "$schema": "./protocol/schemas/protocol-lock.schema.json",
   "schemaVersion": 1,
-  "revision": "mainnet-2026-11-19",
+  "revision": "mainnet-2026-12-23",
   "status": "frozen",
-  "generatedAt": "2026-11-19T09:07:24.382Z",
+  "generatedAt": "2026-12-22T20:58:40.250Z",
   "source": {
     "repository": "https://github.com/omnipair/dusk",
     "branch": "(detached)",
-    "gitCommit": "aa196e3423fd5f46b00630a4f161d91f95ef7b3d",
-    "worktreeFingerprintSha256": "792fd8d1d87d590f0a3409c7042ead7ee0a225f678c3f2ee2d8dfe61949ab66d"
+    "gitCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+    "worktreeFingerprintSha256": "96167ee7919d17e086feb49549d59044884f33b6f4e37d185c26eaf6c5bca540"
   },
   "toolchain": {
     "anchor": "anchor-cli 0.31.1",
-    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
-    "solana": "solana-cli 4.1.0 (src:d3f1f55c; feat:c763ae0a, client:Agave)",
-    "surfpool": "surfpool 1.2.0",
-    "node": "v24.9.0"
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "solana": "solana-cli 4.1.0",
+    "surfpool": "surfpool 1.6.1",
+    "node": "v24.10.0"
   },
   "programs": [
     {
       "name": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "binary": {
         "path": "artifacts/dusk.so",
-        "sha256": "bf2153cbee2c5ada9dd943d57c6fe9d23b5c696f94b4a3cb1a984c7117b48733"
+        "sha256": "7826403645b1ac33a15696d5e8999368287c486303f6e1102e5867e23461f4f1"
       },
       "idl": {
         "path": "artifacts/dusk.json",
-        "sha256": "0f39c142c1112a22bd210a2d064035e10572eab9eb6d81a92356f0387b07e8e6"
+        "sha256": "ba472b5ba83030c79e775f2938f435f40e9c00cea2410dbe0ae89611d186dce7"
       }
     },
     {
       "name": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "binary": {
         "path": "artifacts/leverage_delegate.so",
-        "sha256": "571e040b3feb9580a89278a2025da21bfa62e62f7fc3a441dd7a6fb499141f68"
+        "sha256": "629de54bad3c015f92c2800921537253bf97b149f9bc0805cf921f9abfdbfccf"
       },
       "idl": {
         "path": "artifacts/leverage_delegate.json",
-        "sha256": "3e415c364ad78172e113f1f04b5ac8fef8713bf00083fbfb01a9b0ce3de654d0"
+        "sha256": "e3acce8ab7ee77738f526489cdbee16b595cd80fe672600bf478d45faab013ca"
       }
     }
   ],
   "sdk": {
     "path": "artifacts/dusk-sdk.tgz",
-    "sha256": "70eca34c89a1e80f64c3907e5f92c3196c3dfba01a38d8e75465a7c529b63ef6"
+    "sha256": "04ae7f45c0f46b35097b510badfe043d7418d83d2e2d60c882ad2efb87d90e60"
   },
   "compatibility": {
-    "accountLayoutFingerprintSha256": "1d3022ce339b0a28e1caaa32c496b562718692a942b2230c0ac30f50ca3ae2d4",
-    "instructionFingerprintSha256": "b70dd7658258aef5ada2eecb1887b4c568fa4398a904d7ff6f1453ad25891c39",
-    "eventFingerprintSha256": "78cf6764f92dc505bf7cb59a3e275922a593b9e9e7e159b6fce973592fc0e499",
-    "errorFingerprintSha256": "09cb671c030c333284d9330d86c4c1006c7c164ac8fc1794970cd0e3ba7fffbf",
-    "pdaFingerprintSha256": "8af8bd7dce5dce29038b857e94d4d408c5911f05b9f067c17c3e576418bb1451"
+    "accountLayoutFingerprintSha256": "d11a867257c2d1d46d966f66abb538022659a219049a8eba8e9df9060e09c251",
+    "instructionFingerprintSha256": "4d297e1d0ed16927d6fe20a551aedb03774a5203f949868fb49373a2684954a1",
+    "eventFingerprintSha256": "bbdb011d6c9e8fcb35de4510cf0ea9d4abc2d29b257cc3f7062885e920e9ab8b",
+    "errorFingerprintSha256": "c7cdacff61d7eb9cf0c80e38bd896127fe79593a1794f493ff2faa970944136d",
+    "pdaFingerprintSha256": "f2d11fa209a5b8476cebe67d6d7a7712b46609dc1505f6bd995e45744f5b1041"
   }
 }

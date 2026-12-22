@@ -11,10 +11,10 @@
     "buildSha": null
   },
   "protocol": {
-    "revision": "mainnet-2026-11-19",
+    "revision": "mainnet-2026-12-23",
     "lockStatus": "frozen",
-    "lockSha256": "930d5035c20cfb4c0f81aee9d107a890860f3730c46d0c6ded3549e867c61d92",
-    "sourceWorktreeFingerprintSha256": "792fd8d1d87d590f0a3409c7042ead7ee0a225f678c3f2ee2d8dfe61949ab66d"
+    "lockSha256": "7d4936204f4852483bc25b383ae8bb146caea2bf3211954aba0d1741ffa9b9b1",
+    "sourceWorktreeFingerprintSha256": "96167ee7919d17e086feb49549d59044884f33b6f4e37d185c26eaf6c5bca540"
   },
   "dependencies": {
     "rpc": "unknown",

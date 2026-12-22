@@ -18,6 +18,10 @@ outage, signer denial, and protocol-revision mismatch. Every case must compare
 Rust and TypeScript candidates and instruction intents before asserting final
 on-chain state.
 
+Use Surfpool 1.6.1. Releases from 1.7.0 refuse writes to the Clock sysvar, which
+the fixtures' recorded clocks need, and 1.4.0 cannot load SBPF v3 programs.
+The `mainnet-2026-12-23` receipts are in `docs/evidence/mainnet-20261223-*.json`.
+
 ## Signed captured-case rehearsal
 
 A captured lock permits this partial offline rehearsal. It does not freeze the

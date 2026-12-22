@@ -30,8 +30,8 @@ for (const kind of ["tp", "sl"])
       a = svm.getAccount(order)!,
       raw = Buffer.from(a.data),
       value = layout.decode(raw.subarray(8));
-    value.trigger_price_nad = new anchor.BN(
-      kind === "tp" ? "18446744073709551615" : "1",
+    value.trigger_price_e18 = new anchor.BN(
+      kind === "tp" ? ((1n << 128n) - 1n).toString() : "1",
     );
     layout.encode(value, raw.subarray(8));
     svm.setAccount(order, { ...a, data: raw });

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "protocolRevision": "mainnet-2026-12-23",
+  "validator": "surfpool",
+  "kind": "native-plan-rpc-simulation",
+  "cases": [
+    {
+      "fixture": "fixtures/litesvm/01-flash-BorrowPosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 10002,
+      "computeUnits": 324824,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/02-emergency-BorrowPosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "emergency",
+      "slot": 20003,
+      "computeUnits": 191401,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/03-emergency-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "emergency",
+      "slot": 21004,
+      "computeUnits": 264327,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/04-flash-BorrowPosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 33005,
+      "computeUnits": 353406,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/05-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 33105,
+      "computeUnits": 284782,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/06-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 33205,
+      "computeUnits": 293437,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/07-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 35008,
+      "computeUnits": 344050,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/08-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 35108,
+      "computeUnits": 465357,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/09-emergency-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "emergency",
+      "slot": 35208,
+      "computeUnits": 513911,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/10-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 37010,
+      "computeUnits": 344452,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/11-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 37110,
+      "computeUnits": 318679,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/12-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 37210,
+      "computeUnits": 304773,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/litesvm/13-flash-LeveragePosition.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "flash",
+      "slot": 37310,
+      "computeUnits": 304773,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/hlp-litesvm/01-hlp_flash.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "hlp_flash",
+      "slot": 37410,
+      "computeUnits": 433236,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/hlp-litesvm/02-hlp_flash.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "hlp_flash",
+      "slot": 37510,
+      "computeUnits": 388539,
+      "status": "passed"
+    },
+    {
+      "fixture": "fixtures/hlp-litesvm/03-hlp_close.json",
+      "sourceCommit": "4956e99c7f40d6d69bf63f7387b2d9098f95b962",
+      "action": "hlp_close",
+      "slot": 37610,
+      "computeUnits": 159872,
+      "status": "passed"
+    }
+  ]
+}

@@ -673,9 +673,7 @@ fn render_event(out: &mut String, ledger: &Ledger, event: Event) {
             for (name, value) in [
                 ("Swap output", q.swap_output),
                 ("Debt repaid from swap proceeds", q.repayment),
-                ("Liquidation fee total", q.fee.total),
-                ("Protocol fee allocation", q.fee.protocol),
-                ("Junior fee allocation", q.fee.junior),
+                ("Liquidation fee (protocol)", q.fee),
                 ("Owner received", q.owner_credit),
                 ("Principal written off", q.loss.principal_written_off),
                 ("Interest canceled", q.loss.interest_canceled),
@@ -727,9 +725,7 @@ fn render_event(out: &mut String, ledger: &Ledger, event: Event) {
             for (name, value) in [
                 ("Debt repaid", e.debt_repaid),
                 ("Owner surplus", e.owner_surplus),
-                ("Liquidation fee total", e.fee.total),
-                ("Protocol fee allocation", e.fee.protocol),
-                ("Junior fee allocation", e.fee.junior),
+                ("Liquidation fee (protocol)", e.fee),
                 ("Principal written off", e.loss.principal_written_off),
                 ("Interest canceled", e.loss.interest_canceled),
                 ("Remaining debt", e.remaining_debt),

@@ -308,18 +308,13 @@ impl HlpJob<'_> {
         if post_bytes(&value, 3)?.is_some() {
             return Err("hLP flash session did not close".into());
         }
-        let payment_before = snapshot
-            .accounts
-            .get(&address(post[4]))
-            .and_then(Option::as_ref)
-            .and_then(|account| crate::liquidation::plan::token_amount(&account.data))
-            .unwrap_or(0);
+        // Settle refunds the whole payment vault to the buyer and closes it.
         let payment_after = post_bytes(&value, 4)?
             .as_deref()
             .and_then(crate::liquidation::plan::token_amount)
             .unwrap_or(0);
-        if payment_after != payment_before {
-            return Err("hLP payment vault did not return to its prior balance".into());
+        if payment_after != 0 {
+            return Err("hLP payment vault did not finish empty".into());
         }
         let debt_before = crate::liquidation::plan::token_amount(&snapshot.account(post[1])?.data)
             .ok_or("hLP buyer debt balance")?;
@@ -501,6 +496,8 @@ fn expected_hlp_rejection(value: &serde_json::Value) -> bool {
         "HlpSettlementUnavailable",
         "HlpNotLiquidatable",
         "SlippageExceeded",
+        // The outflow breaker stops hLP rescues while withdrawals are paused.
+        "WithdrawalsPaused",
     ]
     .iter()
     .any(|name| {

@@ -1,26 +1,35 @@
 # Dusk Keepers
 
-Keeper runtimes for Dusk, pinned to the observed Solana mainnet deployment and
-verified with shared conformance fixtures in Rust and TypeScript.
+Keeper runtimes for Dusk, verified with shared conformance fixtures in Rust and
+TypeScript.
 
-The `mainnet-2026-11-19` capture matches the finalized production deployment
-from `aa196e3423fd5f46b00630a4f161d91f95ef7b3d` and registry-published SDK
-`3.0.1`. Both source verifications passed. Exact on-chain padded executables,
-IDLs, authorities and upgrade slots are recorded in the deployment receipt.
-The lock is frozen for local live preparation under the revision-specific
-[release-test waiver](docs/evidence/mainnet-release-waiver.json). The full new
-release matrix and mainnet canary remain incomplete. Hosted rollout is separate.
+The pinned lock is the `mainnet-2026-12-23` capture of the live deployment:
+Dusk `main` `4956e99c7f40d6d69bf63f7387b2d9098f95b962` (the audited release with the
+outflow breaker, built as SBPF v3), deployed under new program IDs: Dusk
+`Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr` (slot 484738105) and leverage
+delegate `DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim` (slot 484738645), with the
+npm-published SDK `4.0.0`. `protocol/mainnet-deployment.v1.json` records the
+finalized executables (with allocation padding), IDL accounts and authorities.
+The lock is `frozen` under the owner's [release decision](docs/evidence/mainnet-20261223-release-decision.json):
+every automated Surfpool suite passed against these pins on Surfpool 1.6.1.
+
+The previous production release, `mainnet-2026-11-19` (Dusk
+`aa196e3423fd5f46b00630a4f161d91f95ef7b3d`, SDK `3.0.1`, program IDs `DuskWhsw…`
+and `DeLegABh…`, which stay live but can no longer be upgraded), stays frozen in
+`artifacts/releases/mainnet-2026-11-19` with its deployment receipt and
+[release-test waiver](docs/evidence/mainnet-release-waiver.json).
 
 Rust implements lending, leveraged liquidation and orders, hLP recovery, revenue,
 lifecycle and sentinel workers. TypeScript provides independent protocol codecs
 and reference checks. Both preserve oracle suffixes and direct account checks.
 
-The `mainnet-2026-11-19` decision records the owner's existing instruction to skip
-release tests and their request to prepare the new market for local live execution.
-Production signing still requires deployed-artifact verification, simulations
+The full release matrix rows that have no automated suite stay covered by the
+Rust/TypeScript unit and fault tests, as the owner accepted; no mainnet canary is
+claimed. Production signing still requires deployed-artifact verification, simulations
 and durable journal/fee checks.
 See [mainnet release preparation](docs/mainnet-release.md). Historical production
-artifacts and receipts are preserved under `artifacts/releases/mainnet-2026-11-14`.
+artifacts and receipts are preserved under `artifacts/releases/mainnet-2026-11-14`
+and `artifacts/releases/mainnet-2026-11-19`.
 
 ## What is here
 
@@ -50,7 +59,7 @@ rust/apps/keeper/src/
     revenue/      Protocol revenue auctions
     lifecycle/    Announced operator bundle execution
     sentinel/     Read-only discovery and transfer-fee monitoring
-  liquidation/    Shared lending/leverage engine, plans, search and simulation
+  liquidation/    Shared lending/leverage engine, plans, sizing and simulation
   runtime/        RPC, accounts, signing, transaction encoding and journal
   config.rs       Service profile and mode validation
   health.rs       Observation state and health/readiness endpoints
@@ -99,10 +108,11 @@ node scripts/generate-account-layout.mjs --write
 
 ## Safety state
 
-`protocol.lock.json` is `frozen` for `mainnet-2026-11-19` under the scoped
-[release-test waiver](docs/evidence/mainnet-release-waiver.json). This enables
-live startup after deployment, execution settings and journal checks pass;
-it does not claim the complete release matrix or a production canary passed.
+`protocol.lock.json` is `frozen` for `mainnet-2026-12-23` under its
+[release decision](docs/evidence/mainnet-20261223-release-decision.json). The previous release,
+`mainnet-2026-11-19`, is archived with its scoped
+[release-test waiver](docs/evidence/mainnet-release-waiver.json), which does not
+extend to this revision.
 Later revisions follow the [protocol upgrade process](docs/runbooks/protocol-upgrade.md).
 
 For local mainnet execution with private key files, use the
@@ -159,7 +169,7 @@ already-fetched journal evidence and adds no RPC requests or signing decisions.
 Colors are automatic in a terminal. Set `KEEPER_LOG_COLOR=always` when forwarding
 output through a terminal launcher, or `KEEPER_LOG_COLOR=never` for plain text;
 `NO_COLOR` always disables colors. `KEEPER_LOG_POSITIONS=1` also colors position
-health and prints progress while liquidation routes are being searched.
+health and prints progress while liquidations are quoted.
 Detailed logs also identify every preview amount, program rejection, inventory
 funding shortfall, and simulated wallet debit/collateral credit. For purchases
 that pay directly from the keeper's inventory without a swap or profit filter,

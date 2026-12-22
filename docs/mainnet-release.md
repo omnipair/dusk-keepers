@@ -1,56 +1,37 @@
 # Mainnet keeper preparation
 
-The `mainnet-2026-11-19` candidate ports both independent adapters to the exact
-production ABI from `aa196e3423fd5f46b00630a4f161d91f95ef7b3d`. LP interest is
-credited through the accrued index; removed interest-vault and IOU accounts are
-not included in liquidation, hLP, delegated-order or auction plans. Active hLP
-funding uses the three-account srLP mint/vault prefix. Oracle accounts follow it.
+`mainnet-2026-12-23` pins Dusk `main` `4956e99c7f40d6d69bf63f7387b2d9098f95b962`
+(SBPF v3) at the new program IDs `Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr`
+and `DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim`, with the npm-published SDK
+`4.0.0`. Liquidation follows the close factor; emergency liquidation is a whole
+write-off of EMA-insolvent positions only.
 
 ## Current evidence
 
-The actual finalized release is frozen under the separate
-[2026-11-19 release-test waiver](evidence/mainnet-release-waiver.json), following
-the owner's existing instruction to skip release tests and their request to
-prepare local live execution on the new market. The full release matrix and
-mainnet canary remain incomplete. The SDK is the exact
-registry-published `3.0.1` archive (SHA-256
-`70eca34c89a1e80f64c3907e5f92c3196c3dfba01a38d8e75465a7c529b63ef6`).
-Dusk finalized at slot 471276209 and delegate at 471275760; the complete
-revision begins at 471276210. Both on-chain programs, IDLs and deployer
-upgrade/IDL authorities match the tested production bundle, and both independent
-source-verification jobs match the exact commit. The local release decision
-does not start any workers or activate hosted services.
+The lock is frozen under the owner's
+[release decision](evidence/mainnet-20261223-release-decision.json). Every
+automated Surfpool suite ran against the pinned executables on a GitHub-hosted
+Linux runner with Surfpool 1.6.1, and all 90 cases passed:
 
-The former release, its receipt and scoped waiver are archived under
-`artifacts/releases/mainnet-2026-11-14`. That waiver applies only to its original
-revision. The current decision records the new revision and hashes separately.
+| Suite | Receipt | Cases |
+| --- | --- | ---: |
+| Native plan RPC simulation | [surfpool-simulations](evidence/mainnet-20261223-surfpool-simulations.json) | 16 |
+| Signed liquidation and hLP recovery | [signed-liquidations](evidence/mainnet-20261223-signed-liquidations.json) | 16 |
+| Signed TP/SL orders | [signed-orders](evidence/mainnet-20261223-signed-orders.json) | 4 |
+| Signed lifecycle | [signed-lifecycle](evidence/mainnet-20261223-signed-lifecycle.json) | 6 |
+| Signed continuous auctions | [signed-auctions](evidence/mainnet-20261223-signed-auctions.json) | 48 |
 
-The new market is `GWrmPqBcmBgX3fcE3GPA6xgCUP3Cbd4DRvXHyfwu1795` (layout 19,
-4,478 bytes). The former `7xf68VEvMtLJ2Up5zVZdA161uH1yNkTFYgDFhNUSwkM7` is
-retired on-chain. Normal discovery includes the new market without a market filter.
+The owner accepted that the full-matrix rows with no automated suite stay
+covered by the Rust/TypeScript unit and fault tests; the decision lists each
+row and its tests. Receipts keep `completeLiveReleaseMatrix: false`, and no
+mainnet canary is claimed: start the first live profile with
+`KEEPER_MAX_SENDS_PER_PASS=1`.
 
-## Readiness snapshot (2026-11-20)
-
-The [shadow-readiness receipt](evidence/layout19-shadow-readiness-20261120.json)
-records checks against the tested layout-19 source: 259 TypeScript tests,
-92 native tests, and the two separately executed PostgreSQL recovery/fee-budget
-regressions passed. The [signed local receipt](evidence/layout19-signed-rehearsal-20261120.json)
-records 16 committed liquidation/hLP cases and forged-signature rejection on an
-isolated Surfpool instance. Its signatures are local test receipts, not mainnet
-transactions, and `completeLiveReleaseMatrix` remains `false`.
-
-All six hosted services were healthy in shadow mode. The five enabled KMS public
-keys match their configured Solana addresses; no KMS signing canary was performed.
-The funding receipt records zero SOL and zero OMFG/USDv at slots 471432619–621.
-Live fee policies and the profile-specific hLP/auction limits were not configured.
-These observations do not authorize activation. Complete the remaining signed
-matrix, review the frozen-lock transition, configure and fund each signer, then
-run a controlled mainnet canary before treating the workers as live protection.
-
-The later [release evidence index](evidence/layout19-release-matrix-20261120.md)
-records additional signed executions, database/RPC recovery tests, KMS readiness
-and fee funding. It preserves the distinction between completed checks and the
-remaining live activation gates; the initial snapshot above is historical.
+The read-only capture
+([`protocol/mainnet-deployment.v1.json`](../protocol/mainnet-deployment.v1.json))
+matches both deployed programs, IDLs and upgrade authorities. The previous
+release, `mainnet-2026-11-19`, with its waiver and receipts, is archived under
+`artifacts/releases/mainnet-2026-11-19`.
 
 ## Capture the actual release
 
@@ -59,7 +40,7 @@ SDK publication, download the exact npm tarball and run:
 
 ```sh
 node scripts/capture-mainnet.mjs CLEAN_CORE_CHECKOUT NORMAL_RELEASE_BUNDLE \
-  PUBLISHED_SDK_TGZ mainnet-2026-11-19
+  PUBLISHED_SDK_TGZ mainnet-2026-12-23
 node scripts/capture-liquidation-fixtures.mjs CLEAN_CORE_CHECKOUT
 node scripts/capture-hlp-fixtures.mjs CLEAN_CORE_CHECKOUT
 cargo build --locked -p dusk-keeper
@@ -76,10 +57,9 @@ invents a receipt, signs, freezes the lock or inherits a waiver. Rebuild fixture
 receipts against those captured bytes. The common replay boundary follows both
 actual upgrades; the retired market's canonical payout history is separate.
 
-The complete new [Surfpool release matrix](runbooks/surfpool-e2e.md) remains
-waived for this local release decision. Captured liquidation/hLP rehearsals alone
-do not cover TP/SL, auctions, lifecycle and all fault scenarios. Do not record
-those scenarios or a mainnet canary as passed. Hosted activation is separate;
+Then run every automated suite in the [Surfpool runbook](runbooks/surfpool-e2e.md)
+and record a release decision before freezing. Do not record rows without an
+automated suite, or a mainnet canary, as passed. Hosted activation is separate;
 routine code, artifact and live dependency checks remain required.
 
 ## AWS service parity
@@ -142,9 +122,9 @@ evidence have been reviewed. Do not infer profitable arbitrage from the profile 
 
 ## Operator checks
 
-1. Review the current revision's [release decision](evidence/mainnet-release-waiver.json)
-   and run `REQUIRE_FROZEN_PROTOCOL=1 node scripts/validate-repo.mjs`. The complete
-   matrix is waived, not passed. Later revisions require a new release decision.
+1. Review the current revision's [release decision](evidence/mainnet-20261223-release-decision.json)
+   and run `REQUIRE_FROZEN_PROTOCOL=1 node scripts/validate-repo.mjs`. Later
+   revisions require a new release decision.
 2. Stop signing workers, then apply every PostgreSQL migration in filename order.
    Migration `0005` makes pending-position conflicts independent of revision.
    Reconcile duplicate pending generations before proceeding; do not run old and

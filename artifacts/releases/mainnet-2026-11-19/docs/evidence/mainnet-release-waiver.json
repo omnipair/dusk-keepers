@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-authorized-release-test-waiver",
+  "recordedOn": "2026-11-19",
+  "protocolRevision": "mainnet-2026-11-19",
+  "sourceCommit": "aa196e3423fd5f46b00630a4f161d91f95ef7b3d",
+  "keeperBaseCommit": "0dfc47e2cee6e4726ca7ce084f3e996dcca12067",
+  "ownerInstruction": "okay pull latest main, rebuild the keeper and make it ready to run live on the new mainnet market",
+  "priorOwnerInstruction": "skip the release tests, make it mainnet ready",
+  "authorizationBasis": "Apply the owner's earlier release-test instruction to the requested local live preparation. Record a separate decision for these exact verified artifact pins; preserve the former revision's archived waiver.",
+  "scope": "Prepare local live execution for mainnet-2026-11-19. Waive the remaining full release matrix and mainnet canary. This is a release decision, not evidence that skipped tests passed, and does not start workers or activate hosted services.",
+  "completeLiveReleaseMatrix": false,
+  "skippedReleaseEvidence": [
+    "complete signed order and entry-order release scenarios",
+    "complete signed auction release scenarios",
+    "complete signed lifecycle release scenarios",
+    "complete failure-scenario release matrix",
+    "production canary"
+  ],
+  "programs": [
+    {
+      "name": "dusk",
+      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "binarySha256": "bf2153cbee2c5ada9dd943d57c6fe9d23b5c696f94b4a3cb1a984c7117b48733",
+      "idlSha256": "0f39c142c1112a22bd210a2d064035e10572eab9eb6d81a92356f0387b07e8e6"
+    },
+    {
+      "name": "leverage_delegate",
+      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "binarySha256": "571e040b3feb9580a89278a2025da21bfa62e62f7fc3a441dd7a6fb499141f68",
+      "idlSha256": "3e415c364ad78172e113f1f04b5ac8fef8713bf00083fbfb01a9b0ce3de654d0"
+    }
+  ],
+  "sdkSha256": "70eca34c89a1e80f64c3907e5f92c3196c3dfba01a38d8e75465a7c529b63ef6",
+  "observedMarket": "GWrmPqBcmBgX3fcE3GPA6xgCUP3Cbd4DRvXHyfwu1795",
+  "deploymentVerifiedAt": "2026-11-19T15:11:18.811237+00:00",
+  "retainedChecks": [
+    "frozen protocol lock and complete artifact/fingerprint validation",
+    "mainnet genesis",
+    "deployed binaries, IDLs and upgrade authorities",
+    "fresh account reads and transaction simulation",
+    "SOL fee budgets and reserve",
+    "PostgreSQL lease and transaction journal",
+    "unresolved transaction reconciliation"
+  ]
+}

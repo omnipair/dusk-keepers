@@ -1,13 +1,13 @@
 {
   "$schema": "./schemas/account-layout.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "mainnet-2026-11-19",
-  "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
-  "idlSha256": "0f39c142c1112a22bd210a2d064035e10572eab9eb6d81a92356f0387b07e8e6",
+  "protocolRevision": "mainnet-2026-12-23",
+  "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
+  "idlSha256": "ba472b5ba83030c79e775f2938f435f40e9c00cea2410dbe0ae89611d186dce7",
   "accounts": [
     {
       "name": "BorrowPosition",
-      "sizeWithDiscriminator": 314,
+      "sizeWithDiscriminator": 458,
       "fields": [
         {
           "path": "owner",
@@ -36,39 +36,39 @@
         },
         {
           "path": "base_referral_partner",
-          "offset": 140,
+          "offset": 188,
           "size": 32
         },
         {
           "path": "quote_referral_partner",
-          "offset": 172,
+          "offset": 220,
           "size": 32
         },
         {
           "path": "fixed_base_shares",
-          "offset": 208,
+          "offset": 256,
           "size": 16
         },
         {
           "path": "fixed_quote_shares",
-          "offset": 224,
+          "offset": 272,
           "size": 16
         },
         {
           "path": "active_liquidation_session",
-          "offset": 256,
+          "offset": 416,
           "size": 32
         }
       ]
     },
     {
       "name": "Market",
-      "expectedVersion": 19,
-      "sizeWithDiscriminator": 4478,
+      "expectedVersion": 25,
+      "sizeWithDiscriminator": 5248,
       "fields": [
         {
           "path": "version",
-          "offset": 413,
+          "offset": 429,
           "size": 1
         },
         {
@@ -93,334 +93,334 @@
         },
         {
           "path": "srlp_mint",
-          "offset": 414,
+          "offset": 430,
           "size": 32
         },
         {
           "path": "base_side.hlp_mint",
-          "offset": 479,
+          "offset": 495,
           "size": 32
         },
         {
           "path": "quote_side.hlp_mint",
-          "offset": 1415,
+          "offset": 1507,
           "size": 32
         },
         {
           "path": "base_side.asset_mint",
-          "offset": 446,
+          "offset": 462,
           "size": 32
         },
         {
           "path": "base_side.asset_decimals",
-          "offset": 478,
+          "offset": 494,
           "size": 1
         },
         {
           "path": "base_side.reserve_vault",
-          "offset": 511,
+          "offset": 527,
           "size": 32
         },
         {
           "path": "base_side.collateral_vault",
-          "offset": 543,
+          "offset": 559,
           "size": 32
         },
         {
           "path": "quote_side.asset_mint",
-          "offset": 1382,
+          "offset": 1474,
           "size": 32
         },
         {
           "path": "quote_side.asset_decimals",
-          "offset": 1414,
+          "offset": 1506,
           "size": 1
         },
         {
           "path": "quote_side.reserve_vault",
-          "offset": 1447,
+          "offset": 1539,
           "size": 32
         },
         {
           "path": "quote_side.collateral_vault",
-          "offset": 1479,
+          "offset": 1571,
           "size": 32
         },
         {
           "path": "base_side.fees.swap_protocol_fee_liability",
-          "offset": 966,
+          "offset": 1030,
           "size": 8
         },
         {
           "path": "base_side.fees.swap_buyback_fee_liability",
-          "offset": 974,
+          "offset": 1038,
           "size": 8
         },
         {
           "path": "base_side.fees.interest_protocol_fee_liability",
-          "offset": 982,
+          "offset": 1046,
           "size": 8
         },
         {
           "path": "base_side.fees.interest_buyback_fee_liability",
-          "offset": 990,
+          "offset": 1074,
           "size": 8
         },
         {
           "path": "base_side.fees.fee_swap_auction.virtual_sold_reserve",
-          "offset": 1038,
+          "offset": 1122,
           "size": 16
         },
         {
           "path": "base_side.fees.fee_swap_auction.virtual_payment_reserve",
-          "offset": 1054,
+          "offset": 1138,
           "size": 16
         },
         {
           "path": "base_side.fees.fee_interest_auction.virtual_sold_reserve",
-          "offset": 1126,
+          "offset": 1212,
           "size": 16
         },
         {
           "path": "base_side.fees.fee_interest_auction.virtual_payment_reserve",
-          "offset": 1142,
+          "offset": 1228,
           "size": 16
         },
         {
           "path": "base_side.fees.buyback_swap_auction.virtual_sold_reserve",
-          "offset": 1214,
-          "size": 16
-        },
-        {
-          "path": "base_side.fees.buyback_swap_auction.virtual_payment_reserve",
-          "offset": 1230,
-          "size": 16
-        },
-        {
-          "path": "base_side.fees.buyback_interest_auction.virtual_sold_reserve",
           "offset": 1302,
           "size": 16
         },
         {
-          "path": "base_side.fees.buyback_interest_auction.virtual_payment_reserve",
+          "path": "base_side.fees.buyback_swap_auction.virtual_payment_reserve",
           "offset": 1318,
           "size": 16
         },
         {
+          "path": "base_side.fees.buyback_interest_auction.virtual_sold_reserve",
+          "offset": 1392,
+          "size": 16
+        },
+        {
+          "path": "base_side.fees.buyback_interest_auction.virtual_payment_reserve",
+          "offset": 1408,
+          "size": 16
+        },
+        {
           "path": "quote_side.fees.swap_protocol_fee_liability",
-          "offset": 1902,
+          "offset": 2042,
           "size": 8
         },
         {
           "path": "quote_side.fees.swap_buyback_fee_liability",
-          "offset": 1910,
+          "offset": 2050,
           "size": 8
         },
         {
           "path": "quote_side.fees.interest_protocol_fee_liability",
-          "offset": 1918,
+          "offset": 2058,
           "size": 8
         },
         {
           "path": "quote_side.fees.interest_buyback_fee_liability",
-          "offset": 1926,
+          "offset": 2086,
           "size": 8
         },
         {
           "path": "quote_side.fees.fee_swap_auction.virtual_sold_reserve",
-          "offset": 1974,
+          "offset": 2134,
           "size": 16
         },
         {
           "path": "quote_side.fees.fee_swap_auction.virtual_payment_reserve",
-          "offset": 1990,
-          "size": 16
-        },
-        {
-          "path": "quote_side.fees.fee_interest_auction.virtual_sold_reserve",
-          "offset": 2062,
-          "size": 16
-        },
-        {
-          "path": "quote_side.fees.fee_interest_auction.virtual_payment_reserve",
-          "offset": 2078,
-          "size": 16
-        },
-        {
-          "path": "quote_side.fees.buyback_swap_auction.virtual_sold_reserve",
           "offset": 2150,
           "size": 16
         },
         {
+          "path": "quote_side.fees.fee_interest_auction.virtual_sold_reserve",
+          "offset": 2224,
+          "size": 16
+        },
+        {
+          "path": "quote_side.fees.fee_interest_auction.virtual_payment_reserve",
+          "offset": 2240,
+          "size": 16
+        },
+        {
+          "path": "quote_side.fees.buyback_swap_auction.virtual_sold_reserve",
+          "offset": 2314,
+          "size": 16
+        },
+        {
           "path": "quote_side.fees.buyback_swap_auction.virtual_payment_reserve",
-          "offset": 2166,
+          "offset": 2330,
           "size": 16
         },
         {
           "path": "quote_side.fees.buyback_interest_auction.virtual_sold_reserve",
-          "offset": 2238,
+          "offset": 2404,
           "size": 16
         },
         {
           "path": "quote_side.fees.buyback_interest_auction.virtual_payment_reserve",
-          "offset": 2254,
+          "offset": 2420,
           "size": 16
         },
         {
           "path": "base_side.fees.fee_swap_auction.accepted_mint",
-          "offset": 1006,
+          "offset": 1090,
           "size": 32
         },
         {
           "path": "base_side.fees.fee_interest_auction.accepted_mint",
-          "offset": 1094,
+          "offset": 1180,
           "size": 32
         },
         {
           "path": "base_side.fees.buyback_swap_auction.accepted_mint",
-          "offset": 1182,
-          "size": 32
-        },
-        {
-          "path": "base_side.fees.buyback_interest_auction.accepted_mint",
           "offset": 1270,
           "size": 32
         },
         {
+          "path": "base_side.fees.buyback_interest_auction.accepted_mint",
+          "offset": 1360,
+          "size": 32
+        },
+        {
           "path": "quote_side.fees.fee_swap_auction.accepted_mint",
-          "offset": 1942,
+          "offset": 2102,
           "size": 32
         },
         {
           "path": "quote_side.fees.fee_interest_auction.accepted_mint",
-          "offset": 2030,
+          "offset": 2192,
           "size": 32
         },
         {
           "path": "quote_side.fees.buyback_swap_auction.accepted_mint",
-          "offset": 2118,
+          "offset": 2282,
           "size": 32
         },
         {
           "path": "quote_side.fees.buyback_interest_auction.accepted_mint",
-          "offset": 2206,
+          "offset": 2372,
           "size": 32
         },
         {
           "path": "base_side.reserves.live_reserve",
-          "offset": 583,
+          "offset": 599,
           "size": 16
         },
         {
           "path": "quote_side.reserves.live_reserve",
-          "offset": 1519,
+          "offset": 1611,
           "size": 16
         },
         {
           "path": "base_hlp_vault.srlp_vault",
-          "offset": 3336,
+          "offset": 3645,
           "size": 32
         },
         {
           "path": "quote_hlp_vault.srlp_vault",
-          "offset": 3696,
+          "offset": 4038,
           "size": 32
         },
         {
           "path": "base_hlp_vault.hlp_supply",
-          "offset": 3416,
+          "offset": 3725,
           "size": 8
         },
         {
           "path": "base_hlp_vault.srlp_shares",
-          "offset": 3368,
+          "offset": 3677,
           "size": 8
         },
         {
           "path": "quote_hlp_vault.srlp_shares",
-          "offset": 3728,
+          "offset": 4070,
           "size": 8
         },
         {
           "path": "base_hlp_vault.debt_principal",
-          "offset": 3408,
+          "offset": 3717,
           "size": 8
         },
         {
           "path": "quote_hlp_vault.debt_principal",
-          "offset": 3768,
+          "offset": 4110,
           "size": 8
         },
         {
           "path": "base_hlp_vault.debt_shares",
-          "offset": 3392,
+          "offset": 3701,
           "size": 16
         },
         {
           "path": "quote_hlp_vault.debt_shares",
-          "offset": 3752,
+          "offset": 4094,
           "size": 16
         },
         {
           "path": "quote_hlp_vault.hlp_supply",
-          "offset": 3776,
+          "offset": 4118,
           "size": 8
         },
         {
           "path": "base_hlp_vault.residual_exposure",
-          "offset": 3424,
+          "offset": 3741,
           "size": 16
         },
         {
           "path": "quote_hlp_vault.residual_exposure",
-          "offset": 3784,
+          "offset": 4134,
           "size": 16
         },
         {
           "path": "params_hash",
-          "offset": 4136,
+          "offset": 4591,
           "size": 32
         },
         {
           "path": "last_update_slot",
-          "offset": 4468,
+          "offset": 4939,
           "size": 8
         },
         {
           "path": "operator.authority",
-          "offset": 4200,
+          "offset": 4655,
           "size": 32
         },
         {
           "path": "operator.manager",
-          "offset": 4232,
+          "offset": 4687,
           "size": 32
         },
         {
           "path": "operator.epoch",
-          "offset": 4264,
+          "offset": 4719,
           "size": 8
         },
         {
           "path": "operator.pending",
-          "offset": 4288,
+          "offset": 4743,
           "size": 32
         },
         {
           "path": "operator.revenue_epoch",
-          "offset": 4272,
+          "offset": 4727,
           "size": 8
         },
         {
           "path": "operator.revenue_recipient",
-          "offset": 4352,
+          "offset": 4807,
           "size": 32
         }
       ]
     },
     {
       "name": "LeveragePosition",
-      "sizeWithDiscriminator": 362,
+      "sizeWithDiscriminator": 426,
       "fields": [
         {
           "path": "owner",
@@ -459,19 +459,19 @@
         },
         {
           "path": "debt_shares",
-          "offset": 247,
+          "offset": 255,
           "size": 16
         },
         {
           "path": "active_liquidation_session",
-          "offset": 295,
+          "offset": 343,
           "size": 32
         }
       ]
     },
     {
       "name": "FutarchyAuthority",
-      "sizeWithDiscriminator": 355,
+      "sizeWithDiscriminator": 511,
       "fields": [
         {
           "path": "recipients.futarchy_treasury",
@@ -480,32 +480,32 @@
         },
         {
           "path": "fee_auction.accepted_mint",
-          "offset": 153,
+          "offset": 147,
           "size": 32
         },
         {
           "path": "fee_auction.recipients.treasury",
-          "offset": 185,
+          "offset": 179,
           "size": 32
         },
         {
           "path": "fee_auction.recipients.staking_vault",
-          "offset": 217,
+          "offset": 211,
           "size": 32
         },
         {
           "path": "buyback_auction.accepted_mint",
-          "offset": 253,
+          "offset": 247,
           "size": 32
         },
         {
           "path": "buyback_auction.recipients.treasury",
-          "offset": 285,
+          "offset": 279,
           "size": 32
         },
         {
           "path": "buyback_auction.recipients.staking_vault",
-          "offset": 317,
+          "offset": 311,
           "size": 32
         }
       ]
@@ -521,7 +521,8 @@
           32,
           2,
           8,
-          2
+          2,
+          16
         ]
       },
       "minimumSize": 96,

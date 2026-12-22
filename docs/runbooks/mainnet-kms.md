@@ -45,6 +45,22 @@ unsigned journal attempt; it never becomes a submitted transaction.
    bounds explicitly for the selected market/assets; a global raw-token amount
    is not a portable risk policy.
 
+## A second keeper fleet
+
+Two fleets must never sign with the same wallets: they would share fee
+budgets and journal identities. For a new deployment that runs beside the old
+fleet, provision a separate set of keys with a fleet label and a **new**
+manifest path:
+
+```sh
+node scripts/provision-mainnet-kms.mjs --profile dusk-mainnet --region us-east-1 --fleet v2 --output /path/to/keeper-kms-public-v2.json
+node scripts/provision-mainnet-kms.mjs --profile dusk-mainnet --region us-east-1 --fleet v2 --output /path/to/keeper-kms-public-v2.json --execute
+```
+
+The label goes into each key's description and a `KeeperFleet` tag. The script
+refuses to resume a manifest from another fleet, so it cannot return the old
+wallets by mistake. Leave the old fleet's keys, manifest and roles untouched.
+
 The release must retain the frozen-lock gate, direct account revalidation,
 durable PostgreSQL lease/journal and submitted-unknown reconciliation. KMS is
 key custody; it does not replace transaction simulation or economic policy.

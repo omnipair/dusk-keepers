@@ -38,7 +38,7 @@ the debt-token profit floor does not claim to include SOL gas costs.
 | `JUPITER_API_KEY` | Optional secret header; provision through the secret store. |
 | `KEEPER_JUPITER_SLIPPAGE_BPS` | `50`; `0..500`. Never dynamically widened. |
 | `KEEPER_JUPITER_MAX_ACCOUNTS` | `32`; `8..64`. Reduce by 8 when the composite does not fit. |
-| `KEEPER_JUPITER_MAX_BUILDS` | `4`; `1..16` HTTP requests per position/debt-side attempt, including size retries. |
+| `KEEPER_JUPITER_MAX_BUILDS` | `4`; `1..16` HTTP requests per position/debt-side attempt, including account-count retries. |
 | `KEEPER_JUPITER_MAX_BUILDS_PER_PASS` | `12`; `1..64` across the worker pass. |
 | `KEEPER_JUPITER_REQUEST_INTERVAL_MS` | `2100`; `100..10000`. Shared process limiter; coordinate quotas across instances. |
 | `KEEPER_JUPITER_TIMEOUT_MS` | `5000`; `100..10000` for each request. |
@@ -47,11 +47,12 @@ the debt-token profit floor does not claim to include SOL gas costs.
 | `KEEPER_JUPITER_MAX_SOL_DEBIT_LAMPORTS` | `20000000`; `5000..100000000` maximum simulated payer SOL debit, including rent. |
 | `KEEPER_LIQUIDATION_LOOKUP_TABLE` | Optional Dusk table, combined with Jupiter tables. |
 
-Jupiter uses a small geometric partial-size search with a separate full-close
-candidate when the repayment cap covers the debt. Full close still needs Dusk's
-accepted full preview. This HTTP search is intentionally separate from the
-256-probe local Dusk search. Selected instructions are reused, not requoted, for
-the final simulation and submission.
+Jupiter routes the one close-factor partial Dusk quotes (`max_repayment =
+KEEPER_FLASH_MAX_REPAY`, clamped on chain to half the debt shares). After a
+refused partial it routes the full close when the repayment cap covers the debt;
+the full close still needs Dusk's accepted full preview. Extra builds only retry
+the same amount with fewer accounts; no smaller size is tried. Selected
+instructions are reused, not requoted, for the final simulation and submission.
 
 Only explicit HTTP 400 `No routes found` is classified as unavailable. Bounds,
 packet-size and expected simulation slippage failures can also leave no acceptable

@@ -8,14 +8,12 @@ pub struct LiquidationHealth {
     pub maintenance_bps: u16,
 }
 impl LiquidationHealth {
-    /// Pinned Dusk emergency threshold: equity <= 70% of maintenance.
-    /// This prefilter never replaces the program's execution checks.
+    /// Pinned Dusk emergency write-off: only a position insolvent at the EMA
+    /// price (debt at or above collateral value), always closed whole. Solvent
+    /// positions liquidate through flash routes. This prefilter never replaces
+    /// the program's execution checks.
     pub fn emergency_allowed(&self) -> bool {
-        (1..10_000).contains(&self.maintenance_bps)
-            && self.debt > 0
-            && (self.debt >= self.collateral_value
-                || u128::from(self.collateral_value - self.debt) * 10_000 * 100
-                    <= u128::from(self.collateral_value) * u128::from(self.maintenance_bps) * 70)
+        self.debt > 0 && self.debt >= self.collateral_value
     }
 
     pub fn eligible(&self) -> bool {
@@ -31,13 +29,13 @@ mod tests {
     use super::LiquidationHealth;
 
     #[test]
-    fn emergency_requires_deeper_distress_including_the_exact_boundary() {
+    fn emergency_requires_ema_insolvency_including_the_exact_boundary() {
         for (debt, expected) in [
             (0, false),
-            (94_400, false),
-            (95_099, false),
-            (95_100, true),
+            (95_100, false),
+            (99_999, false),
             (100_000, true),
+            (100_001, true),
         ] {
             assert_eq!(
                 LiquidationHealth {
@@ -65,9 +63,10 @@ mod tests {
             }
             .emergency_allowed()
         );
+        // Maintenance plays no part in the write-off.
         for maintenance_bps in [0, 10_000] {
             assert!(
-                !LiquidationHealth {
+                LiquidationHealth {
                     collateral_value: 0,
                     debt: 1,
                     maintenance_bps
@@ -115,12 +114,6 @@ pub struct LiquidationRates {
     pub emergency_reward_bps: u16,
 }
 #[derive(Clone, Debug, BorshDeserialize, BorshSerialize, PartialEq, Eq)]
-pub struct LiquidationFeeAllocation {
-    pub total: u64,
-    pub protocol: u64,
-    pub junior: u64,
-}
-#[derive(Clone, Debug, BorshDeserialize, BorshSerialize, PartialEq, Eq)]
 pub struct LiquidationLossAllocation {
     pub principal_repaid: u64,
     pub interest_paid: u64,
@@ -136,7 +129,8 @@ pub struct FlashLiquidationQuote {
     pub payment: u64,
     pub repayment: u64,
     pub owner_surplus: u64,
-    pub fee: LiquidationFeeAllocation,
+    /// The 3% liquidation fee; all of it goes to the protocol.
+    pub fee: u64,
     pub debt_shares_to_burn: u128,
     pub health_before: LiquidationHealth,
     pub health_after: LiquidationHealth,
@@ -152,10 +146,11 @@ pub struct HlpFlashQuote {
     pub reserve_credit: u64,
     pub discount_bps: u16,
     pub full: bool,
+    pub reference_equity: u64,
 }
 #[derive(Clone, Debug, BorshDeserialize, BorshSerialize, PartialEq, Eq)]
 pub struct EmergencyLiquidationQuote {
-    pub reference_price_nad: u64,
+    pub reference_price_e18: u128,
     pub reference_depth_nad: u128,
     pub full: bool,
     pub collateral_debit: u64,
@@ -165,9 +160,8 @@ pub struct EmergencyLiquidationQuote {
     pub shares_to_burn: u128,
     pub reward_credit: u64,
     pub reward_debit: u64,
-    pub fee: LiquidationFeeAllocation,
-    pub junior_fee_debit: u64,
-    pub revenue_fee_debit: u64,
+    /// The 3% liquidation fee; all of it goes to the protocol.
+    pub fee: u64,
     pub owner_debit: u64,
     pub owner_credit: u64,
     pub loss: LiquidationLossAllocation,

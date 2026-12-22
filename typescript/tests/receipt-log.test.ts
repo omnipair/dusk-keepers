@@ -7,7 +7,8 @@ import { PublicKey, Transaction } from "@solana/web3.js";
 import { TOKEN_2022_PROGRAM_ID, TOKEN_PROGRAM_ID, createTransferCheckedWithFeeInstruction } from "@solana/spl-token";
 import bs58 from "bs58";
 import { bank, payment, planWithTable } from "./helpers/liquidation-bank.ts";
-import { decodeLiquidationQuote } from "../packages/dusk-adapter/src/liquidation.ts";
+import { decodeLiquidationQuote, resolveLiquidationAccounts } from "../packages/dusk-adapter/src/liquidation.ts";
+const layout = JSON.parse(readFileSync("protocol/keeper-account-layout.v1.json", "utf8"));
 
 const idl = JSON.parse(readFileSync("artifacts/dusk.json", "utf8"));
 const coder = new BorshEventCoder(idl);
@@ -65,7 +66,15 @@ function executionReceipt(file: string) {
 }
 
 test("finalized emergency receipts show actual rewards, swaps, costs and token movements", () => {
-  const { input, addresses } = executionReceipt("03-emergency-LeveragePosition.json");
+  const { input, addresses, f } = executionReceipt("03-emergency-LeveragePosition.json");
+  // The settled reward is the fixture quote's reward credit in debt-token units.
+  const quote = decodeLiquidationQuote(f.action, Buffer.from(f.quoteBase64, "base64"));
+  const debtMint = resolveLiquidationAccounts(layout, f.snapshot, f.position, f.buyer, f.kind, f.debtAsset).named.debt_mint;
+  const decimals = f.snapshot.accounts[debtMint].data[44];
+  const credit = BigInt(quote.rewardCredit);
+  assert.ok(credit > 0n);
+  const scale = 10n ** BigInt(decimals);
+  const reward = `${credit / scale}.${(credit % scale).toString().padStart(decimals, "0")}`.replace(".", "\\.");
   const events = input.receipt.meta.innerInstructions.flatMap((g: any) => g.instructions)
     .filter((ix: any) => addresses[ix.programIdIndex] === idl.address)
     .map((ix: any) => Buffer.from(bs58.decode(ix.data)))
@@ -76,10 +85,10 @@ test("finalized emergency receipts show actual rewards, swaps, costs and token m
   const output = report(input);
   assert.match(output, /FINALIZED SUCCESS/);
   assert.match(output, /SOL fee paid: 0\.000005000 SOL/);
-  assert.match(output, /REWARD RECEIVED: 0\.000018/);
+  assert.match(output, new RegExp(`REWARD RECEIVED: ${reward}`));
   assert.match(output, /SWAP EXECUTED: Dusk/);
   assert.match(output, /Debt repaid from swap proceeds:/);
-  assert.match(output, /NET RECEIVED \+0\.000018/);
+  assert.match(output, new RegExp(`NET RECEIVED \\+${reward}`));
   assert.match(output, /TOKEN ACCOUNT CHANGES/);
   assert.match(output, /collateral_vault/);
   assert.ok(!output.includes("unavailable"), output);
@@ -92,7 +101,8 @@ test("flash receipts distinguish keeper inventory payment from protocol debt rep
   assert.match(output, /FLASH LIQUIDATION/);
   assert.match(output, /NET PAID -/);
   assert.match(output, /NET RECEIVED \+/);
-  assert.match(output, /repayment_vault/);
+  // Settle closes the payment vault in the same transaction, so it has no
+  // balance change to report.
   assert.match(output, /Debt repaid:/);
   assert.ok(!output.includes("Event details unavailable"), output);
 });

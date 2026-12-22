@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "signed-offline-native-lifecycle-execution",
+  "genesis": "981Gb7AUBNnXG3xJYFQ3E8RjcXij7vKCLEG7xPHkTEda",
+  "protocolRevision": "mainnet-2026-12-23",
+  "completeLiveReleaseMatrix": false,
+  "cases": [
+    {
+      "change": "manager",
+      "withLookupTable": false,
+      "signature": "5ur2uP4wUnkVjxjbL37bHD1s6zctMGB1Mfqr74ruVqTRFNgjE4Ui6RiDGQ3ujb9452t9i4DuRPJB5WzS56oqbmC4",
+      "slot": 4762002,
+      "signer": "Cyv5yVEXt6H4pWCbH6knezNcoropWwvV2YpBCsQNcVZB",
+      "signatureVerified": true,
+      "postStateVerified": true,
+      "status": "passed"
+    },
+    {
+      "change": "manager",
+      "withLookupTable": true,
+      "signature": "2P6hAtvQhe3fDeJd2FgHgHY5WNLEnRG9Nry28FdsSeEjF9h7wrb27x26aMeX52ET444DmGVZEtMUDTYCSyRP8hij",
+      "slot": 4762133,
+      "signer": "Gvck3yopcuERRzXZg4pULiEDWMqjLXKTShTX7TRovshq",
+      "signatureVerified": true,
+      "postStateVerified": true,
+      "status": "passed"
+    },
+    {
+      "change": "recipient",
+      "withLookupTable": false,
+      "signature": "43Pbi5RhDXrZhrL3CpsAX3CVbCNwsEDt4r8D7T8AsbEAfGNZeR3gyxV18GjqZh8xrgvJzn7riRgS83Vb5jfsvfv4",
+      "slot": 4762264,
+      "signer": "8caqcMuHXcLjNSBzRuWvzD3149stmPAwi64kNBY96hfZ",
+      "signatureVerified": true,
+      "postStateVerified": true,
+      "status": "passed"
+    },
+    {
+      "change": "recipient",
+      "withLookupTable": true,
+      "signature": "5GTzhNL2LttrY7Xy9hEpTqYnTtVV9NMQ6j8ABgHJeUHMoDtQbmJd8mKdyQcorssxvrKCbsouD2q9qYdbnSFzAUk4",
+      "slot": 4762395,
+      "signer": "He5wgYHCEAQKKs5tWz3w1WyQSXoMMQ5AdYtTVApNQ3gy",
+      "signatureVerified": true,
+      "postStateVerified": true,
+      "status": "passed"
+    },
+    {
+      "change": "handoff",
+      "withLookupTable": false,
+      "signature": "2eNDwecKkGeV5RUdMxN1iuTWKPmngW4Dn43fbJJAUwULypV4XZNU8H2QqQ6n94cV9ebsuHtoqx8jSDysd5EbCuDA",
+      "slot": 4762526,
+      "signer": "HjaE9zsYxSgc3xXA2P8K7kiac1XSVeMuhCVGM4Xg83qf",
+      "signatureVerified": true,
+      "postStateVerified": true,
+      "status": "passed"
+    },
+    {
+      "change": "handoff",
+      "withLookupTable": true,
+      "signature": "432EX1nhiv8Qv9sxtQJhqGQ9U8vpUNC6QhLhSoZCu8vZkFTgHqYsiEkfWZPXF65JYa5EnGS1gDes9pSTC1EoMPwQ",
+      "slot": 4762657,
+      "signer": "26waUFk4ZHSZDnvNtgnxuXsVJpZhPnLkdcoqotcFc4EN",
+      "signatureVerified": true,
+      "postStateVerified": true,
+      "status": "passed"
+    }
+  ]
+}

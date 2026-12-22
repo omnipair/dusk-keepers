@@ -1,0 +1,57 @@
+{
+  "$schema": "./protocol/schemas/protocol-lock.schema.json",
+  "schemaVersion": 1,
+  "revision": "mainnet-2026-11-19",
+  "status": "frozen",
+  "generatedAt": "2026-11-19T09:07:24.382Z",
+  "source": {
+    "repository": "https://github.com/omnipair/dusk",
+    "branch": "(detached)",
+    "gitCommit": "aa196e3423fd5f46b00630a4f161d91f95ef7b3d",
+    "worktreeFingerprintSha256": "792fd8d1d87d590f0a3409c7042ead7ee0a225f678c3f2ee2d8dfe61949ab66d"
+  },
+  "toolchain": {
+    "anchor": "anchor-cli 0.31.1",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "solana": "solana-cli 4.1.0 (src:d3f1f55c; feat:c763ae0a, client:Agave)",
+    "surfpool": "surfpool 1.2.0",
+    "node": "v24.9.0"
+  },
+  "programs": [
+    {
+      "name": "dusk",
+      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "binary": {
+        "path": "artifacts/dusk.so",
+        "sha256": "bf2153cbee2c5ada9dd943d57c6fe9d23b5c696f94b4a3cb1a984c7117b48733"
+      },
+      "idl": {
+        "path": "artifacts/dusk.json",
+        "sha256": "0f39c142c1112a22bd210a2d064035e10572eab9eb6d81a92356f0387b07e8e6"
+      }
+    },
+    {
+      "name": "leverage_delegate",
+      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "binary": {
+        "path": "artifacts/leverage_delegate.so",
+        "sha256": "571e040b3feb9580a89278a2025da21bfa62e62f7fc3a441dd7a6fb499141f68"
+      },
+      "idl": {
+        "path": "artifacts/leverage_delegate.json",
+        "sha256": "3e415c364ad78172e113f1f04b5ac8fef8713bf00083fbfb01a9b0ce3de654d0"
+      }
+    }
+  ],
+  "sdk": {
+    "path": "artifacts/dusk-sdk.tgz",
+    "sha256": "70eca34c89a1e80f64c3907e5f92c3196c3dfba01a38d8e75465a7c529b63ef6"
+  },
+  "compatibility": {
+    "accountLayoutFingerprintSha256": "1d3022ce339b0a28e1caaa32c496b562718692a942b2230c0ac30f50ca3ae2d4",
+    "instructionFingerprintSha256": "b70dd7658258aef5ada2eecb1887b4c568fa4398a904d7ff6f1453ad25891c39",
+    "eventFingerprintSha256": "78cf6764f92dc505bf7cb59a3e275922a593b9e9e7e159b6fce973592fc0e499",
+    "errorFingerprintSha256": "09cb671c030c333284d9330d86c4c1006c7c164ac8fc1794970cd0e3ba7fffbf",
+    "pdaFingerprintSha256": "8af8bd7dce5dce29038b857e94d4d408c5911f05b9f067c17c3e576418bb1451"
+  }
+}

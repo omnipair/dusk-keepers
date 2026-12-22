@@ -55,8 +55,9 @@ program crate. Adapter responsibilities are account decoding, PDA derivation,
 instruction construction, fee-aware arithmetic, and error classification.
 
 Rust builds and simulates native transactions. TypeScript provides independent
-codecs and reference checks; its service remains a non-signing scaffold. The
-captured protocol lock blocks live startup in both runtimes.
+codecs and reference checks; its service remains a non-signing scaffold. A
+captured protocol lock blocks live startup in both runtimes; live execution needs a
+frozen lock and its release decision.
 
 ## Source boundaries
 
@@ -66,8 +67,8 @@ orchestration; leverage also owns delegated orders and hLP owns its vault plans.
 `workers/mod.rs` is the only profile dispatcher.
 
 `liquidation/` contains the shared borrowing/leverage engine, ordinary/emergency
-selection policy, atomic instruction plans, bounded size search, simulation and
-snapshot validation. Route selection returns one plan before submission starts.
+selection policy, atomic instruction plans, close-factor sizing (no size search),
+simulation and snapshot validation. Route selection returns one plan before submission starts.
 `runtime/` contains RPC transport, account resolution, the signer interface,
 transaction wire encoding and PostgreSQL submission/recovery. `config.rs` and
 `health.rs` keep configuration and HTTP reporting out of the workers.
