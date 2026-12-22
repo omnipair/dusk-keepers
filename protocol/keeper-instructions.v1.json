@@ -1,19 +1,19 @@
 {
   "$schema": "./schemas/instruction-contract.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "candidate-2026-12-22-f8ff8518",
+  "protocolRevision": "candidate-2026-12-23-900ee8bb",
   "programs": [
     {
       "name": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "idlPath": "artifacts/dusk.json",
-      "idlSha256": "167428f08185bb5b2ca01135798894ff81ef4283023d7f3e5a3f872db4d1c605"
+      "idlSha256": "33e2ed141352b5b9a8e20269922cd2fe6d69955728db472ae59833db5eba3328"
     },
     {
       "name": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "idlPath": "artifacts/leverage_delegate.json",
-      "idlSha256": "c53351e4f9a9c43eb329b333e0f5283c9245bba6f95c766c7297dedb8925f915"
+      "idlSha256": "85c8cda7b2743c14dc887b5182165462046e95a7036d0ae9beb5654b8661ebcd"
     }
   ],
   "actions": [
@@ -160,7 +160,7 @@
     {
       "key": "leverage_delegate:execute_leverage_entry_order",
       "program": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "instructionName": "execute_leverage_entry_order",
       "discriminatorHex": "63433961cc47ac90",
       "accounts": [
@@ -295,7 +295,7 @@
           "writable": false,
           "signer": false,
           "optional": false,
-          "fixedAddress": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj"
+          "fixedAddress": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr"
         },
         {
           "name": "fee_recipient",
@@ -330,7 +330,7 @@
     {
       "key": "leverage_delegate:execute_hlp_order",
       "program": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "instructionName": "execute_hlp_order",
       "discriminatorHex": "ba32b16ca8ca8ec9",
       "accounts": [
@@ -472,7 +472,7 @@
           "writable": false,
           "signer": false,
           "optional": false,
-          "fixedAddress": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj"
+          "fixedAddress": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr"
         },
         {
           "name": "fee_recipient",
@@ -500,7 +500,7 @@
     {
       "key": "dusk:settle_flash_liquidation",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "settle_flash_liquidation",
       "discriminatorHex": "a15d5938857c4f14",
       "accounts": [
@@ -670,7 +670,7 @@
     {
       "key": "dusk:preview_flash_liquidation",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "preview_flash_liquidation",
       "discriminatorHex": "ee5e7af3d6aff603",
       "accounts": [
@@ -714,7 +714,7 @@
     {
       "key": "dusk:preview_emergency_liquidation",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "preview_emergency_liquidation",
       "discriminatorHex": "4bc8420070e61838",
       "accounts": [
@@ -765,7 +765,7 @@
     {
       "key": "dusk:preview_liquidation_health",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "preview_liquidation_health",
       "discriminatorHex": "7b9e787a5f1c06ac",
       "accounts": [
@@ -809,7 +809,7 @@
     {
       "key": "dusk:begin_flash_liquidation",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "begin_flash_liquidation",
       "discriminatorHex": "12f22f2acb2d62fc",
       "accounts": [
@@ -979,7 +979,7 @@
     {
       "key": "dusk:emergency_liquidation",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "emergency_liquidation",
       "discriminatorHex": "185f76884dc22cf7",
       "accounts": [
@@ -1135,7 +1135,7 @@
     {
       "key": "dusk:preview_hlp_flash",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "preview_hlp_flash",
       "discriminatorHex": "1aa47654e7569db0",
       "accounts": [
@@ -1179,7 +1179,7 @@
     {
       "key": "dusk:begin_hlp_flash",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "begin_hlp_flash",
       "discriminatorHex": "29cff767b43a830d",
       "accounts": [
@@ -1321,7 +1321,7 @@
     {
       "key": "dusk:settle_hlp_flash",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "settle_hlp_flash",
       "discriminatorHex": "d77c9968c35b76d1",
       "accounts": [
@@ -1456,7 +1456,7 @@
     {
       "key": "dusk:close_insolvent_hlp",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "close_insolvent_hlp",
       "discriminatorHex": "9eac308679a1c2a8",
       "accounts": [
@@ -1549,7 +1549,7 @@
     {
       "key": "dusk:delegated_close_leverage",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "delegated_close_leverage",
       "discriminatorHex": "0eda6299a413308b",
       "accounts": [
@@ -1712,7 +1712,7 @@
     {
       "key": "leverage_delegate:before_take_profit",
       "program": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "instructionName": "before_take_profit",
       "discriminatorHex": "05236f00df83c11f",
       "accounts": [
@@ -1798,7 +1798,7 @@
     {
       "key": "leverage_delegate:after_close_order",
       "program": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "instructionName": "after_close_order",
       "discriminatorHex": "9ce0eefa5fe5eb3b",
       "accounts": [
@@ -1877,7 +1877,7 @@
     {
       "key": "leverage_delegate:before_stop_loss",
       "program": "leverage_delegate",
-      "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+      "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
       "instructionName": "before_stop_loss",
       "discriminatorHex": "f63e52e8a8c7794e",
       "accounts": [
@@ -1963,7 +1963,7 @@
     {
       "key": "dusk:settle_protocol_auction",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "settle_protocol_auction",
       "discriminatorHex": "cecc208708164850",
       "accounts": [
@@ -2070,7 +2070,7 @@
     {
       "key": "dusk:initialize_operator_revenue",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "initialize_operator_revenue",
       "discriminatorHex": "70d2b9085ad70f29",
       "accounts": [
@@ -2107,7 +2107,7 @@
     {
       "key": "dusk:execute_operator_change",
       "program": "dusk",
-      "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+      "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
       "instructionName": "execute_operator_change",
       "discriminatorHex": "72921b743d869723",
       "accounts": [

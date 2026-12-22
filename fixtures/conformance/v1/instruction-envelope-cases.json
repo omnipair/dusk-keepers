@@ -9,7 +9,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-limit_entry_execute",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "limit_entry_execute",
           "jobKind": "limit_entry",
           "market": "58y6Xs6Ujqh68vFWrAXsPUcBv1YMqWJWgZsHT75aL24Y",
@@ -20,7 +20,7 @@
         "primary": {
           "specificationKey": "leverage_delegate:execute_leverage_entry_order",
           "program": "leverage_delegate",
-          "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+          "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
           "instructionName": "execute_leverage_entry_order",
           "dataHex": "63433961cc47ac9007000000000000000000000000000000",
           "accounts": [
@@ -122,7 +122,7 @@
             },
             {
               "name": "dusk_program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             },
@@ -154,7 +154,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "940d1120208dd3faa9d8c69e6ea79be4130e2e78e048abb6b60aee3389f58e81"
+        "paritySha256": "0d4b5ea97ebae2e72a68326e293686d817c02091b79d7300e1072ba94785bcfc"
       }
     },
     {
@@ -164,7 +164,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_order_execute",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "hlp_order_execute",
           "jobKind": "hlp_order",
           "market": "3hBMFrEN3Uo42vpS9JM5Zs4Cx92PTPZWiitHTQpEoGZ2",
@@ -175,7 +175,7 @@
         "primary": {
           "specificationKey": "leverage_delegate:execute_hlp_order",
           "program": "leverage_delegate",
-          "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+          "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
           "instructionName": "execute_hlp_order",
           "dataHex": "ba32b16ca8ca8ec90700000000000000",
           "accounts": [
@@ -295,7 +295,7 @@
             },
             {
               "name": "dusk_program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             },
@@ -321,7 +321,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b13421ff50f4beb8939417ee12e4c49979cc92a4208d7c8f895a5876c7ab06f1"
+        "paritySha256": "dc407a0040505ca1cd0457639a3cb5eba87ae57829523896636d8f15cd6c69c8"
       }
     },
     {
@@ -331,7 +331,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-flash_liquidation_settle",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "flash_liquidation_settle",
           "jobKind": "lending_liquidation_bid",
           "market": "AEtZVM5c55RkzrqkuTBaHJsbZNkkTuN3ygAiJry8HyQf",
@@ -342,7 +342,7 @@
         "primary": {
           "specificationKey": "dusk:settle_flash_liquidation",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "settle_flash_liquidation",
           "dataHex": "a15d5938857c4f14",
           "accounts": [
@@ -450,7 +450,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -458,7 +458,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "cac7c2737e6c18211c4bce51e33826c3c316911077d2e4d6a0958c2d47c8f252"
+        "paritySha256": "c0b0a57294922a6b1a1157d3ace845b2b6396c354d05ed49ab864e777f3bc5f7"
       }
     },
     {
@@ -468,7 +468,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-flash_liquidation_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "flash_liquidation_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "HzUWCedXS7JYGNxQmLS5xkApxvQLXRQDgQLw1okk4wSF",
@@ -479,7 +479,7 @@
         "primary": {
           "specificationKey": "dusk:preview_flash_liquidation",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_flash_liquidation",
           "dataHex": "ee5e7af3d6aff60300e80300000000000000",
           "accounts": [
@@ -505,7 +505,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "e2633c24aca67c08f994e18257e37a8cd53b1b072bebc740d18f5acd01dfd635"
+        "paritySha256": "15593025c6ea9e54f7f8a119005a27dc1387ee89599971ee5e5128df20832f99"
       }
     },
     {
@@ -515,7 +515,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-emergency_liquidation_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "emergency_liquidation_preview",
           "jobKind": "lending_liquidation_settle",
           "market": "4r9ENwj9SAvNQCfXmxswGm4RyQdGmm3zUcHUyiCPCTqd",
@@ -526,7 +526,7 @@
         "primary": {
           "specificationKey": "dusk:preview_emergency_liquidation",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_emergency_liquidation",
           "dataHex": "4bc8420070e6183800e80300000000000000",
           "accounts": [
@@ -558,7 +558,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "f9b36f60cf4d352f82cc5f8f794762229389ebc9380052175f617b5b9e90584d"
+        "paritySha256": "d360751dff15791d5756c44f26ee2b9d048addc1d3ca5933d5f8f2fc6af61ddf"
       }
     },
     {
@@ -568,7 +568,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -579,7 +579,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -605,7 +605,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -615,7 +615,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_liquidation_bid",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_liquidation_bid",
           "jobKind": "lending_liquidation_bid",
           "market": "FyVqcLFgZPoQ827oQwvnvNLnggyWNkgZdMsrPVx5xERy",
@@ -626,7 +626,7 @@
         "primary": {
           "specificationKey": "dusk:begin_flash_liquidation",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "begin_flash_liquidation",
           "dataHex": "12f22f2acb2d62fc070707070707070707070707070707070707070707070707070707070707070700e8030000000000004c0400000000000084030000000000001900000000000000000100",
           "accounts": [
@@ -740,7 +740,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -748,7 +748,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "c86486aede298525453c024291cb37a33329a4e0f3f4b929016753604a33541e"
+        "paritySha256": "1ecfd9c512aadbafc5a46acb53910fb38c0ba3352f8b8ef2ea078a71f1c45543"
       }
     },
     {
@@ -758,7 +758,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_liquidation_floor_settle",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_liquidation_floor_settle",
           "jobKind": "lending_liquidation_settle",
           "market": "28NFhr44HWvSdKUAi5g7PV6VapbJuqSEUJ1Zf2NK5sEe",
@@ -769,7 +769,7 @@
         "primary": {
           "specificationKey": "dusk:emergency_liquidation",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "emergency_liquidation",
           "dataHex": "185f76884dc22cf700e8030000000000000001000000000000008403000000000000",
           "accounts": [
@@ -871,7 +871,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -879,7 +879,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "68d7169fccbda4e8436998b3908de5343095f36471cc16f6b4295276be48d5c1"
+        "paritySha256": "7b5d52322b31fead99eee3d694cc5127c5f0927c1f06d5236a3a0707f35cc8ee"
       }
     },
     {
@@ -889,7 +889,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-leverage_liquidation",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "leverage_liquidation",
           "jobKind": "leverage_liquidation",
           "market": "ETPTSwgSN95hbe3tWqw96UqbpkSZ9v2XWvfyL7vRoPTZ",
@@ -900,7 +900,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -926,7 +926,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "85cca24f013f9352b889dfebc4130360cad8e77167218e3663a8fd03878d1979"
+        "paritySha256": "cdb12cc51be1df742dd58f12c085c98ba3f1fd7e98175b6657ff9cd07ef7c3f7"
       }
     },
     {
@@ -936,7 +936,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_flash_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "hlp_flash_preview",
           "jobKind": "hlp_recovery",
           "market": "Dmq8tHo5XeGUpMWCqjgq157n2TJu2UsdYNkxmuvaALrH",
@@ -947,7 +947,7 @@
         "primary": {
           "specificationKey": "dusk:preview_hlp_flash",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_hlp_flash",
           "dataHex": "1aa47654e7569db000",
           "accounts": [
@@ -985,7 +985,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "5982bc5b563cff0385310a6bcdc88173d9ac178b8d5075f87978bb61d3312a57"
+        "paritySha256": "8f91fafca6a92d5602a6507fdec7561ba7d04cb372913f8099cfe9dd27ea6037"
       }
     },
     {
@@ -995,7 +995,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_flash_begin",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "hlp_flash_begin",
           "jobKind": "hlp_recovery",
           "market": "Fy3cw3L3Ky8nmJjmNkvtRSENGLzdC82huiAk98NDYdsg",
@@ -1006,7 +1006,7 @@
         "primary": {
           "specificationKey": "dusk:begin_hlp_flash",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "begin_hlp_flash",
           "dataHex": "29cff767b43a830d00e80300000000000000f401000000000000fa000000000000004c0400000000000084030000000000000400",
           "accounts": [
@@ -1120,7 +1120,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -1128,7 +1128,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "0161584344ae1d68e6260d50300d1f365646b0fd028a643d0d86fc9603eeb7e2"
+        "paritySha256": "2ef3f52bb801236d778790ecc83bdcea8f0a63e9f4a57667fdb30fc1395bf33b"
       }
     },
     {
@@ -1138,7 +1138,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_flash_settle",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "hlp_flash_settle",
           "jobKind": "hlp_recovery",
           "market": "AK475cMfSrxQtCakSccwYGyRJJN3rhYALhuf9eVhcJuJ",
@@ -1149,7 +1149,7 @@
         "primary": {
           "specificationKey": "dusk:settle_hlp_flash",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "settle_hlp_flash",
           "dataHex": "d77c9968c35b76d1",
           "accounts": [
@@ -1257,7 +1257,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -1265,7 +1265,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "9d3cd0d877b23bd07d0e49beb4faee9cb9b533f2fd2a222ad5048f685d8b2751"
+        "paritySha256": "59991e6f1ccce24fb225d05731b1491655b6823e64192b497bdcda945f072ba9"
       }
     },
     {
@@ -1275,7 +1275,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-hlp_insolvent_close",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "hlp_insolvent_close",
           "jobKind": "hlp_recovery",
           "market": "J6zHYQRbdceBmWLXFeRvJJ1jf4mDGhXFgAKTjqg8yvgr",
@@ -1286,7 +1286,7 @@
         "primary": {
           "specificationKey": "dusk:close_insolvent_hlp",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "close_insolvent_hlp",
           "dataHex": "9eac308679a1c2a800f401000000000000fa000000000000000100000000000000",
           "accounts": [
@@ -1358,7 +1358,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -1366,7 +1366,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "c10cf5d017022d933783a8ee5ef77865f15977350d9133fbbf844ba2762731a3"
+        "paritySha256": "e69c3e297b1ccc8bcb6285b5a27689e4d4a6aef1b2e2d29f79f5072b9abe4f5f"
       }
     },
     {
@@ -1376,7 +1376,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_take_profit",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "delegated_close_take_profit",
           "jobKind": "take_profit",
           "market": "3JSi3jkznPd3X6fCfd62EceVZmTkatZnCsxvmJYTgiwh",
@@ -1387,7 +1387,7 @@
         "primary": {
           "specificationKey": "dusk:delegated_close_leverage",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "delegated_close_leverage",
           "dataHex": "0eda6299a413308b00200300000000000010271000000005236f00df83c11f0700000000000000100000009ce0eefa5fe5eb3b07000000000000000b00",
           "accounts": [
@@ -1459,7 +1459,7 @@
             },
             {
               "name": "delegated_program",
-              "address": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+              "address": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
               "writable": false,
               "signer": false
             },
@@ -1495,7 +1495,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -1633,7 +1633,7 @@
           {
             "specificationKey": "leverage_delegate:before_take_profit",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "before_take_profit",
             "dataHex": "05236f00df83c11f0700000000000000",
             "accounts": [
@@ -1709,7 +1709,7 @@
           {
             "specificationKey": "leverage_delegate:after_close_order",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "after_close_order",
             "dataHex": "9ce0eefa5fe5eb3b0700000000000000",
             "accounts": [
@@ -1777,7 +1777,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "95b8aaed2033d5bfdcd5d50598a336570892f0454ac48f0958494017eed2fdf5"
+        "paritySha256": "24609a00973208eaf15f0ee71ba53d245f4977484829d17dc5233f8ad394f067"
       }
     },
     {
@@ -1787,7 +1787,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_stop_loss",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "delegated_close_stop_loss",
           "jobKind": "stop_loss",
           "market": "8PB15EEhUh5AQoMyQKorgGGNiNLYTHkW3NZQchDuRGLh",
@@ -1798,7 +1798,7 @@
         "primary": {
           "specificationKey": "dusk:delegated_close_leverage",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "delegated_close_leverage",
           "dataHex": "0eda6299a413308b002003000000000000102710000000f63e52e8a8c7794e0700000000000000100000009ce0eefa5fe5eb3b07000000000000000b00",
           "accounts": [
@@ -1870,7 +1870,7 @@
             },
             {
               "name": "delegated_program",
-              "address": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+              "address": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
               "writable": false,
               "signer": false
             },
@@ -1906,7 +1906,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -2044,7 +2044,7 @@
           {
             "specificationKey": "leverage_delegate:before_stop_loss",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "before_stop_loss",
             "dataHex": "f63e52e8a8c7794e0700000000000000",
             "accounts": [
@@ -2120,7 +2120,7 @@
           {
             "specificationKey": "leverage_delegate:after_close_order",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "after_close_order",
             "dataHex": "9ce0eefa5fe5eb3b0700000000000000",
             "accounts": [
@@ -2188,7 +2188,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "d87b2eb6a11656a267a4d81f49576cd23c58e19a34cfeff23122c2a575cf10ae"
+        "paritySha256": "c01a499c2159c17c2bfc6923af266afa02f315bddaf6e73d56635568bb7ceef8"
       }
     },
     {
@@ -2198,7 +2198,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-protocol_revenue_auction_settle",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "protocol_revenue_auction_settle",
           "jobKind": "auction_bid",
           "market": "23uE62bbfpdBoJE1ByN1TiSkMEYsDkt9pDS2huKSmkXF",
@@ -2209,7 +2209,7 @@
         "primary": {
           "specificationKey": "dusk:settle_protocol_auction",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "settle_protocol_auction",
           "dataHex": "cecc2087081648500000e803000000000000b603000000000000",
           "accounts": [
@@ -2293,7 +2293,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -2301,7 +2301,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b804a6b43626675fabb66ebfb940abc643380f4778e51ddf47205fb1900944d3"
+        "paritySha256": "224ab101806270209a7cf9656aec61a10c731e08e5a4383be33b2e94e9d836fa"
       }
     },
     {
@@ -2311,7 +2311,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_revenue_archive_initialize",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "operator_revenue_archive_initialize",
           "jobKind": "lifecycle",
           "market": "8XKYnigkKRvtjugg6D1itqjsyHAnJU8wR7dbtN8JenA8",
@@ -2322,7 +2322,7 @@
         "primary": {
           "specificationKey": "dusk:initialize_operator_revenue",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "initialize_operator_revenue",
           "dataHex": "70d2b9085ad70f29",
           "accounts": [
@@ -2354,7 +2354,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "d5fac5f8fb6b46f5c4c4918d119c2e0c5efd1b9513a27bddf08a42f7c6f338d5"
+        "paritySha256": "56506dc718041bd75a051ceca49ebe91e51a061c60ebcdeebcdf72271b2aa67f"
       }
     },
     {
@@ -2364,7 +2364,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_bundle_execute",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "operator_bundle_execute",
           "jobKind": "lifecycle",
           "market": "7N8j5Pcy4wMSM1BSopY9p9zAkG4aN6Ur7nvjVmpUgjCt",
@@ -2375,7 +2375,7 @@
         "primary": {
           "specificationKey": "dusk:execute_operator_change",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "execute_operator_change",
           "dataHex": "72921b743d869723",
           "accounts": [
@@ -2405,7 +2405,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -2413,7 +2413,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "3cacac68f7f88ff5fd91872e46456dc95ba99735d331d293b998f5aa6cb48121"
+        "paritySha256": "a5a181a017759da352ed48cb62feb830f7b5d777966f7b7aa53bd21651931d3a"
       }
     }
   ],
@@ -2437,7 +2437,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -2463,7 +2463,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2474,7 +2474,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "take_profit",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2485,7 +2485,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -2511,7 +2511,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2522,7 +2522,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2533,7 +2533,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "execute_operator_change",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -2559,7 +2559,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2570,7 +2570,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2607,7 +2607,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2618,7 +2618,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2629,7 +2629,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -2655,7 +2655,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2666,7 +2666,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2677,7 +2677,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "009e787a5f1c06ac00",
           "accounts": [
@@ -2703,7 +2703,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2714,7 +2714,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_revenue_archive_initialize",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "operator_revenue_archive_initialize",
           "jobKind": "lifecycle",
           "market": "8XKYnigkKRvtjugg6D1itqjsyHAnJU8wR7dbtN8JenA8",
@@ -2725,7 +2725,7 @@
         "primary": {
           "specificationKey": "dusk:initialize_operator_revenue",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "initialize_operator_revenue",
           "dataHex": "70d2b9085ad70f29",
           "accounts": [
@@ -2751,7 +2751,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "d5fac5f8fb6b46f5c4c4918d119c2e0c5efd1b9513a27bddf08a42f7c6f338d5"
+        "paritySha256": "56506dc718041bd75a051ceca49ebe91e51a061c60ebcdeebcdf72271b2aa67f"
       }
     },
     {
@@ -2762,7 +2762,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2773,7 +2773,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -2799,7 +2799,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2810,7 +2810,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_health_preview",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_health_preview",
           "jobKind": "lending_liquidation_bid",
           "market": "5UDPBJjm1FPLbb51VS3BhfXVq5NCRBsEtR4KGvwyQpUL",
@@ -2821,7 +2821,7 @@
         "primary": {
           "specificationKey": "dusk:preview_liquidation_health",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "preview_liquidation_health",
           "dataHex": "7b9e787a5f1c06ac00",
           "accounts": [
@@ -2847,7 +2847,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "b947d3ac86753ec64b226334fde3b0d1754fa2c63e2488ed98bba03007e3b164"
+        "paritySha256": "b344ab144b1fb6e5b779f53da3be73a32d1c41f7a79995f5751bbcd72babb097"
       }
     },
     {
@@ -2858,7 +2858,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-lending_liquidation_bid",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "lending_liquidation_bid",
           "jobKind": "lending_liquidation_bid",
           "market": "FyVqcLFgZPoQ827oQwvnvNLnggyWNkgZdMsrPVx5xERy",
@@ -2869,7 +2869,7 @@
         "primary": {
           "specificationKey": "dusk:begin_flash_liquidation",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "begin_flash_liquidation",
           "dataHex": "12f22f2acb2d62fc070707070707070707070707070707070707070707070707070707070707070700e8030000000000004c0400000000000084030000000000001900000000000000000100",
           "accounts": [
@@ -2983,7 +2983,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -2991,7 +2991,7 @@
           "remainingAccounts": []
         },
         "cpiHooks": [],
-        "paritySha256": "c86486aede298525453c024291cb37a33329a4e0f3f4b929016753604a33541e"
+        "paritySha256": "1ecfd9c512aadbafc5a46acb53910fb38c0ba3352f8b8ef2ea078a71f1c45543"
       }
     },
     {
@@ -3002,7 +3002,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_take_profit",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "delegated_close_take_profit",
           "jobKind": "take_profit",
           "market": "3JSi3jkznPd3X6fCfd62EceVZmTkatZnCsxvmJYTgiwh",
@@ -3013,7 +3013,7 @@
         "primary": {
           "specificationKey": "dusk:delegated_close_leverage",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "delegated_close_leverage",
           "dataHex": "0eda6299a413308b00200300000000000010271000000005236f00df83c11f0700000000000000100000009ce0eefa5fe5eb3b07000000000000000b00",
           "accounts": [
@@ -3079,7 +3079,7 @@
             },
             {
               "name": "delegated_program",
-              "address": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+              "address": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
               "writable": false,
               "signer": false
             },
@@ -3115,7 +3115,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -3253,7 +3253,7 @@
           {
             "specificationKey": "leverage_delegate:before_take_profit",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "before_take_profit",
             "dataHex": "05236f00df83c11f0700000000000000",
             "accounts": [
@@ -3329,7 +3329,7 @@
           {
             "specificationKey": "leverage_delegate:after_close_order",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "after_close_order",
             "dataHex": "9ce0eefa5fe5eb3b0700000000000000",
             "accounts": [
@@ -3397,7 +3397,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "95b8aaed2033d5bfdcd5d50598a336570892f0454ac48f0958494017eed2fdf5"
+        "paritySha256": "24609a00973208eaf15f0ee71ba53d245f4977484829d17dc5233f8ad394f067"
       }
     },
     {
@@ -3408,7 +3408,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_take_profit",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "delegated_close_take_profit",
           "jobKind": "take_profit",
           "market": "3JSi3jkznPd3X6fCfd62EceVZmTkatZnCsxvmJYTgiwh",
@@ -3419,7 +3419,7 @@
         "primary": {
           "specificationKey": "dusk:delegated_close_leverage",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "delegated_close_leverage",
           "dataHex": "0eda6299a413308b00200300000000000010271000000005236f00df83c11f0700000000000000100000009ce0eefa5fe5eb3b07000000000000000b00",
           "accounts": [
@@ -3491,7 +3491,7 @@
             },
             {
               "name": "delegated_program",
-              "address": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+              "address": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
               "writable": false,
               "signer": false
             },
@@ -3527,7 +3527,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -3665,7 +3665,7 @@
           {
             "specificationKey": "leverage_delegate:after_close_order",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "after_close_order",
             "dataHex": "9ce0eefa5fe5eb3b0700000000000000",
             "accounts": [
@@ -3735,7 +3735,7 @@
           {
             "specificationKey": "leverage_delegate:before_take_profit",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "before_take_profit",
             "dataHex": "05236f00df83c11f0700000000000000",
             "accounts": [
@@ -3809,7 +3809,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "95b8aaed2033d5bfdcd5d50598a336570892f0454ac48f0958494017eed2fdf5"
+        "paritySha256": "24609a00973208eaf15f0ee71ba53d245f4977484829d17dc5233f8ad394f067"
       }
     },
     {
@@ -3820,7 +3820,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_stop_loss",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "delegated_close_stop_loss",
           "jobKind": "stop_loss",
           "market": "8PB15EEhUh5AQoMyQKorgGGNiNLYTHkW3NZQchDuRGLh",
@@ -3831,7 +3831,7 @@
         "primary": {
           "specificationKey": "dusk:delegated_close_leverage",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "delegated_close_leverage",
           "dataHex": "0eda6299a413308b002003000000000000102710000000f63e52e8a8c7794e0700000000000000100000009ce0eefa5fe5eb3b07000000000000000b00",
           "accounts": [
@@ -3903,7 +3903,7 @@
             },
             {
               "name": "delegated_program",
-              "address": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+              "address": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
               "writable": false,
               "signer": false
             },
@@ -3939,7 +3939,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -4077,7 +4077,7 @@
           {
             "specificationKey": "leverage_delegate:before_stop_loss",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "before_stop_loss",
             "dataHex": "f63e52e8a8c7794e0700000000000000",
             "accounts": [
@@ -4153,7 +4153,7 @@
           {
             "specificationKey": "leverage_delegate:after_close_order",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "after_close_order",
             "dataHex": "9ce0eefa5fe5eb3b0700000000000000",
             "accounts": [
@@ -4221,7 +4221,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "d87b2eb6a11656a267a4d81f49576cd23c58e19a34cfeff23122c2a575cf10ae"
+        "paritySha256": "c01a499c2159c17c2bfc6923af266afa02f315bddaf6e73d56635568bb7ceef8"
       }
     },
     {
@@ -4232,7 +4232,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-delegated_close_stop_loss",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "delegated_close_stop_loss",
           "jobKind": "stop_loss",
           "market": "8PB15EEhUh5AQoMyQKorgGGNiNLYTHkW3NZQchDuRGLh",
@@ -4243,7 +4243,7 @@
         "primary": {
           "specificationKey": "dusk:delegated_close_leverage",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "delegated_close_leverage",
           "dataHex": "0eda6299a413308b002003000000000000102710000000f63e52e8a8c7794e0700000000000000100000009ce0eefa5fe5eb3b07000000000000000b00",
           "accounts": [
@@ -4315,7 +4315,7 @@
             },
             {
               "name": "delegated_program",
-              "address": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+              "address": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
               "writable": false,
               "signer": false
             },
@@ -4351,7 +4351,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }
@@ -4489,7 +4489,7 @@
           {
             "specificationKey": "leverage_delegate:before_stop_loss",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "before_stop_loss",
             "dataHex": "f63e52e8a8c7794e0700000000000008",
             "accounts": [
@@ -4565,7 +4565,7 @@
           {
             "specificationKey": "leverage_delegate:after_close_order",
             "program": "leverage_delegate",
-            "programId": "DeLegABhDLREbDpwwcsbkHvDS5MwqKPAw1CJKoooUXFQ",
+            "programId": "DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim",
             "instructionName": "after_close_order",
             "dataHex": "9ce0eefa5fe5eb3b0700000000000000",
             "accounts": [
@@ -4633,7 +4633,7 @@
             "remainingAccounts": []
           }
         ],
-        "paritySha256": "d87b2eb6a11656a267a4d81f49576cd23c58e19a34cfeff23122c2a575cf10ae"
+        "paritySha256": "c01a499c2159c17c2bfc6923af266afa02f315bddaf6e73d56635568bb7ceef8"
       }
     },
     {
@@ -4644,7 +4644,7 @@
         "intent": {
           "schemaVersion": 1,
           "intentId": "intent-operator_bundle_execute",
-          "protocolRevision": "candidate-2026-12-22-f8ff8518",
+          "protocolRevision": "candidate-2026-12-23-900ee8bb",
           "action": "operator_bundle_execute",
           "jobKind": "lifecycle",
           "market": "7N8j5Pcy4wMSM1BSopY9p9zAkG4aN6Ur7nvjVmpUgjCt",
@@ -4655,7 +4655,7 @@
         "primary": {
           "specificationKey": "dusk:execute_operator_change",
           "program": "dusk",
-          "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+          "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
           "instructionName": "execute_operator_change",
           "dataHex": "72921b743d869723",
           "accounts": [
@@ -4685,7 +4685,7 @@
             },
             {
               "name": "program",
-              "address": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
+              "address": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
               "writable": false,
               "signer": false
             }

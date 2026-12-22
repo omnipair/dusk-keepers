@@ -3,16 +3,20 @@
 Keeper runtimes for Dusk, verified with shared conformance fixtures in Rust and
 TypeScript.
 
-The pinned lock is the `candidate-2026-12-22-f8ff8518` capture: Dusk
-`f8ff85181ee86af43439e276e13a01a8ca1a82b6` (the outflow breaker merged with the
+The pinned lock is the `candidate-2026-12-23-900ee8bb` capture: Dusk
+`900ee8bb04f619e2c774e9e49ae33767951a9d95` (the outflow breaker merged with the
 audit closeout batch), from Dusk's reproducible release build, with SDK `4.0.0`.
-It is `captured` and not yet deployed. There is no mainnet deployment capture
+It is a fresh deployment under new program IDs: Dusk
+`Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr` and leverage delegate
+`DeLeg2Ls6rAdG8z3tgt8u8XKJh3La96zVFX2GFYaRsim`. It is `captured` and not yet
+deployed. There is no mainnet deployment capture
 for it, so live startup and the runtime image stay blocked until the program
 deploys, `scripts/capture-mainnet.mjs` records the deployment and the owner
 freezes the lock under its own release decision.
 
 The previous production release, `mainnet-2026-11-19` (Dusk
-`aa196e3423fd5f46b00630a4f161d91f95ef7b3d`, SDK `3.0.1`), stays frozen in
+`aa196e3423fd5f46b00630a4f161d91f95ef7b3d`, SDK `3.0.1`, program IDs `DuskWhsw…`
+and `DeLegABh…`, which stay live but can no longer be upgraded), stays frozen in
 `artifacts/releases/mainnet-2026-11-19` with its deployment receipt and
 [release-test waiver](docs/evidence/mainnet-release-waiver.json).
 
@@ -105,7 +109,7 @@ node scripts/generate-account-layout.mjs --write
 
 ## Safety state
 
-`protocol.lock.json` is `captured` for `candidate-2026-12-22-f8ff8518`, so it
+`protocol.lock.json` is `captured` for `candidate-2026-12-23-900ee8bb`, so it
 allows fixtures and shadow runtimes only; live startup refuses it. The last
 frozen release, `mainnet-2026-11-19`, is archived with its scoped
 [release-test waiver](docs/evidence/mainnet-release-waiver.json); that waiver

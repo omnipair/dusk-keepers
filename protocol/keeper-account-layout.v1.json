@@ -1,9 +1,9 @@
 {
   "$schema": "./schemas/account-layout.schema.json",
   "schemaVersion": 1,
-  "protocolRevision": "candidate-2026-12-22-f8ff8518",
-  "programId": "DuskWhswJYrzABDn8GqQD191X9RobRi5jhgGntXEdnKj",
-  "idlSha256": "167428f08185bb5b2ca01135798894ff81ef4283023d7f3e5a3f872db4d1c605",
+  "protocolRevision": "candidate-2026-12-23-900ee8bb",
+  "programId": "Duskgc8p91jVZV5h9BrUitdZmLjqSVFakoWoW4sKTjcr",
+  "idlSha256": "33e2ed141352b5b9a8e20269922cd2fe6d69955728db472ae59833db5eba3328",
   "accounts": [
     {
       "name": "BorrowPosition",
@@ -471,7 +471,7 @@
     },
     {
       "name": "FutarchyAuthority",
-      "sizeWithDiscriminator": 383,
+      "sizeWithDiscriminator": 511,
       "fields": [
         {
           "path": "recipients.futarchy_treasury",
