@@ -36,8 +36,9 @@ const capture = `
         const value={owner:token.toBase58(),data:Array.from(data),executable:false};accounts[ata.toBase58()]=value;bank[ata.toBase58()]={...value,lamports:a.lamports.toString()};
       }
     }
-    // An SDK-built quote may carry another bn.js copy or bigints; encode one shape.
-    const plain=(v:any):any=>typeof v==='bigint'||(v&&typeof v==='object'&&Array.isArray(v.words)&&'negative' in v)?new BN(v.toString()):v&&typeof v==='object'&&!(v instanceof PublicKey)&&!Array.isArray(v)&&!Buffer.isBuffer(v)?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,plain(x)])):v;
+    // An SDK-built quote may carry bigints or another copy's BN objects; keep
+    // real BNs as they are and rebuild the rest from their decimal digits.
+    const plain=(v:any):any=>BN.isBN(v)?v:typeof v==='bigint'?new BN(v.toString()):v&&typeof v==='object'&&Array.isArray(v.words)?new BN((v.negative?'-':'')+v.words.slice(0,v.length??v.words.length).reduceRight((n:bigint,w:number)=>n*67108864n+BigInt(w),0n).toString()):v&&typeof v==='object'&&!(v instanceof PublicKey)&&!Array.isArray(v)&&!Buffer.isBuffer(v)?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,plain(x)])):v;
     quote=plain(quote);
     const value={sourceCommit:${JSON.stringify(lock.source.gitCommit)},action,kind:leverage?'LeveragePosition':'BorrowPosition',position:position.toBase58(),buyer:buyer.toBase58(),debtAsset,maxRepayment:maxRepayment.toString(),quoteBase64:program.coder.types.encode(action==='flash'?'flashLiquidationQuote':'emergencyLiquidationQuote',quote).toString('base64'),snapshot:{slot:Number(svm.getClock().slot),accounts},bank,clock:Object.fromEntries(Object.entries(svm.getClock()).map(([k,v])=>[k,String(v)]))};
     fs.writeFileSync(${JSON.stringify(output)}+'/'+String(++captureIndex).padStart(2,'0')+'-'+action+'-'+value.kind+'.json',JSON.stringify(value)+'\\n');

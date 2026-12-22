@@ -17,7 +17,8 @@ env:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    # Dusk runs this LiteSVM suite only on macOS ARM64 (ci.yaml, release-build).
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -27,7 +28,9 @@ jobs:
           path: dusk
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.9.0
+      - name: Require ARM64 runner
+        run: test "$(uname -m)" = "arm64"
       - name: Require the pinned source
         run: test "$(jq -r .source.gitCommit protocol.lock.json)" = "$DUSK_COMMIT"
       - name: Install Dusk test dependencies
@@ -40,7 +43,7 @@ jobs:
           npx --no-install tsc
           mkdir -p ../../../sdk-pack
           npm pack --pack-destination ../../../sdk-pack
-          sha256sum ../../../sdk-pack/*.tgz
+          shasum -a 256 ../../../sdk-pack/*.tgz
       - name: Fetch the release-build programs and IDLs
         env:
           GH_TOKEN: ${{ github.token }}
