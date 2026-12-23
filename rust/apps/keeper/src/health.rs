@@ -40,6 +40,9 @@ pub(crate) struct Snapshot {
     /// failing because the keeper builds a malformed transaction" both read as
     /// zero sends. They are the two most important states to tell apart.
     pub last_reasons: BTreeMap<String, u32>,
+    /// Each candidate's outcome on the last pass, so an expected skip is
+    /// logged once when it changes instead of on every pass.
+    pub skip_states: BTreeMap<String, crate::skip_log::SkipState>,
 }
 
 pub(crate) fn serve(

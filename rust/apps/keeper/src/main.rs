@@ -4,6 +4,7 @@ mod health;
 mod liquidation;
 mod routing;
 mod runtime;
+mod skip_log;
 mod workers;
 
 use crate::{
@@ -527,15 +528,13 @@ fn run_execution_pass(
                 current.last_reasons =
                     reports.iter().fold(BTreeMap::new(), |mut counts, report| {
                         *counts
-                            .entry(
-                                serde_json::to_value(report.reason)
-                                    .ok()
-                                    .and_then(|value| value.as_str().map(str::to_owned))
-                                    .unwrap_or_else(|| "unknown".into()),
-                            )
+                            .entry(skip_log::reason_name(report.reason))
                             .or_insert(0) += 1;
                         counts
                     });
+                for line in skip_log::changed_skips(&mut current.skip_states, &reports) {
+                    println!("{line}");
+                }
                 for report in &reports {
                     if report.status == OutcomeStatus::Executed {
                         current.sent += 1;
@@ -547,9 +546,9 @@ fn run_execution_pass(
                             report.signature.as_deref().unwrap_or("-")
                         );
                     } else if report.reason == keeper_core::ReasonCode::SimulationRejected {
-                        // An unrecognized rejection is the one skip worth
-                        // printing: the expected ones are silent by design,
-                        // so anything reaching here is either a new program
+                        // An unrecognized rejection prints on every pass:
+                        // expected skips print once per change (above), so
+                        // anything reaching here is either a new program
                         // error or a keeper that is building bad transactions.
                         println!(
                             "keeper unclassified position={} detail={}",
